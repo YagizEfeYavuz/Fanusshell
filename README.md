@@ -12,14 +12,71 @@ interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in Eng
 
 ## Install
 
-One command. It installs the AUR helper (`yay`) if you have none, then every package, then Fanusshell:
+### 1. AUR helper
+
+Skip this if you already have `yay` or `paru`.
 
 ```bash
-sudo pacman -S --needed git && git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell && ~/Fanusshell/scripts/deps.sh && ~/Fanusshell/scripts/install.sh
+sudo pacman -S --needed base-devel git
+```
+
+```bash
+git clone https://aur.archlinux.org/yay-bin.git
+```
+
+```bash
+makepkg -si -D yay-bin
+```
+
+### 2. Interface
+
+```bash
+yay -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync jq ttf-material-symbols-variable ttf-rubik-vf qt6-imageformats
+```
+
+### 3. Apps
+
+```bash
+yay -S --needed kitty firefox nautilus code
+```
+
+### 4. Tools
+
+```bash
+yay -S --needed grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify hyprsunset wf-recorder
+```
+
+### 5. System
+
+Leave out `power-profiles-daemon` if you use `tlp`, and `NetworkManager` if something else manages your network.
+
+```bash
+yay -S --needed networkmanager bluez upower power-profiles-daemon polkit-gnome gnome-keyring sddm
+```
+
+```bash
+sudo systemctl enable --now NetworkManager bluetooth
+```
+
+### 6. Wallpaper Engine
+
+Only for Wallpaper Engine scenes; builds from source and takes a while.
+
+```bash
+yay -S --needed linux-wallpaperengine-git
+```
+
+### 7. Fanusshell
+
+```bash
+git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
+```
+
+```bash
+~/Fanusshell/scripts/install.sh
 ```
 
 The installer checks the config and backs up your current one before copying anything.
-Wallpaper Engine scenes also need `yay -S linux-wallpaperengine-git`.
 
 Then:
 
@@ -35,7 +92,11 @@ the system's (`localectl`), and asks you to confirm when run in a terminal. It i
 **Update:**
 
 ```bash
-cd ~/Fanusshell && git pull && scripts/install.sh
+git -C ~/Fanusshell pull
+```
+
+```bash
+~/Fanusshell/scripts/install.sh
 ```
 
 **Go back** to how it was before Fanusshell:

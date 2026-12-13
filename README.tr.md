@@ -12,14 +12,71 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Kurulum
 
-Tek komut. AUR aracın yoksa önce `yay` kurulur, sonra bütün paketler, sonra Fanusshell:
+### 1. AUR aracı
+
+`yay` ya da `paru` zaten kuruluysa geç.
 
 ```bash
-sudo pacman -S --needed git && git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell && ~/Fanusshell/scripts/deps.sh && ~/Fanusshell/scripts/install.sh
+sudo pacman -S --needed base-devel git
+```
+
+```bash
+git clone https://aur.archlinux.org/yay-bin.git
+```
+
+```bash
+makepkg -si -D yay-bin
+```
+
+### 2. Arayüz
+
+```bash
+yay -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync jq ttf-material-symbols-variable ttf-rubik-vf qt6-imageformats
+```
+
+### 3. Uygulamalar
+
+```bash
+yay -S --needed kitty firefox nautilus code
+```
+
+### 4. Araçlar
+
+```bash
+yay -S --needed grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify hyprsunset wf-recorder
+```
+
+### 5. Sistem
+
+`tlp` kullanıyorsan `power-profiles-daemon`'ı, ağı başka bir program yönetiyorsa `NetworkManager`'ı çıkar.
+
+```bash
+yay -S --needed networkmanager bluez upower power-profiles-daemon polkit-gnome gnome-keyring sddm
+```
+
+```bash
+sudo systemctl enable --now NetworkManager bluetooth
+```
+
+### 6. Wallpaper Engine
+
+Yalnızca Wallpaper Engine sahneleri için; kaynaktan derlenir, uzun sürer.
+
+```bash
+yay -S --needed linux-wallpaperengine-git
+```
+
+### 7. Fanusshell
+
+```bash
+git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
+```
+
+```bash
+~/Fanusshell/scripts/install.sh
 ```
 
 Kurulum hiçbir şeyi kopyalamadan önce ayarları doğrular ve mevcut olanları yedekler.
-Wallpaper Engine sahneleri için ayrıca `yay -S linux-wallpaperengine-git`.
 
 Sonra:
 
@@ -35,7 +92,11 @@ dosyasında saklanır; sonraki kurulumlar ona dokunmaz.
 **Güncelleme:**
 
 ```bash
-cd ~/Fanusshell && git pull && scripts/install.sh
+git -C ~/Fanusshell pull
+```
+
+```bash
+~/Fanusshell/scripts/install.sh
 ```
 
 **Fanusshell'den önceki hale dönmek için:**
