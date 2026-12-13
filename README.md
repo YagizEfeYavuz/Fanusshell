@@ -17,7 +17,7 @@ sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync
 ## Kurulum
 
 ```bash
-git clone <repo-adresi> ~/Fishy
+git clone https://github.com/YagizEfeYavuz/Fishy.git ~/Fishy
 ```
 
 ```bash
