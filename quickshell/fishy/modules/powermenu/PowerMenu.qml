@@ -61,14 +61,14 @@ Scope {
         Quickshell.execDetached(action.command);
     }
 
-    // Menüdeki hareketli resim. Kendi GIF'in: ~/.config/fishy/power.gif
-    // (yoksa Caelestia'nınki; o da yoksa resimsiz). Resim repoda tutulmaz.
-    property string gif: ""
+    // Menüdeki maskot (assets/mascot.py ile üretilen özgün çizim).
+    // Kendi resmin için: ~/.config/fishy/power.webp ya da power.gif
+    property string mascot: ""
 
     Process {
         running: true
-        command: ["sh", "-c", 'for f in "$HOME/.config/fishy/power.gif" /etc/xdg/quickshell/caelestia/assets/kurukuru.gif; do [ -f "$f" ] && { printf %s "$f"; break; }; done']
-        stdout: StdioCollector { onStreamFinished: root.gif = text }
+        command: ["sh", "-c", 'for f in "$HOME/.config/fishy/power.webp" "$HOME/.config/fishy/power.gif" "$1"; do [ -f "$f" ] && { printf %s "$f"; break; }; done', "sh", Quickshell.shellDir + "/assets/mascot.webp"]
+        stdout: StdioCollector { onStreamFinished: root.mascot = text }
     }
 
     IpcHandler {
@@ -162,14 +162,14 @@ Scope {
 
                     AnimatedImage {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        visible: root.gif !== ""
-                        source: root.gif === "" ? "" : "file://" + root.gif
+                        visible: root.mascot !== ""
+                        source: root.mascot === "" ? "" : "file://" + root.mascot
                         width: 166
-                        height: 140
+                        height: 146
                         fillMode: Image.PreserveAspectFit
                         playing: window.visible
                         // Onay beklerken hızlanır.
-                        speed: root.armed ? 1.8 : 0.8
+                        speed: root.armed ? 1.8 : 1.0
                         // Menüyle birlikte zıplayarak gelir.
                         scale: 0.4 + 0.6 * window.progress
                         rotation: (1 - window.progress) * -25

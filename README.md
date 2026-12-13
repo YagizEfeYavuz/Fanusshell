@@ -171,10 +171,11 @@ ekrandaki "Klasik kilit" yazısına tıklanırsa kilidi hyprlock devralır
 (`misc:allow_session_lock_restore`). `Super+L` ve boşta kilidi şimdilik
 hyprlock kullanır.
 
-## Güç menüsündeki resim
+## Güç menüsündeki maskot
 
-`~/.config/fishy/power.gif` varsa o, yoksa kuruluysa Caelestia'nın GIF'i
-gösterilir. Resim dosyası repoya dahil değildir.
+Balık kapüşonlu Fishy maskotu bu repo için çizilmiş özgün bir karakterdir
+(`quickshell/fishy/assets/mascot.py` üretir). Kendi resmini kullanmak için
+`~/.config/fishy/power.webp` ya da `power.gif` koy.
 
 ## Ayarlar penceresi
 
