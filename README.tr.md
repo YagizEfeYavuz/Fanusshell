@@ -9,61 +9,17 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 - Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi.
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
-- Hepsi resmi depolarda; yalnızca `ttf-rubik-vf` yazı tipi ve `linux-wallpaperengine`
-  (isteğe bağlı) AUR'da.
-
-**1. Zorunlu:**
-
-```bash
-sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync git jq ttf-material-symbols-variable qt6-imageformats
-```
-
-Arayüzün yazı tipi Rubik (AUR; kendi AUR aracını kullan). Kurulu değilse başka bir yazı tipi görünür.
-
-```bash
-yay -S ttf-rubik-vf
-```
-
-**2. Kısayollarda kullanılanlar** (başka uygulama kullanıyorsan `hypr/keybinds.lua` içinde değiştir):
-
-```bash
-sudo pacman -S --needed kitty firefox nautilus code grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify
-```
-
-**3. Wi-Fi, Bluetooth, pil ve güç profili denetimleri için:**
-
-```bash
-sudo pacman -S --needed networkmanager bluez upower power-profiles-daemon
-```
-
-Wi-Fi ve Bluetooth zaten çalışmıyorsa (ağı başka bir program yönetiyorsa NetworkManager'ı atla):
-
-```bash
-sudo systemctl enable --now NetworkManager bluetooth
-```
-
-**4. İsteğe bağlı:**
-
-| Paket | Ne için |
-|---|---|
-| `hyprsunset` | gece ışığı |
-| `wf-recorder` | ekran kaydı |
-| `polkit-gnome` | uygulamaların yetki (parola) penceresi |
-| `gnome-keyring` | uygulamaların kayıtlı parolaları |
-| `sddm` | giriş ekranı teması |
-| `linux-wallpaperengine` (AUR) | Wallpaper Engine sahneleri |
 
 ## Kurulum
 
-```bash
-git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
-```
+Tek komut. AUR aracın yoksa önce `yay` kurulur, sonra bütün paketler, sonra Fanusshell:
 
 ```bash
-~/Fanusshell/scripts/install.sh
+sudo pacman -S --needed git && git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell && ~/Fanusshell/scripts/deps.sh && ~/Fanusshell/scripts/install.sh
 ```
 
 Kurulum hiçbir şeyi kopyalamadan önce ayarları doğrular ve mevcut olanları yedekler.
+Wallpaper Engine sahneleri için ayrıca `yay -S linux-wallpaperengine-git`.
 
 Sonra:
 

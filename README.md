@@ -9,62 +9,17 @@ interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in Eng
 
 - Arch Linux or a distribution based on it. Tested on CachyOS.
 - Hyprland >= 0.55 (Lua config). Tested with 0.57.2.
-- Everything is in the official repositories, except the `ttf-rubik-vf` font and
-  `linux-wallpaperengine` (optional), which are in the AUR.
-
-**1. Required:**
-
-```bash
-sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync git jq ttf-material-symbols-variable qt6-imageformats
-```
-
-The interface font is Rubik (AUR; use your AUR helper). Without it another font is used.
-
-```bash
-yay -S ttf-rubik-vf
-```
-
-**2. Used by the keybinds** (swap the apps in `hypr/keybinds.lua` if you use others):
-
-```bash
-sudo pacman -S --needed kitty firefox nautilus code grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify
-```
-
-**3. For the Wi-Fi, Bluetooth, battery and power profile controls:**
-
-```bash
-sudo pacman -S --needed networkmanager bluez upower power-profiles-daemon
-```
-
-If Wi-Fi and Bluetooth are not already running (skip NetworkManager if something else
-manages your network):
-
-```bash
-sudo systemctl enable --now NetworkManager bluetooth
-```
-
-**4. Optional:**
-
-| Package | For |
-|---|---|
-| `hyprsunset` | night light |
-| `wf-recorder` | screen recording |
-| `polkit-gnome` | password prompts from apps |
-| `gnome-keyring` | saved passwords of apps |
-| `sddm` | the login screen theme |
-| `linux-wallpaperengine` (AUR) | Wallpaper Engine scenes |
 
 ## Install
 
-```bash
-git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
-```
+One command. It installs the AUR helper (`yay`) if you have none, then every package, then Fanusshell:
 
 ```bash
-~/Fanusshell/scripts/install.sh
+sudo pacman -S --needed git && git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell && ~/Fanusshell/scripts/deps.sh && ~/Fanusshell/scripts/install.sh
 ```
 
 The installer checks the config and backs up your current one before copying anything.
+Wallpaper Engine scenes also need `yay -S linux-wallpaperengine-git`.
 
 Then:
 
