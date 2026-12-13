@@ -1,5 +1,6 @@
 // Fishy arayüz katmanının giriş noktası: `qs -c fishy`
 // Üst bar yok.
+import QtQuick
 import Quickshell
 import qs.modules.clipboard
 import qs.modules.desktop
