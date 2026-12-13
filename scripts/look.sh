@@ -10,7 +10,8 @@ opt() { hyprctl getoption -j "$1"; }
 if (($# == 0)); then
     jq -n \
         --argjson rounding "$(opt decoration:rounding | jq .int)" \
-        --argjson gaps_out "$(opt general:gaps_out | jq '.css | split(" ")[0] | tonumber')" \
+        --argjson gaps_out "$(opt general:gaps_out | jq '.css | split(" ")[1] | tonumber')" \
+        --argjson top_space "$(opt general:gaps_out | jq '.css | split(" ")[0] | tonumber')" \
         --argjson gaps_in "$(opt general:gaps_in | jq '.css | split(" ")[0] | tonumber')" \
         --argjson border_size "$(opt general:border_size | jq .int)" \
         --argjson blur "$(opt decoration:blur:enabled | jq '.bool // (.int == 1)')" \
@@ -22,7 +23,7 @@ fi
 key="$1" value="${2:-}"
 # look.lua Lua kodu olarak çalışır: yalnızca bilinen anahtar ve güvenli değer yaz.
 case "$key" in
-    rounding | gaps_out | gaps_in | border_size) [[ $value =~ ^[0-9]{1,2}$ ]] ;;
+    rounding | gaps_out | gaps_in | border_size | top_space) [[ $value =~ ^[0-9]{1,2}$ ]] ;;
     blur | animations) [[ $value == true || $value == false ]] ;;
     *) false ;;
 esac || { echo "kullanım: fishy look [ayar değer]" >&2; exit 1; }
