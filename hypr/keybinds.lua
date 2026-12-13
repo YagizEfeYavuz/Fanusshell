@@ -65,7 +65,7 @@ run("CTRL + ALT + Delete", powermenu)
 run(mod .. " + Escape", powermenu)
 run(mod .. " + I", "qs ipc -c fanusshell call settings toggle")
 run(mod .. " + L", lock)
-run(mod .. " + SHIFT + L", "systemctl suspend")
+run(mod .. " + SHIFT + L", home .. "/.local/bin/fanusshell suspend")
 
 -- Duvar kağıdı: rastgele seç, renkleri yeniden üret.
 run(mod .. " + SHIFT + W", home .. "/.local/bin/fanusshell wallpaper random")
@@ -102,8 +102,12 @@ hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mod .. " + ALT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Ekran görüntüsü
-run(mod .. " + SHIFT + S", [[grim -g "$(slurp)" - | wl-copy]])
-run("Print", [[mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png]])
+local fanusshell = home .. "/.local/bin/fanusshell"
+run(mod .. " + SHIFT + S", fanusshell .. " shot region")
+run("Print", fanusshell .. " shot screen")
+-- Ekran kaydı: aynı tuşlar durdurur.
+run(mod .. " + SHIFT + R", fanusshell .. " record region")
+run(mod .. " + ALT + R", fanusshell .. " record screen")
 
 -- Medya tuşları (locked: kilit ekranında da çalışır)
 local held = { locked = true, repeating = true }

@@ -23,7 +23,7 @@ Scope {
           command: ["systemctl", "reboot"] },
         // hypridle yoksa uyumadan önce kilidi biz açarız.
         { id: "suspend", label: I18n.t("Uyku", "Sleep"), icon: "bedtime", key: Qt.Key_U, confirm: false,
-          command: ["sh", "-c", "pidof hypridle >/dev/null || { \"$HOME/.local/bin/fanusshell\" lock & sleep 1; }; systemctl suspend"] },
+          command: ["sh", "-c", "exec \"$HOME/.local/bin/fanusshell\" suspend"] },
         { id: "logout", label: I18n.t("Oturumu Kapat", "Log out"), icon: "logout", key: Qt.Key_O, confirm: true,
           command: ["sh", "-c", "hyprctl dispatch 'hl.dsp.exit()' || loginctl terminate-session \"$XDG_SESSION_ID\""] },
         { id: "lock", label: I18n.t("Kilitle", "Lock"), icon: "lock", key: Qt.Key_L, confirm: false,

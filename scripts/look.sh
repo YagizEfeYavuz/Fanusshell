@@ -3,6 +3,7 @@
 #   look.sh                 geçerli değerleri JSON olarak yaz
 #   look.sh <ayar> <değer>  kaydet (~/.config/hypr/look.lua) ve uygula
 set -euo pipefail
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 FILE="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/look.lua"
 
 opt() { hyprctl getoption -j "$1"; }
@@ -25,7 +26,7 @@ case "$key" in
     rounding | gaps_out | gaps_in | border_size) [[ $value =~ ^[0-9]{1,2}$ ]] ;;
     blur | animations) [[ $value == true || $value == false ]] ;;
     *) false ;;
-esac || { echo "kullanım: fanusshell look [ayar değer]" >&2; exit 1; }
+esac || { echo "$(t "kullanım: fanusshell look [ayar değer]" "usage: fanusshell look [key value]")" >&2; exit 1; }
 
 declare -A settings=()
 if [[ -f $FILE ]]; then
@@ -34,7 +35,7 @@ if [[ -f $FILE ]]; then
 fi
 settings[$key]="$value"
 {
-    echo "-- Ayarlar penceresi yazar; silersen Fanusshell varsayılanlarına dönülür."
+    echo "-- $(t "Ayarlar penceresi yazar; silersen Fanusshell varsayılanlarına dönülür." "Written by Settings; delete it to get the Fanusshell defaults back.")"
     echo "return {"
     for k in "${!settings[@]}"; do printf '    %s = %s,\n' "$k" "${settings[$k]}"; done
     echo "}"

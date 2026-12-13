@@ -15,7 +15,7 @@ THEME_DIR=/usr/share/sddm/themes/fanusshell
 CONF=/etc/sddm.conf.d/zz-fanusshell.conf
 
 die() {
-    echo "Hata: $*" >&2
+    echo "$(t "Hata: $*" "Error: $*")" >&2
     exit 1
 }
 
@@ -28,7 +28,7 @@ render_scene() {
     [[ -s $cache ]] && { cp -- "$cache" "$out"; return 0; }
     command -v linux-wallpaperengine >/dev/null || return 1
     size="$(hyprctl monitors -j 2>/dev/null | jq -r '.[0] | "\(.width)x\(.height)"')" || size=1920x1080
-    echo "==> Duvar kağıdı sahnesinden kare alınıyor (kısa süre bir pencere açılır)"
+    echo "$(t "==> Duvar kağıdı sahnesinden kare alınıyor (kısa süre bir pencere açılır)" "==> Grabbing a frame from the wallpaper scene (a window opens briefly)")"
     linux-wallpaperengine --window "0x0x$size" --silent --screenshot "$out" \
         --screenshot-delay 90 "$id" >/dev/null 2>&1 &
     pid=$!
@@ -83,7 +83,7 @@ case "${1:-}" in
     install)
         [[ $EUID -ne 0 ]] || die "$(t "sudo ile çağırma; gerekince betik kendisi ister" "do not run with sudo; the script asks when it needs it")"
         build
-        echo "==> Kuruluyor: $THEME_DIR"
+        echo "$(t "==> Kuruluyor: $THEME_DIR" "==> Installing: $THEME_DIR")"
         sudo sh -ec '
             rm -rf -- "$2"
             mkdir -p -- "$2" "$(dirname -- "$3")"

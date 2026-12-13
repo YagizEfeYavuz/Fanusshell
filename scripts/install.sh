@@ -10,6 +10,33 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
 # matugen'in (veya wallpaper.sh'ın) yazdığı dosyalar: yalnızca yoksa kopyalanır.
 GENERATED=(colors.lua hyprlock-colors.conf hyprlock-wallpaper.conf hyprlock-lang.conf)
 
+# Klavye düzeni ilk kurulumda bir kez seçilir: eldeki input.lua'da yazan,
+# yoksa sistemin düzeni; terminalden çalışıyorsa sorulur.
+choose_keyboard() {
+    local input="$CONFIG_HOME/hypr/input.lua" layouts='^[[:lower:]]+(,[[:lower:]]+)*$' answer
+    KB_LAYOUT="" KB_VARIANT=""
+    [[ -e $CONFIG_HOME/hypr/keyboard.lua ]] && return 0
+    if [[ -f $input ]]; then
+        KB_LAYOUT="$(sed -nE 's/^[[:space:]]*kb_layout[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/p' "$input" | head -n1)"
+        KB_VARIANT="$(sed -nE 's/^[[:space:]]*kb_variant[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/p' "$input" | head -n1)"
+    fi
+    if [[ -z $KB_LAYOUT ]] && command -v localectl >/dev/null; then
+        KB_LAYOUT="$(localectl status 2>/dev/null | sed -nE 's/^[[:space:]]*X11 Layout:[[:space:]]*//p')"
+        KB_VARIANT="$(localectl status 2>/dev/null | sed -nE 's/^[[:space:]]*X11 Variant:[[:space:]]*//p')"
+    fi
+    # Değerler Lua koduna yazılır: yalnızca güvenli karakterler.
+    [[ $KB_LAYOUT =~ $layouts ]] || KB_LAYOUT=tr KB_VARIANT=""
+    [[ $KB_VARIANT =~ ^[[:lower:][:digit:]_,-]*$ ]] || KB_VARIANT=""
+    [[ -t 0 ]] || return 0
+    while true; do
+        read -r -p "$(t "Klavye düzeni" "Keyboard layout") [$KB_LAYOUT]: " answer || return 0
+        [[ -n $answer && $answer != "$KB_LAYOUT" ]] || return 0
+        [[ $answer =~ $layouts ]] && break
+        echo "$(t "Örnek: tr, us, de ya da tr,us" "Examples: tr, us, de or tr,us")"
+    done
+    KB_LAYOUT="$answer" KB_VARIANT=""
+}
+
 # Repo dosyalarını bir hypr klasörüne yerleştirir. Fanusshell'e ait olmayan
 # dosyalara dokunulmaz; üretilen dosyalar yalnızca yoksa kopyalanır.
 deploy_hypr() { # $1 = hedef klasör
@@ -20,10 +47,15 @@ deploy_hypr() { # $1 = hedef klasör
         [[ -e $dest/$g ]] || cp -- "$REPO/hypr/$g" "$dest/$g"
     done
     rsync -a "${excludes[@]}" "$REPO/hypr/" "$dest/"
+    [[ -e $dest/keyboard.lua ]] ||
+        printf -- '-- Klavye düzeni (hyprland kb_layout / kb_variant).\nreturn { layout = "%s", variant = "%s" }\n' \
+            "$KB_LAYOUT" "$KB_VARIANT" >"$dest/keyboard.lua"
     [[ -e $dest/user.lua ]] || cp -- "$REPO/hypr/user.lua.example" "$dest/user.lua"
     # Giriş dosyası en son: Hyprland yeniden yüklediğinde modüller yerinde olsun.
     cp -- "$REPO/hypr/hyprland.lua" "$dest/hyprland.lua"
 }
+
+choose_keyboard
 
 # 1. Bozuk bir config canlıya hiç ulaşmasın: sonucu önce geçici klasörde
 # kur (user.lua ve onun require ettikleri dahil) ve orada doğrula.
@@ -39,7 +71,7 @@ if ! out="$(Hyprland --verify-config -c "$staging/hyprland.lua" 2>&1)"; then
 fi
 
 # 2. Yedek (+ Fanusshell öncesi halin döndürmeye girmeyen tek seferlik kopyası).
-echo "==> Yedekleniyor"
+echo "$(t "==> Yedekleniyor" "==> Backing up")"
 "$REPO/scripts/backup.sh"
 if [[ ! -e $DATA_HOME/fanusshell-original ]]; then
     latest="$("$REPO/scripts/backup.sh" --list | tail -n1)"
@@ -56,7 +88,7 @@ deploy_hypr "$CONFIG_HOME/hypr"
 "$REPO/scripts/lang.sh" sync
 
 if [[ -e $CONFIG_HOME/quickshell/shell.qml ]]; then
-    echo "Uyarı: ~/.config/quickshell/shell.qml var; bu durumda 'qs -c fanusshell' bulunamaz." >&2
+    echo "$(t "Uyarı: ~/.config/quickshell/shell.qml var; bu durumda 'qs -c fanusshell' bulunamaz." "Warning: ~/.config/quickshell/shell.qml exists, so 'qs -c fanusshell' will not be found.")" >&2
 fi
 
 # 4. Açık bir Hyprland oturumu varsa uygula.

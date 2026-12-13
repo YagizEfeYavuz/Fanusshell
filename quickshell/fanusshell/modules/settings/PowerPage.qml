@@ -13,6 +13,11 @@ Page {
     readonly property var battery: UPower.displayDevice
 
     // brightnessctl -m çıktısı: cihaz,sınıf,ham,yüzde%,en-çok
+    function batteryText(fraction, onBattery) {
+        return I18n.percent(Math.round(fraction * 100)) + " · "
+            + (onBattery ? I18n.t("pilde", "on battery") : I18n.t("prizde", "plugged in"));
+    }
+
     Process {
         command: ["brightnessctl", "-m"]
         running: true
@@ -46,8 +51,43 @@ Page {
             visible: page.battery?.isLaptopBattery ?? false
             icon: "battery_full"
             title: I18n.t("Pil", "Battery")
-            subtitle: "%" + Math.round((page.battery?.percentage ?? 0) * 100)
-                + (UPower.onBattery ? " · pilde" : " · prizde")
+            subtitle: page.batteryText(page.battery?.percentage ?? 0, UPower.onBattery)
+        }
+    }
+
+    Card {
+        Component.onCompleted: NightLight.refresh()
+
+        SettingRow {
+            icon: "bedtime"
+            title: I18n.t("Gece ışığı", "Night light")
+            subtitle: NightLight.available ? I18n.t("Ekranı sıcak renge çeker", "Warms the screen colours")
+                : I18n.t("Önce hyprsunset kurulmalı", "Install hyprsunset first")
+            MSwitch {
+                visible: NightLight.available
+                checked: NightLight.on
+                onToggled: NightLight.toggle()
+            }
+        }
+        SettingRow {
+            visible: NightLight.available
+            icon: "thermostat"
+            title: I18n.t("Sıcaklık", "Warmth")
+
+            Repeater {
+                model: [
+                    { kelvin: 5000, text: I18n.t("Hafif", "Mild") },
+                    { kelvin: 4000, text: I18n.t("Orta", "Medium") },
+                    { kelvin: 3000, text: I18n.t("Güçlü", "Strong") }
+                ]
+
+                Chip {
+                    required property var modelData
+                    text: modelData.text
+                    filled: NightLight.temperature === modelData.kelvin
+                    onClicked: NightLight.setTemperature(modelData.kelvin)
+                }
+            }
         }
     }
 

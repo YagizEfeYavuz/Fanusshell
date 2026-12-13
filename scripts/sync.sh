@@ -3,13 +3,15 @@
 # repoya almak için. user.lua ve matugen'in ürettiği dosyalar alınmaz.
 set -euo pipefail
 
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
+
 REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 LIVE="$CONFIG_HOME/hypr"
 
 # Kurulu Fanusshell değilse (ör. eski yedeğe dönüldüyse) repoyu ezme.
 grep -q '^-- Fanusshell' "$LIVE/hyprland.lua" 2>/dev/null ||
-    { echo "Canlı config Fanusshell değil; sync iptal." >&2; exit 1; }
+    { echo "$(t "Canlı config Fanusshell değil; sync iptal." "The live config is not Fanusshell; sync cancelled.")" >&2; exit 1; }
 
 # Giriş dosyasının require ettiği modüller (yeni eklenenler dahil) + conf'lar.
 mapfile -t modules < <(grep -oP '^require\("\K[^"]+' "$LIVE/hyprland.lua" | grep -vx -e user -e colors)

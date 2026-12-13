@@ -1,5 +1,6 @@
 # Kişisel / makineye özel
 hypr/user.lua
+hypr/keyboard.lua
 *.local
 
 # Yedek ve geçici dosyalar

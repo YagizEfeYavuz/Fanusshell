@@ -22,6 +22,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("qs -c fanusshell -n -d")
 
     hl.exec_cmd(home .. "/.local/bin/fanusshell wallpaper restore")
+    hl.exec_cmd(home .. "/.local/bin/fanusshell night restore")
     if_installed("hypridle")
     if_installed("cliphist", "wl-paste --type text --watch cliphist store")
     if_installed("cliphist", "wl-paste --type image --watch cliphist store")

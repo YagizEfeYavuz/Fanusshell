@@ -1,6 +1,11 @@
+-- Klavye düzeni keyboard.lua'da: install.sh bir kez yazar, sonra üzerine yazmaz.
+local ok, kb = pcall(require, "keyboard")
+kb = ok and type(kb) == "table" and kb or {}
+
 hl.config({
     input = {
-        kb_layout    = "tr",
+        kb_layout    = kb.layout or "tr",
+        kb_variant   = kb.variant or "",
         repeat_delay = 250,
         repeat_rate  = 35,
         follow_mouse = 1,

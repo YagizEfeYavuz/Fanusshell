@@ -81,6 +81,7 @@ Singleton {
     // --- Hava durumu: yalnızca widget açık ve şehir yazılıysa sorulur. ---
     property var weather: null
     property bool weatherError: false
+    property int weatherRetryMs: 60 * 1000 // başarısız istekten sonra (açılışta internet yok)
     readonly property bool wantsWeather: isOn("weather") && city !== ""
     onWantsWeatherChanged: if (wantsWeather && weather === null) fetchWeather()
 
@@ -124,6 +125,13 @@ Singleton {
         interval: 30 * 60 * 1000
         repeat: true
         running: store.wantsWeather
+        onTriggered: store.fetchWeather()
+    }
+
+    Timer {
+        interval: store.weatherRetryMs
+        repeat: true
+        running: store.wantsWeather && store.weatherError
         onTriggered: store.fetchWeather()
     }
 

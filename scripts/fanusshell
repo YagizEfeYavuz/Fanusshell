@@ -7,7 +7,8 @@ HERE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 cmd="${1:-help}"
 shift || true
 case "$cmd" in
-    install | sync | backup | restore | wallpaper | look | sddm | lock | lang) exec "$HERE/$cmd.sh" "$@" ;;
+    install | sync | backup | restore | wallpaper | look | sddm | lock | lang | suspend | night) exec "$HERE/$cmd.sh" "$@" ;;
+    shot | record) exec "$HERE/capture.sh" "$cmd" "$@" ;;
     menu) exec qs ipc -c fanusshell call powermenu toggle ;;
     *)
         if [[ $(fanusshell_lang) == tr ]]; then cat <<'EOF'

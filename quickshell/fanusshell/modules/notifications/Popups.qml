@@ -79,7 +79,9 @@ PanelWindow {
 
             Timer {
                 running: toast.modelData.urgency !== NotificationUrgency.Critical
-                interval: 6000
+                // Fanusshell kendi süresini verebilir (kayıt başlamadan kaybolan uyarı).
+                interval: toast.modelData.appName === "Fanusshell" && toast.modelData.expireTimeout > 0
+                    ? toast.modelData.expireTimeout : 6000
                 onTriggered: Notifs.hidePopup(toast.modelData)
             }
         }

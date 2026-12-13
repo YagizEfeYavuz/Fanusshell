@@ -32,6 +32,19 @@ Page {
             asking = net.name;
     }
 
+    // Kayıtlı parola eskimiş olabilir: hata olunca yenisi sorulur.
+    function failed(net) {
+        error = net.name + I18n.t(": bağlanılamadı (parola yanlış olabilir)", ": could not connect (wrong password?)");
+        if (net.security !== WifiSecurityType.Open)
+            asking = net.name;
+    }
+
+    function forget(net) {
+        net.forget();
+        asking = "";
+        error = "";
+    }
+
     Card {
         SettingRow {
             icon: "wifi"
@@ -64,9 +77,7 @@ Page {
 
                 Connections {
                     target: item.modelData
-                    function onConnectionFailed() {
-                        page.error = item.modelData.name + I18n.t(": bağlanılamadı (parola yanlış olabilir)", ": could not connect (wrong password?)");
-                    }
+                    function onConnectionFailed() { page.failed(item.modelData); }
                 }
 
                 SettingRow {
@@ -78,6 +89,12 @@ Page {
                         : item.modelData.security === WifiSecurityType.Open ? I18n.t("Açık ağ", "Open network") : I18n.t("Parola gerekli", "Password required")
                     active: item.modelData.connected
                     onClicked: page.pick(item.modelData)
+
+                    Chip {
+                        visible: item.modelData.known
+                        text: I18n.t("Unut", "Forget")
+                        onClicked: page.forget(item.modelData)
+                    }
                 }
 
                 Rectangle {

@@ -1,0 +1,20 @@
+# Her push ve pull request'te betik denetimi ve testler.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install packages
+        run: pacman -Syu --noconfirm git lua jq rsync procps-ng shellcheck quickshell
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck -S error scripts/*.sh scripts/fanusshell tests/*.sh
+      - name: Tests
+        run: tests/run.sh

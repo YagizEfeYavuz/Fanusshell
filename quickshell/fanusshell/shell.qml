@@ -11,6 +11,7 @@ import qs.modules.osd
 import qs.modules.powermenu
 import qs.modules.quick
 import qs.modules.settings
+import qs.services
 
 ShellRoot {
     // Güncellemede ekranın (videonun) üstüne "yeniden yüklendi" balonu çıkmasın.
@@ -31,4 +32,5 @@ ShellRoot {
     Settings {}   // Super+I
     Overview {}   // Super+Tab
     Cheatsheet {} // Super+F1
+    BatteryWatch {} // düşük pil uyarısı
 }

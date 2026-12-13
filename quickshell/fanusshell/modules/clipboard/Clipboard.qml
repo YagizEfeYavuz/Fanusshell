@@ -12,10 +12,8 @@ import qs.services
 Scope {
     id: root
 
-    property var entries: [] // { line, id, text, image }
+    readonly property var entries: ClipHistory.entries
     property bool confirmWipe: false
-
-    function refresh() { list.running = true; }
 
     function matches(query) {
         const q = query.trim().toLocaleLowerCase();
@@ -26,14 +24,12 @@ Scope {
         if (!entry)
             return;
         Prefs.clipboardOpen = false;
-        Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | cliphist decode | wl-copy', "sh", entry.line]);
+        ClipHistory.copy(entry);
     }
 
     function remove(entry) {
-        if (!entry)
-            return;
-        entries = entries.filter(e => e !== entry);
-        Quickshell.execDetached(["sh", "-c", 'printf "%s" "$1" | cliphist delete', "sh", entry.line]);
+        if (entry)
+            ClipHistory.remove(entry);
     }
 
     function wipe() {
@@ -42,8 +38,7 @@ Scope {
             return;
         }
         confirmWipe = false;
-        entries = [];
-        Quickshell.execDetached(["cliphist", "wipe"]);
+        ClipHistory.wipe();
     }
 
     IpcHandler {
@@ -53,19 +48,6 @@ Scope {
             Prefs.clipboardOpen = !Prefs.clipboardOpen;
         }
         function close(): void { Prefs.clipboardOpen = false; }
-    }
-
-    Process {
-        id: list
-        command: ["cliphist", "list"]
-        stdout: StdioCollector {
-            onStreamFinished: root.entries = text.split("\n").filter(l => l !== "").slice(0, 200).map(line => {
-                const tab = line.indexOf("\t");
-                const body = line.slice(tab + 1);
-                const image = body.startsWith("[[ binary data") && /(png|jpg|jpeg|bmp|webp|gif)/.test(body);
-                return { line: line, id: line.slice(0, tab), text: body, image: image };
-            })
-        }
     }
 
     PanelWindow {
@@ -91,11 +73,11 @@ Scope {
         onVisibleChanged: {
             root.confirmWipe = false;
             if (visible) {
-                root.refresh();
+                ClipHistory.refresh();
                 field.forceActiveFocus();
             } else {
                 field.text = "";
-                root.entries = [];
+                ClipHistory.close();
             }
         }
 
@@ -213,7 +195,7 @@ Scope {
                         radius: 14
                         color: "transparent"
 
-                        readonly property string path: Quickshell.env("XDG_RUNTIME_DIR") + "/fanusshell-clip-" + row.modelData.id
+                        readonly property string path: ClipHistory.thumbPath(row.modelData.id)
 
                         Image {
                             id: picture
@@ -225,7 +207,7 @@ Scope {
 
                         Process {
                             running: row.modelData.image
-                            command: ["sh", "-c", 'printf "%s" "$1" | cliphist decode > "$2"', "sh", row.modelData.line, thumb.path]
+                            command: ["sh", "-c", 'mkdir -p -m 700 "$(dirname "$2")" && printf "%s" "$1" | cliphist decode > "$2"', "sh", row.modelData.line, thumb.path]
                             onExited: picture.source = "file://" + thumb.path
                         }
                     }

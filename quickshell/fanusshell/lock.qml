@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.modules.lock
+import qs.services
 
 ShellRoot {
     id: root
@@ -61,7 +62,7 @@ ShellRoot {
         active: root.preview
 
         FloatingWindow {
-            title: "Fanusshell Kilit Önizleme"
+            title: I18n.t("Fanusshell Kilit Önizleme", "Fanusshell Lock Preview")
             implicitWidth: 1366
             implicitHeight: 768
             color: "black"

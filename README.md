@@ -14,6 +14,7 @@ interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in Eng
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
 - `matugen`, `awww` (the new name of swww), `hypridle`
 - Used by the keybinds: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
+- Optional: `hyprsunset` (night light), `wf-recorder` (screen recording)
 
 ```bash
 sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
@@ -33,8 +34,9 @@ The installer checks the config and backs up your current one before copying any
 If you move the repo afterwards, run `install.sh` again from the new place
 (`~/.local/bin/fanusshell` points into the repo).
 
-**The keyboard layout is set to Turkish.** Change it in `hypr/input.lua` before installing,
-or in `~/.config/hypr/input.lua` afterwards.
+**Keyboard layout:** the first install keeps the layout already in your `input.lua`, or takes
+the system's (`localectl`), and asks you to confirm when run in a terminal. It is stored in
+`~/.config/hypr/keyboard.lua`; later installs leave that file alone.
 
 ## Language
 
@@ -112,6 +114,10 @@ subfolders, `fanusshell` included.
 | `fanusshell lock [test\|preview]` | animated lock screen |
 | `fanusshell sddm <preview\|install\|remove>` | login screen theme |
 | `fanusshell lang [tr\|en\|auto]` | interface language |
+| `fanusshell night [on\|off\|toggle\|temp K]` | night light (1000–6500 K) |
+| `fanusshell shot <region\|screen>` | screenshot |
+| `fanusshell record [region\|screen\|stop]` | start or stop screen recording |
+| `fanusshell suspend` | lock and sleep |
 
 ### Wallpaper Engine
 
@@ -151,6 +157,7 @@ If Hyprland will not start, from a TTY (Ctrl+Alt+F3): `~/Fanusshell/scripts/rest
 | `Super+1..0` | Workspace; `+Alt` move window, `+Shift` move silently |
 | `Super+Shift+W` | Random wallpaper |
 | `Super+Shift+S` / `Print` | Region / full screenshot |
+| `Super+Shift+R` / `Super+Alt+R` | Record a region / the screen; press again to stop |
 
 In the power menu: `← →` select, `Enter` apply, `Esc` close, or the letters `K Y U O L`.
 Shut down, restart and log out ask for a second press.
@@ -170,6 +177,25 @@ Shut down, restart and log out ask for a second press.
 - **Indicator:** appears on the right edge when volume or brightness changes.
 
 The shell shows notifications itself; do not run `mako` or `dunst` next to it.
+
+## Night light, screenshots and recording
+
+- **Night light:** quick settings, or `Super+I` → **Power and display** (mild, medium, strong).
+  It is restored at the next login if you leave it on. Needs `hyprsunset`.
+- **Screenshots:** a region goes to the clipboard, the full screen to `~/Pictures/Screenshots`;
+  a notification shows the picture.
+- **Recording:** `~/Videos/Recordings`, without sound. Also a tile in quick settings.
+  Needs `wf-recorder`.
+- **Low battery:** a warning at 20% and an urgent one at 10%, while on battery.
+
+## Tests
+
+```bash
+tests/run.sh
+```
+
+They run in a temporary home folder with fake system commands and open nothing on screen.
+GitHub runs them, plus shellcheck, on every push and pull request.
 
 ## Desktop widgets
 

@@ -14,6 +14,7 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
 - `matugen`, `awww` (swww'nin yeni adı), `hypridle`
 - Kısayollarda geçenler: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
+- İsteğe bağlı: `hyprsunset` (gece ışığı), `wf-recorder` (ekran kaydı)
 
 ```bash
 sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
@@ -32,6 +33,10 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalıştır
 (`~/.local/bin/fanusshell` repo'ya bağlıdır).
 
+**Klavye düzeni:** ilk kurulum `input.lua`'nda yazan düzeni korur, yoksa sistemin düzenini
+(`localectl`) alır; terminalden çalıştırınca onaylamanı ister. `~/.config/hypr/keyboard.lua`
+dosyasında saklanır; sonraki kurulumlar ona dokunmaz.
+
 ## Yapı ve bağlantılar
 
 ```
@@ -49,7 +54,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 |---|---|
 | `hypr/env.lua` | Ortam değişkenleri |
 | `hypr/monitors.lua` | Ekran kuralları |
-| `hypr/input.lua` | Klavye (tr), touchpad, hareketler |
+| `hypr/input.lua` | Klavye, touchpad, hareketler |
 | `hypr/keybinds.lua` | Kısayollar ve uygulama adları |
 | `hypr/appearance.lua` | Boşluk, köşe, gölge, blur, renk |
 | `hypr/animations.lua` | Yay ve bezier eğrileri |
@@ -95,6 +100,10 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `fanusshell menu` | güç menüsü |
 | `fanusshell lock [test\|preview]` | animasyonlu kilit ekranı |
 | `fanusshell lang [tr\|en\|auto]` | arayüz dili |
+| `fanusshell night [on\|off\|toggle\|temp K]` | gece ışığı (1000–6500 K) |
+| `fanusshell shot <region\|screen>` | ekran görüntüsü |
+| `fanusshell record [region\|screen\|stop]` | ekran kaydını başlat ya da durdur |
+| `fanusshell suspend` | kilitle ve uyu |
 | `fanusshell sddm <preview\|install\|remove>` | giriş ekranı teması |
 
 ### Wallpaper Engine
@@ -134,6 +143,7 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fanusshell/scripts/restore.sh ori
 | `Super+1..0` | Çalışma alanı; `+Alt` taşı, `+Shift` sessiz taşı |
 | `Super+Shift+W` | Rastgele duvar kağıdı |
 | `Super+Shift+S` / `Print` | Alan / tam ekran görüntüsü |
+| `Super+Shift+R` / `Super+Alt+R` | Alan / ekran kaydı; aynı tuş durdurur |
 
 Güç menüsünde: `← →` seç, `Enter` uygula, `Esc` kapat, harfler `K Y U O L`.
 Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
@@ -168,6 +178,25 @@ Arayüz hemen değişir; giriş ekranı için `fanusshell sddm install`'ı tekra
 - Wallpaper Engine sahnesi 30 karede çalışır. Menüler takılırsa düşür, sonra duvar
   kağıdını yeniden seç: `echo 15 > ~/.local/state/fanusshell/wpe-fps`
 - Ayarlar penceresinin açılışı zayıf donanımda hâlâ 30 kare.
+
+## Gece ışığı, ekran görüntüsü ve kaydı
+
+- **Gece ışığı:** hızlı ayarlar ya da `Super+I` → **Güç ve Ekran** (hafif, orta, güçlü).
+  Açık bırakırsan bir sonraki oturumda geri gelir. `hyprsunset` gerekir.
+- **Ekran görüntüsü:** alan panoya, tam ekran `~/Pictures/Screenshots` klasörüne gider;
+  bildirimde resmi görünür.
+- **Ekran kaydı:** `~/Videos/Recordings`, sessiz. Hızlı ayarlarda karosu da var.
+  `wf-recorder` gerekir.
+- **Düşük pil:** pildeyken %20'de bir uyarı, %10'da acil uyarı.
+
+## Testler
+
+```bash
+tests/run.sh
+```
+
+Geçici bir ev klasöründe sahte sistem komutlarıyla çalışır, ekranda bir şey açmaz.
+GitHub her push ve pull request'te bunları ve shellcheck'i çalıştırır.
 
 ## Masaüstü widget'ları
 

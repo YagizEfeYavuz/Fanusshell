@@ -28,7 +28,7 @@ Scope {
         ],
         [
             { title: I18n.t("Oturum", "Session"), keys: [["Super L", I18n.t("Kilitle", "Lock")], ["Super Shift L", I18n.t("Uyku", "Sleep")], ["Super Esc", I18n.t("Güç menüsü", "Power menu")]] },
-            { title: I18n.t("Araçlar", "Tools"), keys: [["Super Shift S", I18n.t("Bölge görüntüsü", "Region screenshot")], ["Print", I18n.t("Ekran görüntüsü", "Screenshot")], ["Super Shift W", I18n.t("Rastgele duvar kağıdı", "Random wallpaper")]] }
+            { title: I18n.t("Araçlar", "Tools"), keys: [["Super Shift S", I18n.t("Bölge görüntüsü", "Region screenshot")], ["Print", I18n.t("Ekran görüntüsü", "Screenshot")], ["Super Shift R", I18n.t("Bölge kaydı / durdur", "Record region / stop")], ["Super Alt R", I18n.t("Ekran kaydı / durdur", "Record screen / stop")], ["Super Shift W", I18n.t("Rastgele duvar kağıdı", "Random wallpaper")]] }
         ]
     ]
 

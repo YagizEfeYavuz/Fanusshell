@@ -1,6 +1,7 @@
 // Tek bildirim; balonda ve hızlı ayarlar listesinde aynı kart kullanılır.
 import QtQuick
 import Quickshell
+import Quickshell.Widgets
 import qs.theme
 
 Item {
@@ -120,6 +121,24 @@ Item {
             textFormat: Text.PlainText
             font.pixelSize: 12
             color: Theme.on_surface_variant
+        }
+
+        // Ekran görüntüsü önizlemesi. Başka uygulamaların resmi çoğunlukla avatar
+        // olduğu için yalnızca Fanusshell'in kendi bildirimlerinde büyük gösterilir.
+        ClippingRectangle {
+            visible: card.notification?.appName === "Fanusshell" && card.notification?.image !== ""
+            width: parent.width
+            height: 120
+            radius: 14
+            color: "transparent"
+
+            Image {
+                anchors.fill: parent
+                source: parent.visible ? card.notification.image : ""
+                fillMode: Image.PreserveAspectFit
+                sourceSize.width: 640
+                asynchronous: true
+            }
         }
 
         Row {

@@ -20,7 +20,14 @@ Scope {
 
     property bool hovering: false
     readonly property bool open: hovering || Prefs.panelPinned
-    onOpenChanged: Prefs.panelVisible = open
+    onOpenChanged: {
+        Prefs.panelVisible = open;
+        // Terminalden ya da kısayolla değişmiş olabilir.
+        if (open) {
+            NightLight.refresh();
+            Recorder.refresh();
+        }
+    }
 
     function openSettings(): void {
         hovering = false;
@@ -210,6 +217,34 @@ Scope {
                             detail: Notifs.dnd ? I18n.t("Açık", "On") : I18n.t("Kapalı", "Off")
                             active: Notifs.dnd
                             onClicked: Notifs.dnd = !Notifs.dnd
+                        }
+
+                        QuickTile {
+                            transform: Translate { x: (1 - window.progress) * 184 }
+                            visible: NightLight.available
+                            width: tiles.tileWidth
+                            live: root.open
+                            icon: "bedtime"
+                            label: I18n.t("Gece ışığı", "Night light")
+                            detail: NightLight.on ? I18n.t("Açık", "On") : I18n.t("Kapalı", "Off")
+                            active: NightLight.on
+                            onClicked: NightLight.toggle()
+                        }
+
+                        QuickTile {
+                            transform: Translate { x: (1 - window.progress) * 220 }
+                            width: tiles.tileWidth
+                            live: root.open
+                            icon: Recorder.active ? "stop_circle" : "screen_record"
+                            label: I18n.t("Ekran kaydı", "Screen recording")
+                            detail: Recorder.active ? I18n.t("Sürüyor — durdur", "Recording — stop") : I18n.t("Kapalı", "Off")
+                            active: Recorder.active
+                            onClicked: {
+                                // Panel kayda girmesin.
+                                root.hovering = false;
+                                Prefs.panelPinned = false;
+                                Recorder.toggle();
+                            }
                         }
                     }
 

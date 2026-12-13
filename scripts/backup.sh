@@ -62,5 +62,5 @@ mapfile -t all < <(list_backups)
 excess=$((${#all[@]} - KEEP))
 for ((i = 0; i < excess; i++)); do
     rm -rf -- "${BACKUP_ROOT:?}/${all[i]}"
-    echo "Eski yedek silindi: ${all[i]}"
+    echo "$(t "Eski yedek silindi: ${all[i]}" "Removed old backup: ${all[i]}")"
 done
