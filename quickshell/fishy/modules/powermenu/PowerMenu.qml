@@ -29,10 +29,25 @@ Scope {
           command: ["sh", "-c", "exec \"$HOME/.local/bin/fishy\" lock"] }
     ]
 
+    // Seçilen düğme parlarken komut kısa süre bekler; Esc bu arada iptal eder.
+    property string fired: ""
+    property var pending: []
+    Timer {
+        id: run
+        interval: 280
+        onTriggered: {
+            const command = root.pending;
+            root.hide();
+            Quickshell.execDetached(command);
+        }
+    }
+
     function show(): void {
         // Menü odaklanmış ekranda açılsın.
         const name = Hyprland.focusedMonitor?.name;
         window.screen = Quickshell.screens.find(s => s.name === name) ?? Quickshell.screens[0];
+        run.stop();
+        fired = "";
         armed = "";
         selected = actions.length - 1; // varsayılan seçim en zararsızı: Kilitle
         shown = true;
@@ -40,6 +55,7 @@ Scope {
     }
 
     function hide(): void {
+        run.stop();
         shown = false;
         armed = "";
     }
@@ -51,14 +67,17 @@ Scope {
     }
 
     function activate(index: int): void {
+        if (fired !== "")
+            return;
         const action = actions[index];
         select(index);
         if (action.confirm && armed !== action.id) {
             armed = action.id;
             return;
         }
-        hide();
-        Quickshell.execDetached(action.command);
+        pending = action.command;
+        fired = action.id;
+        run.restart();
     }
 
     // Menüdeki maskot (assets/mascot.py ile üretilen özgün çizim).
@@ -86,13 +105,28 @@ Scope {
         id: window
 
         // 0 = kapalı, 1 = açık; tüm giriş/çıkış animasyonu buna bağlı.
-        property real progress: root.shown ? 1 : 0
-        Behavior on progress {
-            NumberAnimation {
-                duration: 260
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: [0.05, 0.7, 0.1, 1.0, 1, 1]
+        // Giriş yaylanarak, çıkış hızlanarak: tek eğri kapanışı bir anda olmuş gösteriyor.
+        property real progress: 0
+        readonly property bool wanted: root.shown
+        onWantedChanged: {
+            if (wanted) {
+                leaving.stop();
+                entering.restart();
+            } else {
+                entering.stop();
+                leaving.restart();
             }
+        }
+
+        NumberAnimation {
+            id: entering
+            target: window; property: "progress"; to: 1
+            duration: 360; easing.type: Easing.OutBack; easing.overshoot: 0.8
+        }
+        SequentialAnimation {
+            id: leaving
+            PauseAnimation { duration: 110 }
+            NumberAnimation { target: window; property: "progress"; to: 0; duration: 260; easing.type: Easing.InCubic }
         }
 
         visible: root.shown || progress > 0.001
@@ -189,14 +223,48 @@ Scope {
                             model: root.actions
 
                             PowerButton {
+                                id: power
                                 required property var modelData
                                 required property int index
 
-                                // Düğmeler soldan sağa sırayla yükselir.
-                                readonly property real rise: Math.max(0, Math.min(1, window.progress * 2 - index * 0.2))
-                                opacity: rise
-                                transform: Translate { y: (1 - rise) * 26 }
+                                // Açılışta soldan sağa sıçrayarak gelir, kapanışta sağdan sola düşer.
+                                property real pop: 0
+                                property real dim: root.fired !== "" && root.fired !== modelData.id ? 0.2 : 1
+                                Behavior on dim { NumberAnimation { duration: 180 } }
+                                opacity: pop * dim
+                                transform: [
+                                    Translate { y: (1 - power.pop) * 44 },
+                                    Scale { origin.x: power.width / 2; origin.y: power.height / 2
+                                        xScale: 0.4 + 0.6 * power.pop; yScale: xScale },
+                                    Rotation { origin.x: power.width / 2; origin.y: power.height; angle: (1 - power.pop) * -18 }
+                                ]
 
+                                Connections {
+                                    target: root
+                                    function onShownChanged() {
+                                        if (root.shown) {
+                                            fall.stop();
+                                            rise.restart();
+                                        } else {
+                                            rise.stop();
+                                            fall.restart();
+                                        }
+                                    }
+                                }
+                                SequentialAnimation {
+                                    id: rise
+                                    PropertyAction { target: power; property: "pop"; value: 0 }
+                                    PauseAnimation { duration: 60 + power.index * 55 }
+                                    NumberAnimation { target: power; property: "pop"; to: 1; duration: 420; easing.type: Easing.OutBack; easing.overshoot: 2.4 }
+                                }
+                                SequentialAnimation {
+                                    id: fall
+                                    PauseAnimation { duration: (root.actions.length - 1 - power.index) * 24 }
+                                    NumberAnimation { target: power; property: "pop"; to: 0; duration: 220; easing.type: Easing.InBack; easing.overshoot: 1.6 }
+                                }
+
+                                effect: modelData.id
+                                fired: root.fired === modelData.id
                                 icon: modelData.icon
                                 label: modelData.label
                                 selected: root.selected === index

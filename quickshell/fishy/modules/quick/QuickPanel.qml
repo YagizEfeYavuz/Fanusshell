@@ -165,6 +165,8 @@ Scope {
                             readonly property var current: Networking.devices.values
                                 .find(d => d.type === DeviceType.Wifi)?.networks.values.find(n => n.connected)
                             width: tiles.tileWidth
+                            effect: "wifi"
+                            live: root.open
                             icon: Networking.wifiEnabled ? "wifi" : "wifi_off"
                             label: "Wi-Fi"
                             detail: !Networking.wifiEnabled ? "Kapalı" : current?.name ?? "Açık"
@@ -177,6 +179,8 @@ Scope {
                             readonly property var adapter: Bluetooth.defaultAdapter
                             readonly property var device: Bluetooth.devices.values.find(d => d.connected)
                             width: tiles.tileWidth
+                            effect: "bluetooth"
+                            live: root.open
                             icon: adapter?.enabled ? "bluetooth" : "bluetooth_disabled"
                             label: "Bluetooth"
                             detail: !adapter?.enabled ? "Kapalı" : device?.name ?? "Açık"
@@ -187,6 +191,8 @@ Scope {
                         QuickTile {
                             transform: Translate { x: (1 - window.progress) * 112 }
                             width: tiles.tileWidth
+                            effect: "coffee"
+                            live: root.open
                             icon: "coffee"
                             label: "Uyanık tut"
                             detail: Prefs.keepAwake ? "Açık" : "Kapalı"
@@ -197,6 +203,8 @@ Scope {
                         QuickTile {
                             transform: Translate { x: (1 - window.progress) * 148 }
                             width: tiles.tileWidth
+                            effect: "dnd"
+                            live: root.open
                             icon: Notifs.dnd ? "do_not_disturb_on" : "notifications"
                             label: "Rahatsız etme"
                             detail: Notifs.dnd ? "Açık" : "Kapalı"

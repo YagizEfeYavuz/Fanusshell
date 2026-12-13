@@ -34,10 +34,26 @@ Scope {
             .sort((a, b) => (q === "" ? 0 : rank(a) - rank(b)) || a.name.localeCompare(b.name));
     }
 
+    // Seçilen simge büyürken çekmece kısa bir an daha açık kalır.
+    property bool launching: false
+    Timer {
+        id: closeSoon
+        interval: 170
+        onTriggered: Prefs.launcherOpen = false
+    }
+    Connections {
+        target: Prefs
+        function onLauncherOpenChanged() {
+            closeSoon.stop();
+            root.launching = false;
+        }
+    }
+
     function launch(entry) {
-        if (!entry)
+        if (!entry || launching)
             return;
-        Prefs.launcherOpen = false;
+        launching = true;
+        closeSoon.restart();
         if (entry.runInTerminal)
             Quickshell.execDetached(["kitty", "-e", ...entry.command]);
         else
@@ -47,13 +63,28 @@ Scope {
     PanelWindow {
         id: window
 
-        property real progress: Prefs.launcherOpen ? 1 : 0
-        Behavior on progress {
-            NumberAnimation {
-                duration: 260
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: [0.05, 0.7, 0.1, 1.0, 1, 1]
+        // Giriş yaylanarak, çıkış hızlanarak: tek eğri kapanışı bir anda olmuş gösteriyor.
+        property real progress: 0
+        readonly property bool wanted: Prefs.launcherOpen
+        onWantedChanged: {
+            if (wanted) {
+                leaving.stop();
+                entering.restart();
+            } else {
+                entering.stop();
+                leaving.restart();
             }
+        }
+
+        NumberAnimation {
+            id: entering
+            target: window; property: "progress"; to: 1
+            duration: 360; easing.type: Easing.OutBack; easing.overshoot: 0.8
+        }
+        SequentialAnimation {
+            id: leaving
+            PauseAnimation { duration: 0 }
+            NumberAnimation { target: window; property: "progress"; to: 0; duration: 260; easing.type: Easing.InCubic }
         }
 
         visible: Prefs.launcherOpen || progress > 0.001
@@ -80,14 +111,16 @@ Scope {
 
         Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
-            y: (parent.height - height) / 2 + (1 - window.progress) * 60
+            y: (parent.height - height) / 2 + (1 - window.progress) * 90
+            scale: 0.86 + 0.14 * window.progress
+            transformOrigin: Item.Bottom
             width: 660
             height: Math.min(560, parent.height - 80)
             radius: 36
             color: Theme.glass
             border.width: 1
             border.color: Theme.glassEdge
-            opacity: window.progress
+            opacity: Math.min(1, window.progress * 1.4)
 
             MouseArea { anchors.fill: parent }
 
@@ -97,6 +130,8 @@ Scope {
                 height: 52
                 radius: 26
                 color: Theme.glassHigh
+                // Arama çubuğu küçük bir haptan genişleyerek açılır.
+                transform: Scale { origin.x: searchBar.width / 2; xScale: 0.3 + 0.7 * window.progress }
 
                 Text {
                     x: 18
@@ -115,7 +150,7 @@ Scope {
                     font.pixelSize: 16
                     clip: true
                     onTextChanged: grid.currentIndex = 0
-                    onAccepted: root.launch(grid.model[grid.currentIndex])
+                    onAccepted: grid.currentItem?.fire()
 
                     Keys.onEscapePressed: Prefs.launcherOpen = false
                     Keys.onUpPressed: grid.moveCurrentIndexUp()
@@ -150,20 +185,6 @@ Scope {
                 model: root.matches(field.text)
                 highlightMoveDuration: 0
 
-                // Açılışta ve her aramada simgeler sırayla yerine oturur.
-                populate: Transition {
-                    id: pop
-                    SequentialAnimation {
-                        PropertyAction { property: "opacity"; value: 0 }
-                        PropertyAction { property: "scale"; value: 0.6 }
-                        PauseAnimation { duration: Math.min(pop.ViewTransition.index, 20) * 14 }
-                        ParallelAnimation {
-                            NumberAnimation { property: "opacity"; to: 1; duration: 140 }
-                            NumberAnimation { property: "scale"; to: 1; duration: 320; easing.type: Easing.OutBack; easing.overshoot: 2 }
-                        }
-                    }
-                }
-
                 delegate: Item {
                     id: cell
                     required property var modelData
@@ -171,6 +192,31 @@ Scope {
 
                     width: grid.cellWidth
                     height: grid.cellHeight
+                    z: burst > 0 ? 1 : 0
+
+                    property real pop: 0   // açılışta ve aramada köşeden yayılan dalga
+                    property real burst: 0 // başlatılırken büyüyüp kaybolur
+
+                    function fire() {
+                        if (root.launching)
+                            return;
+                        blast.restart();
+                        root.launch(modelData);
+                    }
+
+                    SequentialAnimation {
+                        id: reveal
+                        PropertyAction { target: cell; property: "burst"; value: 0 }
+                        PropertyAction { target: cell; property: "pop"; value: 0 }
+                        PauseAnimation { duration: Math.min(cell.index % 5 + Math.floor(cell.index / 5), 8) * 34 }
+                        NumberAnimation { target: cell; property: "pop"; to: 1; duration: 360; easing.type: Easing.OutBack; easing.overshoot: 2.2 }
+                    }
+                    NumberAnimation { id: blast; target: cell; property: "burst"; to: 1; duration: 260; easing.type: Easing.OutQuad }
+                    Component.onCompleted: reveal.restart()
+                    Connections {
+                        target: Prefs
+                        function onLauncherOpenChanged() { if (Prefs.launcherOpen) reveal.restart(); }
+                    }
 
                     Rectangle {
                         anchors { fill: parent; margins: 4 }
@@ -185,6 +231,9 @@ Scope {
                     Column {
                         anchors.centerIn: parent
                         spacing: 8
+                        opacity: cell.pop * (1 - cell.burst)
+                        scale: (0.5 + 0.5 * cell.pop) * (1 + 0.7 * cell.burst)
+                        transform: Translate { y: (1 - cell.pop) * 26 }
 
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -214,7 +263,7 @@ Scope {
                         anchors.fill: parent
                         hoverEnabled: true
                         onPositionChanged: grid.currentIndex = cell.index
-                        onClicked: root.launch(cell.modelData)
+                        onClicked: cell.fire()
                     }
                 }
             }
