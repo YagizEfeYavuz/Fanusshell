@@ -2,7 +2,7 @@
 
 [English](README.md) · **Türkçe**
 
-Arch tabanlı dağıtımlar için Lua ile yazılmış, Hyprland tabanlı,, üst barsız, Material You temalı config.
+Arch tabanlı dağıtımlar için Lua ile yazılmış, üst barsız, Material You temalı Hyprland config'i.
 Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Gereksinimler
