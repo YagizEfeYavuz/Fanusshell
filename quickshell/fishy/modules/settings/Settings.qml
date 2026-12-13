@@ -36,7 +36,8 @@ Scope {
             title: "Fishy Ayarlar" // rules.lua bu başlıkla ortalayıp yüzdürür
             implicitWidth: 900
             implicitHeight: 600
-            color: Qt.alpha(Theme.surface, 0.88)
+            color: Theme.window
+            surfaceFormat.opaque: false // mat <-> cam arasında canlı geçiş için
             // Super+Q ile kapatılınca durum da kapansın.
             onClosed: Prefs.settingsOpen = false
 

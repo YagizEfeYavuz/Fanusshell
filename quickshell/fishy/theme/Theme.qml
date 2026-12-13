@@ -7,6 +7,8 @@ import Quickshell
 import Quickshell.Io
 
 Singleton {
+    id: theme
+
     readonly property color primary: palette.primary
     readonly property color on_primary: palette.on_primary
     readonly property color primary_container: palette.primary_container
@@ -26,8 +28,22 @@ Singleton {
     readonly property color error: palette.error
     readonly property color scrim: palette.scrim
 
+    // Ayarlardaki "Bulanıklık" anahtarı. Açıkken yüzeyler buzlu cam; kapalıyken
+    // mat, yoksa arkadaki yazılar keskin biçimde içinden görünür.
+    property bool blur: true
+
+    FileView {
+        path: Quickshell.env("HOME") + "/.config/hypr/look.lua"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: theme.blur = !/^\s*blur = false,/m.test(text())
+        onLoadFailed: theme.blur = true
+    }
+
     // Buzlu cam yüzeyler (arkasını rules.lua'daki blur kuralları bulanıklaştırır).
-    readonly property color glass: Qt.alpha(surface_container, 0.74)
+    readonly property color glass: Qt.alpha(surface_container, blur ? 0.66 : 1)
+    readonly property color window: Qt.alpha(surface, blur ? 0.68 : 1)
     readonly property color glassHigh: Qt.alpha(surface_container_highest, 0.62)
     readonly property color glassEdge: Qt.alpha(on_surface, 0.10)
 
