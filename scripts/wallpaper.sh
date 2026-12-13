@@ -6,6 +6,7 @@
 #   wallpaper.sh wpe <workshop-id>  Wallpaper Engine sahnesi (linux-wallpaperengine);
 #                                 renkler sahnenin önizleme resminden üretilir
 #   wallpaper.sh restore          son kullanılanı geri getir (autostart bunu çağırır)
+#   wallpaper.sh theme [dark|light <scheme-…>]  renk modunu/stilini göster ya da değiştir
 set -euo pipefail
 
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
@@ -84,8 +85,23 @@ list() { # ayarlar penceresi için: kullanılabilir duvar kağıtları (JSON)
     } | jq -s .
 }
 
+MODE="$(cat "$STATE/theme-mode" 2>/dev/null || echo dark)"
+STYLE="$(cat "$STATE/theme-style" 2>/dev/null || echo scheme-tonal-spot)"
+
 restore=0
 wpe=""
+if [[ ${1:-} == theme ]]; then
+    if (($# == 1)); then
+        jq -cn --arg mode "$MODE" --arg style "$STYLE" '$ARGS.named'
+        exit 0
+    fi
+    [[ $2 == dark || $2 == light ]] || die "mod dark ya da light olmalı"
+    [[ ${3:-} =~ ^scheme-[a-z-]+$ ]] || die "geçersiz renk stili: ${3:-}"
+    MODE="$2" STYLE="$3"
+    printf '%s\n' "$MODE" >"$STATE/theme-mode"
+    printf '%s\n' "$STYLE" >"$STATE/theme-style"
+    set -- restore # aynı duvar kağıdıyla renkleri yeniden üret
+fi
 case "${1:-}" in
     list)
         list
@@ -177,7 +193,7 @@ if ! command -v matugen >/dev/null; then
     die "matugen kurulu değil: sudo pacman -S matugen"
 fi
 # --source-color-index 0: birden çok aday renk çıkınca soru sormasın.
-matugen image "$img" -c "$CONFIG/matugen/config.toml" -m dark --source-color-index 0 -q
+matugen image "$img" -c "$CONFIG/matugen/config.toml" -m "$MODE" -t "$STYLE" --source-color-index 0 -q
 
 # --- 3. Tetikle ---
 # Quickshell colors.json'u kendisi izler; Hyprland'e yeniden yükle diyoruz.

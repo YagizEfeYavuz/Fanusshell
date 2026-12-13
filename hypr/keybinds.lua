@@ -56,6 +56,8 @@ run(mod .. " + SUPER_L", apps.terminal, { release = true })
 -- Başlatıcı ve hızlı ayarlar
 run(mod .. " + Space", "qs ipc -c fishy call launcher toggle")
 run(mod .. " + A", "qs ipc -c fishy call corner toggle")
+run(mod .. " + Tab", "qs ipc -c fishy call overview toggle")
+run(mod .. " + F1", "qs ipc -c fishy call keys toggle")
 run(mod .. " + V", "qs ipc -c fishy call clipboard toggle")
 
 -- Güç menüsü ve oturum

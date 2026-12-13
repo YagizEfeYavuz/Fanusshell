@@ -29,4 +29,6 @@ ShellRoot {
     Popups {}     // bildirim balonları
     PowerMenu {}  // Ctrl+Alt+Del
     Settings {}   // Super+I
+    Overview {}   // Super+Tab
+    Cheatsheet {} // Super+F1
 }

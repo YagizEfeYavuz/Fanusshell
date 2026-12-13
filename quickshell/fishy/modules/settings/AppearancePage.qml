@@ -37,6 +37,29 @@ Page {
         apply.running = true;
     }
 
+    property var theme: ({ mode: "dark", style: "scheme-tonal-spot" })
+    readonly property var styles: [
+        { id: "scheme-tonal-spot", label: "Dengeli" }, { id: "scheme-expressive", label: "Canlı" },
+        { id: "scheme-fidelity", label: "Sadık" }, { id: "scheme-content", label: "İçerik" },
+        { id: "scheme-vibrant", label: "Parlak" }, { id: "scheme-fruit-salad", label: "Meyve" },
+        { id: "scheme-rainbow", label: "Gökkuşağı" }, { id: "scheme-neutral", label: "Sakin" },
+        { id: "scheme-monochrome", label: "Siyah beyaz" }
+    ]
+
+    Process {
+        command: [page.fishy, "wallpaper", "theme"]
+        running: true
+        stdout: StdioCollector { onStreamFinished: page.theme = JSON.parse(text || "{}") }
+    }
+
+    function setTheme(mode, style) {
+        if (apply.running)
+            return;
+        theme = { mode: mode, style: style };
+        apply.command = [fishy, "wallpaper", "theme", mode, style];
+        apply.running = true;
+    }
+
     function setLook(key, value) {
         look = Object.assign({}, look, { [key]: value });
         Quickshell.execDetached([fishy, "look", key, String(value)]);
@@ -96,6 +119,45 @@ Page {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: page.setWallpaper(tile.modelData)
                 }
+            }
+        }
+    }
+
+    Text {
+        text: "Renk stili"
+        font.pixelSize: 14
+        color: Theme.on_surface_variant
+    }
+
+    Flow {
+        width: parent.width
+        spacing: 8
+
+        Chip {
+            icon: "dark_mode"
+            text: "Koyu"
+            filled: page.theme.mode === "dark"
+            onClicked: page.setTheme("dark", page.theme.style)
+        }
+        Chip {
+            icon: "light_mode"
+            text: "Açık"
+            filled: page.theme.mode === "light"
+            onClicked: page.setTheme("light", page.theme.style)
+        }
+    }
+
+    Flow {
+        width: parent.width
+        spacing: 8
+
+        Repeater {
+            model: page.styles
+            Chip {
+                required property var modelData
+                text: modelData.label
+                filled: page.theme.style === modelData.id
+                onClicked: page.setTheme(page.theme.mode, modelData.id)
             }
         }
     }
