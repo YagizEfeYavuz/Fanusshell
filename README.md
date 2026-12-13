@@ -2,11 +2,14 @@
 
 **English** · [Türkçe](README.tr.md)
 
-A Material You Hyprland setup for CachyOS, written in Lua, with no top bar. The whole
+A Material You Hyprland setup for Arch-based distributions, written in Lua, with no top bar. The whole
 interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in English and Turkish.
 
 ## Requirements
 
+- Arch Linux or a distribution based on it. Tested on CachyOS.
+- Everything below is in the official repositories, except `ttf-rubik-vf` (login screen theme)
+  and `linux-wallpaperengine` (optional), which are in the AUR.
 - Hyprland >= 0.55 (Lua config). Tested with 0.57.2.
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
 - `matugen`, `awww` (the new name of swww), `hypridle`

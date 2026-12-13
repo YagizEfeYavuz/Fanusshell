@@ -2,11 +2,14 @@
 
 [English](README.md) · **Türkçe**
 
-CachyOS + Hyprland için Lua ile yazılmış, üst barsız, Material You temalı config.
+Arch tabanlı dağıtımlar için Lua ile yazılmış, Hyprland tabanlı,, üst barsız, Material You temalı config.
 Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Gereksinimler
 
+- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi.
+- Aşağıdakilerin hepsi resmi depolarda; yalnızca `ttf-rubik-vf` (giriş ekranı teması) ve
+  `linux-wallpaperengine` (isteğe bağlı) AUR'da.
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
 - `matugen`, `awww` (swww'nin yeni adı), `hypridle`
