@@ -210,7 +210,8 @@ Scope {
                     MSlider {
                         readonly property var sink: Pipewire.defaultAudioSink
                         label: "Ses"
-                        icon: sink?.audio?.muted ? "volume_off" : "volume_up"
+                        icon: sink?.audio?.muted ? "volume_off" : value < 0.01 ? "volume_mute"
+                            : value < 0.5 ? "volume_down" : "volume_up"
                         value: sink?.audio?.volume ?? 0
                         onMoved: v => { if (sink?.audio) sink.audio.volume = v; }
                     }
@@ -218,7 +219,7 @@ Scope {
                     MSlider {
                         id: brightness
                         label: "Parlaklık"
-                        icon: "brightness_6"
+                        icon: value < 0.34 ? "brightness_5" : value < 0.67 ? "brightness_6" : "brightness_7"
                         onMoved: v => {
                             value = v;
                             Quickshell.execDetached(["brightnessctl", "-q", "set", Math.max(1, Math.round(v * 100)) + "%"]);
@@ -230,6 +231,14 @@ Scope {
                             command: ["brightnessctl", "-m"]
                             running: true
                             stdout: StdioCollector { onStreamFinished: brightness.value = parseInt(text.split(",")[3]) / 100 }
+                        }
+
+                        // Panel açıkken tuşla yapılan değişiklik de akarak görünsün.
+                        Timer {
+                            interval: 700
+                            repeat: true
+                            running: root.open
+                            onTriggered: readBrightness.running = true
                         }
 
                         Connections {
@@ -307,10 +316,14 @@ Scope {
                                     font.family: "Material Symbols Rounded"
                                     font.pixelSize: 28
                                     color: Theme.on_secondary_container
+                                    Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 3 } }
 
                                     MouseArea {
                                         anchors.fill: parent
                                         cursorShape: Qt.PointingHandCursor
+                                        onPressed: control.scale = 0.7
+                                        onReleased: control.scale = 1
+                                        onCanceled: control.scale = 1
                                         onClicked: {
                                             const p = media.player;
                                             if (control.modelData === "play")
@@ -347,19 +360,36 @@ Scope {
                             MouseArea {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: Notifs.clear()
+                                onClicked: {
+                                    // Kartlar sırayla kayıp gitsin, sonra hepsi silinsin.
+                                    for (let i = 0; i < notes.count; i++)
+                                        notes.itemAtIndex(i)?.leave(i * 70);
+                                    wipe.interval = Math.min(notes.count, 4) * 70 + 480;
+                                    wipe.restart();
+                                }
                             }
                         }
                     }
 
+                    Timer {
+                        id: wipe
+                        onTriggered: Notifs.clear()
+                    }
+
                     ListView {
+                        id: notes
                         width: parent.width
                         height: Math.min(contentHeight, 150)
                         visible: count > 0
                         clip: true
                         spacing: 6
                         boundsBehavior: Flickable.StopAtBounds
-                        model: Notifs.list.slice().reverse()
+                        // ScriptModel: biri silinince diğerleri yeniden yaratılmaz, kayar.
+                        model: ScriptModel { values: Notifs.list.slice().reverse() }
+                        Behavior on height { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+                        displaced: Transition {
+                            NumberAnimation { property: "y"; duration: 220; easing.type: Easing.OutCubic }
+                        }
 
                         delegate: NotificationCard {
                             required property var modelData

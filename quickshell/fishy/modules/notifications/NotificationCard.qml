@@ -2,22 +2,79 @@
 import QtQuick
 import qs.theme
 
-Rectangle {
+Item {
     id: card
 
     required property var notification
 
     signal activated
 
-    height: column.height + 24
-    radius: 22
-    color: Theme.glassHigh
-    border.width: 1
-    border.color: Theme.glassEdge
+    property real offset: 0 // yana kayma
+    property real squash: 1 // kaybolurken yükseklik
+    property bool leaving: false
+
+    function leave(delay, direction) {
+        if (leaving)
+            return;
+        leaving = true;
+        wait.duration = delay ?? 0;
+        slide.to = (direction ?? 1) * (width + 40);
+        out.start();
+    }
+
+    height: face.height * squash
+
+    SequentialAnimation {
+        id: out
+        PauseAnimation { id: wait }
+        NumberAnimation { id: slide; target: card; property: "offset"; duration: 240; easing.type: Easing.InCubic }
+        NumberAnimation { target: card; property: "squash"; to: 0; duration: 180; easing.type: Easing.OutCubic }
+        ScriptAction { script: card.activated() }
+    }
+
+    NumberAnimation {
+        id: back
+        target: card; property: "offset"; to: 0
+        duration: 320; easing.type: Easing.OutBack
+    }
+
+    Rectangle {
+        id: face
+        x: card.offset
+        width: card.width
+        height: column.height + 24
+        radius: 22
+        color: Theme.glassHigh
+        border.width: 1
+        border.color: Theme.glassEdge
+        opacity: 1 - Math.min(1, Math.abs(card.offset) / card.width)
 
     MouseArea {
+        property real start: 0
+        property bool swiped: false
+
         anchors.fill: parent
-        onClicked: card.activated()
+        onPressed: mouse => {
+            back.stop();
+            start = mapToItem(null, mouse.x, 0).x;
+            swiped = false;
+        }
+        onPositionChanged: mouse => {
+            const dx = mapToItem(null, mouse.x, 0).x - start;
+            if (Math.abs(dx) > 8)
+                swiped = true;
+            if (swiped && !card.leaving)
+                card.offset = dx;
+        }
+        onCanceled: back.start()
+        onReleased: {
+            if (!swiped)
+                card.leave(0);
+            else if (Math.abs(card.offset) > card.width * 0.3)
+                card.leave(0, Math.sign(card.offset));
+            else
+                back.start();
+        }
     }
 
     Column {
@@ -90,5 +147,6 @@ Rectangle {
                 }
             }
         }
+    }
     }
 }

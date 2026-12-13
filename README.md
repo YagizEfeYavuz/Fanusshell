@@ -164,6 +164,8 @@ zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulama
 Dock'ta imlecin altındaki simgeler dalga halinde büyür, adı görünür; açılan uygulamanın
 simgesi penceresi gelene kadar zıplar.
 
+Bildirimi tıklayarak ya da yana çekerek silebilirsin.
+
 ## Görev görünümü ve kısayol rehberi
 
 - `Super+Tab`: 10 çalışma alanı ve pencere önizlemeleri. Tıkla git, sürükleyip başka

@@ -15,6 +15,7 @@ Scope {
     property real level: 0
     property bool muted: false
     property bool shown: false
+    property int pulse: 0 // her tuş basışında gösterge hafifçe atar
     property bool ready: false // açılıştaki ilk değerler gösterilmesin
 
     readonly property var sink: Pipewire.defaultAudioSink
@@ -29,6 +30,7 @@ Scope {
         level = value;
         muted = off;
         shown = true;
+        pulse++;
         hideTimer.restart();
     }
 
@@ -87,6 +89,24 @@ Scope {
         mask: Region {} // tıklamalar alta geçer
 
         Rectangle {
+            id: body
+
+            Connections {
+                target: root
+                function onPulseChanged() { beat.restart(); }
+            }
+            SequentialAnimation {
+                id: beat
+                ParallelAnimation {
+                    NumberAnimation { target: body; property: "scale"; to: 1.07; duration: 80; easing.type: Easing.OutQuad }
+                    NumberAnimation { target: symbol; property: "scale"; to: 1.35; duration: 80 }
+                }
+                ParallelAnimation {
+                    NumberAnimation { target: body; property: "scale"; to: 1; duration: 240; easing.type: Easing.OutBack }
+                    NumberAnimation { target: symbol; property: "scale"; to: 1; duration: 280; easing.type: Easing.OutBack }
+                }
+            }
+
             x: 14 + (1 - window.progress) * 70
             anchors.verticalCenter: parent.verticalCenter
             width: 56
@@ -121,10 +141,11 @@ Scope {
                     radius: width / 2
                     color: root.muted ? Theme.outline : Theme.primary
 
-                    Behavior on height { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+                    Behavior on height { NumberAnimation { duration: 240; easing.type: Easing.OutBack; easing.overshoot: 2 } }
                 }
 
                 Text {
+                    id: symbol
                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 9 }
                     text: root.kind === "brightness" ? "brightness_6"
                         : root.muted ? "volume_off"

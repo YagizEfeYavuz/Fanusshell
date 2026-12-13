@@ -16,6 +16,9 @@ Rectangle {
     radius: 17
     color: filled ? Theme.primary
         : area.containsMouse ? Theme.surface_container_highest : Theme.surface_container_high
+    Behavior on color { ColorAnimation { duration: 160 } }
+    scale: area.pressed ? 0.9 : 1
+    Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 3 } }
 
     Row {
         id: content
