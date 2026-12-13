@@ -52,6 +52,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `hypr/autostart.lua` | `hl.on("hyprland.start")` — `exec-once` karşılığı |
 | `hypr/hyprlock.conf`, `hypridle.conf` | Kilit ve boşta kalma (hyprlang) |
 | `hypr/matugen/` | Renk şablonları |
+| `sddm/fishy/` | Giriş ekranı teması (`scripts/sddm.sh` kurar) |
 | `quickshell/fishy/theme/Theme.qml` | Renk paleti (canlı güncellenir) |
 | `quickshell/fishy/modules/launcher/` | Uygulama başlatıcı |
 | `quickshell/fishy/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
@@ -84,6 +85,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `fishy restore original` | Fishy öncesi hale dön |
 | `fishy wallpaper <dosya\|random>` | duvar kağıdı + tema |
 | `fishy menu` | güç menüsü |
+| `fishy sddm <preview\|install\|remove>` | giriş ekranı teması |
 
 ### Wallpaper Engine
 
@@ -134,6 +136,19 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 - **Saat:** masaüstünde durur, pencerelerin altında kalır.
 
 Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
+
+## Giriş ekranı (SDDM)
+
+```bash
+fishy sddm preview   # pencerede dene
+fishy sddm install   # kur ve etkinleştir (sudo)
+fishy sddm remove    # kaldır, önceki tema geri gelir (sudo)
+```
+
+Kurulum o anki renkleri ve duvar kağıdını (Wallpaper Engine sahnesinden tek
+kare) temaya gömer; duvar kağıdını değiştirince `install`'ı tekrar çalıştır.
+Mevcut SDDM ayar dosyalarına dokunulmaz, yalnızca
+`/etc/sddm.conf.d/zz-fishy.conf` eklenir. Gerekenler: `sddm`, `ttf-rubik-vf`.
 
 ## Ayarlar penceresi
 
