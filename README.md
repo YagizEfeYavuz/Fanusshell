@@ -8,7 +8,7 @@ Arayüz katmanı Quickshell; wofi / rofi yok.
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
 - `matugen`, `awww` (swww'nin yeni adı), `hypridle`
-- Kısayollarda geçenler: `foot firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber`
+- Kısayollarda geçenler: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber`
 
 ```bash
 sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
@@ -105,7 +105,8 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original
 |---|---|
 | `Ctrl+Alt+Del`, `Super+Esc` | Güç menüsü |
 | `Super+L` / `Super+Shift+L` | Kilitle / uyku |
-| `Super+T` `W` `E` `C` | Terminal, tarayıcı, dosyalar, editör |
+| `Super+T` `W` `E` `C` | Terminal (kitty), tarayıcı, dosyalar, editör |
+| `Super+M` / `Super+D` | Spotify / Discord gizli alanını aç-kapat (kapalıysa başlatır) |
 | `Super+Q` `Super+F` `Super+Alt+Space` | Pencere kapat, tam ekran, yüzdür |
 | `Super+1..0` | Çalışma alanı; `+Alt` taşı, `+Shift` sessiz taşı |
 | `Super+Shift+W` | Rastgele duvar kağıdı |
@@ -113,6 +114,17 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original
 
 Güç menüsünde: `← →` seç, `Enter` uygula, `Esc` kapat, harfler `K Y U O L`.
 Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
+
+## Sağ alt köşe
+
+İmleci ekranın sağ alt köşesine götür: **Uyanık tut** (kilit ve uykuyu durdurur)
+ve **Ayarlar**.
+
+## Ayarlar penceresi
+
+`Super+I` veya köşe menüsü. Sayfalar: Ağ, Bluetooth, Ses, Görünüm (Wallpaper
+Engine sahneleri, pencere stili), Güç ve Ekran. Pencere stili seçimleri
+`~/.config/hypr/look.lua` dosyasına yazılır; silersen varsayılanlara dönülür.
 
 ## Kapsam dışı
 

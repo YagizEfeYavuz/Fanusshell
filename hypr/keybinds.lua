@@ -2,7 +2,7 @@ local home = os.getenv("HOME")
 local mod = "SUPER"
 
 local apps = {
-    terminal = "foot",
+    terminal = "kitty",
     browser  = "firefox",
     files    = "nautilus",
     editor   = "code",
@@ -17,6 +17,33 @@ local function run(keys, cmd, opts)
     hl.bind(keys, hl.dsp.exec_cmd(cmd), opts)
 end
 
+-- Uygulamayı kendi gizli (special) çalışma alanında aç/kapat.
+-- Kapalıysa alanı gösterip başlatır; başka yerde açıksa önce oraya taşır.
+local function app_space(ws, cmd, class)
+    local name = "special:" .. ws
+    return function()
+        local found = false
+        for _, w in ipairs(hl.get_windows()) do
+            if w.class and w.class:lower() == class then
+                found = true
+                if w.workspace.name ~= name then
+                    hl.dispatch(hl.dsp.window.move({ window = w, workspace = name, follow = false }))
+                end
+            end
+        end
+
+        local shown = hl.get_active_special_workspace()
+        local opening = not (shown and shown.name == name)
+        hl.dispatch(hl.dsp.workspace.toggle_special(ws))
+        if opening and not found then
+            hl.dispatch(hl.dsp.exec_cmd(cmd))
+        end
+    end
+end
+
+hl.bind(mod .. " + M", app_space("music", "spotify", "spotify"))
+hl.bind(mod .. " + D", app_space("communication", "discord", "discord"))
+
 -- Uygulamalar
 run(mod .. " + T", apps.terminal)
 run(mod .. " + W", apps.browser)
@@ -26,6 +53,7 @@ run(mod .. " + C", apps.editor)
 -- Güç menüsü ve oturum
 run("CTRL + ALT + Delete", powermenu)
 run(mod .. " + Escape", powermenu)
+run(mod .. " + I", "qs ipc -c fishy call settings toggle")
 run(mod .. " + L", lock)
 run(mod .. " + SHIFT + L", "systemctl suspend")
 

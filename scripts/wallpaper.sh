@@ -63,9 +63,34 @@ use_wpe() { # $1 = workshop id; wpe ve img değişkenlerini ayarlar
     wpe="$1"
 }
 
+list() { # ayarlar penceresi için: kullanılabilir duvar kağıtları (JSON)
+    local cur_wpe="" cur_img="" d id preview f
+    [[ -f $WPE_STATE ]] && cur_wpe="$(<"$WPE_STATE")"
+    [[ -z $cur_wpe && -e $CURRENT ]] && cur_img="$(readlink -f -- "$CURRENT")"
+    {
+        for d in "$HOME"/.local/share/Steam/steamapps/workshop/content/431960/*/; do
+            id="$(basename -- "$d")"
+            preview="$(wpe_preview "$id")"
+            [[ $id =~ ^[0-9]+$ && -n $preview && -f $d/project.json ]] || continue
+            jq -c --arg id "$id" --arg preview "$preview" --arg cur "$cur_wpe" \
+                '{kind: "wpe", id: $id, title: (.title // $id), preview: $preview, current: ($id == $cur)}' \
+                "$d/project.json"
+        done
+        for f in "$HOME"/.config/background.png "$HOME"/Pictures/Wallpapers/*.{png,jpg,jpeg,webp}; do
+            [[ -f $f ]] || continue
+            jq -cn --arg path "$f" --arg cur "$cur_img" --arg real "$(readlink -f -- "$f")" \
+                '{kind: "image", path: $path, title: ($path | split("/") | last), preview: $path, current: ($real == $cur)}'
+        done
+    } | jq -s .
+}
+
 restore=0
 wpe=""
 case "${1:-}" in
+    list)
+        list
+        exit 0
+        ;;
     wpe)
         id="${2:-}"
         [[ -n $id || ! -f $WPE_STATE ]] || id="$(<"$WPE_STATE")"

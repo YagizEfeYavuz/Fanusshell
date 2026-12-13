@@ -1,7 +1,8 @@
 -- speed birimi 100 ms'dir (speed = 4 -> ~400 ms). Yay (spring) kullanan
 -- animasyonlarda hareketin karakterini yayın sertlik/sönüm değerleri belirler.
 
-hl.config({ animations = { enabled = true } })
+local has_look, look = pcall(require, "look")
+hl.config({ animations = { enabled = not has_look or look.animations ~= false } })
 
 -- Material 3 bezier eğrileri
 hl.curve("standard", { type = "bezier", points = { { 0.2, 0.0 }, { 0.0, 1.0 } } })

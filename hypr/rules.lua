@@ -24,6 +24,27 @@ hl.window_rule({
     pin   = true,
 })
 
+-- Super+M / Super+D alanları: uygulama nereden açılırsa açılsın oraya gider.
+hl.window_rule({
+    name      = "spotify-space",
+    match     = { class = "^([Ss]potify)$" },
+    workspace = "special:music",
+})
+
+hl.window_rule({
+    name      = "discord-space",
+    match     = { class = "^(discord)$" },
+    workspace = "special:communication",
+})
+
+-- Fishy ayarlar penceresi: yüzen ve ortada.
+hl.window_rule({
+    name   = "fishy-settings",
+    match  = { class = "^(org\\.quickshell)$", title = "^(Fishy Ayarlar)$" },
+    float  = true,
+    center = true,
+})
+
 -- Güç menüsü katmanı: arkasını bulanıklaştır. Açılış animasyonunu QML yaptığı
 -- için Hyprland'in katman animasyonu kapalı.
 hl.layer_rule({

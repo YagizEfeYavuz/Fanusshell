@@ -19,6 +19,11 @@ Singleton {
     readonly property color surface_container: palette.surface_container
     readonly property color surface_container_high: palette.surface_container_high
     readonly property color outline_variant: palette.outline_variant
+    readonly property color secondary_container: palette.secondary_container
+    readonly property color on_secondary_container: palette.on_secondary_container
+    readonly property color surface_container_highest: palette.surface_container_highest
+    readonly property color outline: palette.outline
+    readonly property color error: palette.error
     readonly property color scrim: palette.scrim
 
     FileView {
@@ -41,6 +46,11 @@ Singleton {
             property string surface_container: "#211f26"
             property string surface_container_high: "#2b2930"
             property string outline_variant: "#49454f"
+            property string secondary_container: "#4a4458"
+            property string on_secondary_container: "#e8def8"
+            property string surface_container_highest: "#36343b"
+            property string outline: "#938f99"
+            property string error: "#f2b8b5"
             property string scrim: "#000000"
         }
     }
