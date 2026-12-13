@@ -165,7 +165,11 @@ else
 fi
 
 ln -sfn -- "$img" "$CURRENT"
-printf '$wallpaper = %s\n' "$img" >"$CONFIG/hyprlock-wallpaper.conf" # kilit ekranı
+# Kilit ekranı: sahne için daha önce alınmış tam kare varsa (bkz. sddm.sh) onu kullan.
+lock_img="$img"
+frame="${XDG_CACHE_HOME:-$HOME/.cache}/fishy/scene-$wpe.png"
+[[ -n $wpe && -s $frame ]] && lock_img="$frame"
+printf '$wallpaper = %s\n' "$lock_img" >"$CONFIG/hyprlock-wallpaper.conf"
 
 # --- 2. Renkleri üret ---
 if ! command -v matugen >/dev/null; then

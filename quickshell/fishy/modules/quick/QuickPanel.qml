@@ -20,6 +20,7 @@ Scope {
 
     property bool hovering: false
     readonly property bool open: hovering || Prefs.panelPinned
+    onOpenChanged: Prefs.panelVisible = open
 
     function openSettings(): void {
         hovering = false;
@@ -103,10 +104,9 @@ Scope {
                 onTriggered: root.hovering = false
             }
 
-            Shortcut {
-                sequence: "Escape"
-                onActivated: Prefs.panelPinned = false
-            }
+            // Shortcut bileşeni kapanışta Qt içinde çökebiliyor; Keys yeterli.
+            focus: true
+            Keys.onEscapePressed: Prefs.panelPinned = false
 
             Rectangle {
                 id: card

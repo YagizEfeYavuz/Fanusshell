@@ -56,6 +56,7 @@ run(mod .. " + SUPER_L", apps.terminal, { release = true })
 -- Başlatıcı ve hızlı ayarlar
 run(mod .. " + Space", "qs ipc -c fishy call launcher toggle")
 run(mod .. " + A", "qs ipc -c fishy call corner toggle")
+run(mod .. " + V", "qs ipc -c fishy call clipboard toggle")
 
 -- Güç menüsü ve oturum
 run("CTRL + ALT + Delete", powermenu)
@@ -108,8 +109,8 @@ run("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", he
 run("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", held)
 run("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", { locked = true })
 run("XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", { locked = true })
-run("XF86MonBrightnessUp", "brightnessctl -e4 -n2 set 5%+", held)
-run("XF86MonBrightnessDown", "brightnessctl -e4 -n2 set 5%-", held)
+run("XF86MonBrightnessUp", "brightnessctl -e4 -n2 set 5%+ && qs ipc -c fishy call osd brightness", held)
+run("XF86MonBrightnessDown", "brightnessctl -e4 -n2 set 5%- && qs ipc -c fishy call osd brightness", held)
 run("XF86AudioPlay", "playerctl play-pause", { locked = true })
 run("XF86AudioPause", "playerctl play-pause", { locked = true })
 run("XF86AudioNext", "playerctl next", { locked = true })

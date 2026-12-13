@@ -13,7 +13,10 @@ Scope {
 
     IpcHandler {
         target: "launcher"
-        function toggle(): void { Prefs.launcherOpen = !Prefs.launcherOpen; }
+        function toggle(): void {
+            Prefs.clipboardOpen = false;
+            Prefs.launcherOpen = !Prefs.launcherOpen;
+        }
         function close(): void { Prefs.launcherOpen = false; }
         function search(text: string): void {
             Prefs.launcherOpen = true;

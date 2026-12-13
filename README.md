@@ -57,6 +57,8 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `quickshell/fishy/modules/launcher/` | Uygulama başlatıcı |
 | `quickshell/fishy/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
 | `quickshell/fishy/modules/notifications/` | Bildirim balonları (`services/Notifs.qml` sunucu) |
+| `quickshell/fishy/modules/clipboard/` | Pano geçmişi |
+| `quickshell/fishy/modules/osd/` | Ses / parlaklık göstergesi |
 | `quickshell/fishy/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
 | `quickshell/fishy/modules/desktop/` | Masaüstü saati |
 | `quickshell/fishy/modules/settings/` | Ayarlar penceresi |
@@ -116,6 +118,7 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original
 | `Super` (tek başına) | Terminal |
 | `Super+Space` | Uygulama başlatıcı |
 | `Super+A` | Hızlı ayarlar |
+| `Super+V` | Pano geçmişi (`Shift+Delete` seçileni siler) |
 | `Super+I` | Ayarlar penceresi |
 | `Super+T` `W` `E` `C` | Terminal (kitty), tarayıcı, dosyalar, editör |
 | `Super+M` / `Super+D` | Spotify / Discord gizli alanını aç-kapat (kapalıysa başlatır) |
@@ -134,6 +137,9 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 - **Dock:** imleci alt kenarın ortasına götür; boş çalışma alanında hep görünür.
 - **Başlatıcı:** `Super+Space` ya da dock'taki ilk düğme. Yaz, `Enter`.
 - **Saat:** masaüstünde durur, pencerelerin altında kalır.
+- **Pano:** `Super+V`. `cliphist` ve `wl-clipboard` gerekir.
+- **Gösterge:** ses ya da parlaklık değişince sağ kenarda belirir.
+- **Kilit ekranı:** giriş ekranıyla aynı düzen (`hypr/hyprlock.conf`).
 
 Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
 

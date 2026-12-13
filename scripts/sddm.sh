@@ -21,8 +21,10 @@ die() {
 # Wallpaper Engine sahnesinden ekran çözünürlüğünde tek kare alır
 # (Steam'in önizleme resmi kare ve küçük).
 render_scene() {
-    local out="$1" id size pid
+    local out="$1" id size pid cache
     id="$(cat "$STATE/wpe-id" 2>/dev/null)" || return 1
+    cache="${XDG_CACHE_HOME:-$HOME/.cache}/fishy/scene-$id.png"
+    [[ -s $cache ]] && { cp -- "$cache" "$out"; return 0; }
     command -v linux-wallpaperengine >/dev/null || return 1
     size="$(hyprctl monitors -j 2>/dev/null | jq -r '.[0] | "\(.width)x\(.height)"')" || size=1920x1080
     echo "==> Duvar kağıdı sahnesinden kare alınıyor (kısa süre bir pencere açılır)"
@@ -35,8 +37,11 @@ render_scene() {
     done
     sleep 1
     kill "$pid" 2>/dev/null || true
+    kill -CONT "$pid" 2>/dev/null || true # duraklatıldıysa sinyali alabilsin
     wait "$pid" 2>/dev/null || true
-    [[ -s $out ]]
+    [[ -s $out ]] || return 1
+    mkdir -p -- "$(dirname -- "$cache")"
+    cp -- "$out" "$cache"
 }
 
 build() {
