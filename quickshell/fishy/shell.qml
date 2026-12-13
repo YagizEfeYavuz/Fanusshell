@@ -12,6 +12,13 @@ import qs.modules.quick
 import qs.modules.settings
 
 ShellRoot {
+    // Güncellemede ekranın (videonun) üstüne "yeniden yüklendi" balonu çıkmasın.
+    Connections {
+        target: Quickshell
+        function onReloadCompleted() { Quickshell.inhibitReloadPopup(); }
+        function onReloadFailed() { Quickshell.inhibitReloadPopup(); }
+    }
+
     DesktopWidgets {} // masaüstü widget'ları (pencerelerin altında)
     Dock {}       // alt dock
     Launcher {}   // Super+Space

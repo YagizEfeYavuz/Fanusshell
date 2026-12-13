@@ -155,7 +155,12 @@ zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulama
 
 - Durum `~/.config/fishy/widgets.json` dosyasında saklanır.
 - Hava durumu yalnızca widget açık ve şehir yazılıyken `wttr.in`'e sorulur (30 dakikada bir).
-- `qs ipc -c fishy call widgets toggle <kimlik>` ve `... widgets reset` de kullanılabilir.
+- `qs ipc -c fishy call widgets toggle <kimlik>`, `... widgets reset` ve `... widgets timer <dakika>` de kullanılabilir.
+
+## Dock uygulamaları
+
+`Super+I` → **Dock**: uygulama ara ve ekle, çıkar, oklarla sırala. Liste
+`~/.config/fishy/dock.json` dosyasında saklanır (en çok 14 uygulama).
 
 ## Giriş ekranı (SDDM)
 

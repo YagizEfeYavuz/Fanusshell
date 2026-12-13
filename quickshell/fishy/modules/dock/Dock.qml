@@ -10,20 +10,15 @@ import qs.services
 Scope {
     id: root
 
-    // Sabit uygulamalar (.desktop adı); kurulu olmayanlar gösterilmez.
-    readonly property var pinned: ["zen", "kitty", "org.gnome.Nautilus", "code", "discord", "spotify", "steam"]
-
     readonly property var items: {
         const windows = ToplevelManager.toplevels.values;
         const apps = DesktopEntries.applications.values; // liste dolunca yeniden hesapla
         const result = [];
         const find = entry => result.find(i => i.entry && entry && i.entry.id === entry.id);
 
-        for (const name of pinned) {
-            const entry = DesktopEntries.heuristicLookup(name);
-            if (entry && !find(entry))
-                result.push({ entry: entry, windows: [] });
-        }
+        // Sabit uygulamalar Ayarlar > Dock'tan seçilir.
+        for (const entry of DockPins.apps)
+            result.push({ entry: entry, windows: [] });
         for (const w of windows) {
             // Fishy'nin kendi pencereleri dock'a girmesin.
             if (w.appId === "org.quickshell")

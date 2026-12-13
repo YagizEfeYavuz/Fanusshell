@@ -48,7 +48,7 @@ fi
 # 3. Kopyala.
 echo "==> Dosyalar kopyalanıyor"
 mkdir -p "$CONFIG_HOME/quickshell/fishy" "$STATE" "$HOME/.local/bin"
-rsync -a --delete "$REPO/quickshell/fishy/" "$CONFIG_HOME/quickshell/fishy/"
+rsync -a --delete --delay-updates "$REPO/quickshell/fishy/" "$CONFIG_HOME/quickshell/fishy/"
 [[ -e $STATE/colors.json ]] || cp -- "$REPO/hypr/colors.json" "$STATE/colors.json"
 ln -sfn -- "$REPO/scripts/fishy" "$HOME/.local/bin/fishy"
 deploy_hypr "$CONFIG_HOME/hypr"

@@ -1,6 +1,6 @@
 // Fishy ayarlar penceresi.
 //   qs ipc -c fishy call settings toggle
-//   qs ipc -c fishy call settings page network|bluetooth|audio|appearance|widgets|power
+//   qs ipc -c fishy call settings page network|bluetooth|audio|appearance|widgets|dock|power
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -16,6 +16,7 @@ Scope {
         { id: "audio", label: "Ses", icon: "volume_up" },
         { id: "appearance", label: "Görünüm", icon: "palette" },
         { id: "widgets", label: "Widget'lar", icon: "widgets" },
+        { id: "dock", label: "Dock", icon: "dock_to_bottom" },
         { id: "power", label: "Güç ve Ekran", icon: "bolt" }
     ]
 
@@ -127,6 +128,7 @@ Scope {
                 Component { id: appearancePage; AppearancePage {} }
                 Component { id: powerPage; PowerPage {} }
                 Component { id: widgetsPage; WidgetsPage {} }
+                Component { id: dockPage; DockPage {} }
 
                 Loader {
                     id: pageLoader
@@ -154,6 +156,7 @@ Scope {
                         audio: audioPage,
                         appearance: appearancePage,
                         widgets: widgetsPage,
+                        dock: dockPage,
                         power: powerPage
                     })[Prefs.settingsPage] ?? appearancePage
                 }

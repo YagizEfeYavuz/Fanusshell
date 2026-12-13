@@ -65,7 +65,9 @@ Singleton {
         path: Quickshell.env("HOME") + "/.config/fishy/widgets.json"
         blockLoading: true
         printErrors: false
-        onAdapterUpdated: writeAdapter()
+        // Yazma olay sonuna ertelenir (bkz. DockPins.qml).
+        onAdapterUpdated: Qt.callLater(save)
+        function save() { writeAdapter(); }
 
         JsonAdapter {
             id: saved
