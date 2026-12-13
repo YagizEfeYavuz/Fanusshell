@@ -79,6 +79,18 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `fishy wallpaper <dosya\|random>` | duvar kağıdı + tema |
 | `fishy menu` | güç menüsü |
 
+### Wallpaper Engine
+
+`linux-wallpaperengine` kullanıyorsan `awww` yerine onu seç:
+
+```bash
+fishy wallpaper wpe <workshop-id>
+```
+
+Seçim hatırlanır ve her oturum açılışında geri gelir. Renkler sahnenin önizleme
+resminden üretilir. `~/.config/hypr/scripts/wpe-auto-pause.py` varsa o da
+başlatılır. Düz bir resim seçince Wallpaper Engine kapanır.
+
 `fishy wallpaper random` resimleri `~/Pictures/Wallpapers` klasöründen seçer;
 `Super+Shift+W` için oraya birkaç resim koy.
 

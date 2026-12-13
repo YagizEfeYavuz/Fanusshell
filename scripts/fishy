@@ -15,6 +15,7 @@ fishy sync                          ~/.config -> repo
 fishy backup [--list]               yedek al / listele
 fishy restore [tarih|original]      yedeğe dön (argümansız: en son)
 fishy wallpaper <dosya|random>      duvar kağıdı + Material You renkleri
+fishy wallpaper wpe <id>            Wallpaper Engine sahnesi + renkleri
 fishy menu                          güç menüsünü aç/kapat
 EOF
         ;;

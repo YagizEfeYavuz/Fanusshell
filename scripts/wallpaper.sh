@@ -3,11 +3,14 @@
 #
 #   wallpaper.sh /yol/resim.png   bu resmi kullan
 #   wallpaper.sh random [klasör]  klasörden rastgele seç (~/Pictures/Wallpapers)
+#   wallpaper.sh wpe <workshop-id>  Wallpaper Engine sahnesi (linux-wallpaperengine);
+#                                 renkler sahnenin önizleme resminden üretilir
 #   wallpaper.sh restore          son kullanılanı geri getir (autostart bunu çağırır)
 set -euo pipefail
 
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
 CURRENT="$STATE/current-wallpaper"
+WPE_STATE="$STATE/wpe-id" # varsa duvar kağıdını Wallpaper Engine çiziyor
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 mkdir -p "$STATE"
 
@@ -17,8 +20,58 @@ die() {
     exit 1
 }
 
+wpe_preview() { # $1 = workshop id -> önizleme resminin yolu
+    local f
+    # Steam iki yoldan da erişilebilir; ilk bulunan yeter.
+    for f in "$HOME"/{.local/share/Steam,.steam/steam}/steamapps/workshop/content/431960/"$1"/preview.*; do
+        [[ -f $f ]] && { printf '%s\n' "$f"; return 0; }
+    done
+    return 0
+}
+
+WPE_PROC='(^|/)linux-wallpaperengine ' # süreç komut satırı deseni
+
+stop_wpe() {
+    pkill -f "$WPE_PROC" 2>/dev/null || return 0
+    pkill -CONT -f "$WPE_PROC" 2>/dev/null || true # duraklatılmışsa sinyali alabilsin
+}
+
+start_wpe() { # $1 = workshop id
+    # Aynı sahne zaten çalışıyorsa dokunma.
+    if ! pgrep -f "${WPE_PROC}.*--bg $1( |\$)" >/dev/null; then
+        stop_wpe
+        local mon args=()
+        while read -r mon; do
+            args+=(--screen-root "$mon" --bg "$1" --scaling fill)
+        done < <(hyprctl monitors -j | jq -r '.[].name')
+        linux-wallpaperengine "${args[@]}" --layer bottom --fps 15 --silent \
+            --no-fullscreen-pause >/dev/null 2>&1 &
+        disown
+    fi
+    # İsteğe bağlı: pencere varken motoru duraklatan yardımcı script.
+    local pause="$CONFIG/scripts/wpe-auto-pause.py"
+    if [[ -x $pause ]] && ! pgrep -f wpe-auto-pause.py >/dev/null; then
+        "$pause" >/dev/null 2>&1 &
+        disown
+    fi
+}
+
+use_wpe() { # $1 = workshop id; wpe ve img değişkenlerini ayarlar
+    command -v linux-wallpaperengine >/dev/null || die "linux-wallpaperengine kurulu değil"
+    img="$(wpe_preview "$1")"
+    [[ -n $img ]] || die "Wallpaper Engine sahnesi bulunamadı: $1"
+    wpe="$1"
+}
+
 restore=0
+wpe=""
 case "${1:-}" in
+    wpe)
+        id="${2:-}"
+        [[ -n $id || ! -f $WPE_STATE ]] || id="$(<"$WPE_STATE")"
+        [[ $id =~ ^[0-9]+$ ]] || die "kullanım: fishy wallpaper wpe <workshop-id>"
+        use_wpe "$id"
+        ;;
     random)
         dir="${2:-$HOME/Pictures/Wallpapers}"
         img="$(find "$dir" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) 2>/dev/null | shuf -n1)"
@@ -26,7 +79,9 @@ case "${1:-}" in
         ;;
     restore)
         restore=1
-        if [[ -e $CURRENT ]]; then
+        if [[ -f $WPE_STATE ]]; then
+            use_wpe "$(<"$WPE_STATE")"
+        elif [[ -e $CURRENT ]]; then
             img="$(readlink -f -- "$CURRENT")"
         elif [[ -f $HOME/.config/background.png ]]; then
             img="$HOME/.config/background.png"
@@ -34,7 +89,7 @@ case "${1:-}" in
             exit 0
         fi
         ;;
-    "") die "kullanım: fishy wallpaper <dosya|random|restore>" ;;
+    "") die "kullanım: fishy wallpaper <dosya|random|wpe ID|restore>" ;;
     *) img="$1" ;;
 esac
 [[ -f $img ]] || die "dosya yok: $img"
@@ -53,7 +108,23 @@ set_with_swww() { # $1 = istemci adı: awww veya swww
     "$1" img "$img" --transition-type center --transition-fps 60
 }
 
-if command -v awww >/dev/null; then
+if [[ -n $wpe ]]; then
+    # Wallpaper Engine çiziyor: başka duvar kağıdı programı çalışmasın.
+    command -v awww >/dev/null && awww kill >/dev/null 2>&1 || true
+    pkill -x hyprpaper 2>/dev/null || true
+    printf '%s\n' "$wpe" >"$WPE_STATE"
+    start_wpe "$wpe"
+    draw=none
+else
+    # Düz resme dönülüyor.
+    rm -f -- "$WPE_STATE"
+    stop_wpe
+    draw=image
+fi
+
+if [[ $draw == none ]]; then
+    :
+elif command -v awww >/dev/null; then
     set_with_swww awww
 elif command -v swww >/dev/null; then
     set_with_swww swww
