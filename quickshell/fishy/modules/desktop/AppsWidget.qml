@@ -45,7 +45,7 @@ Item {
                 IconImage {
                     anchors.centerIn: parent
                     implicitSize: 32
-                    source: Quickshell.iconPath(app.modelData.icon, "application-x-executable")
+                    source: Quickshell.iconPath(app.modelData.icon, true) || Quickshell.iconPath("application-x-executable")
                 }
 
                 MouseArea {

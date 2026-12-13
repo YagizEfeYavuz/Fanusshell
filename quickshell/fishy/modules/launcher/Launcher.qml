@@ -196,7 +196,7 @@ Scope {
                             IconImage {
                                 anchors.centerIn: parent
                                 implicitSize: 36
-                                source: Quickshell.iconPath(cell.modelData.icon, "application-x-executable")
+                                source: Quickshell.iconPath(cell.modelData.icon, true) || Quickshell.iconPath("application-x-executable")
                             }
                         }
 

@@ -39,6 +39,8 @@ FISHY_LOCK_MODE="$MODE" FISHY_LOCK_WALLPAPER="$wallpaper" QS_DISABLE_CRASH_HANDL
 code=$?
 
 if [[ $code -ne 0 && $MODE != preview ]]; then
+    # Kilidi zaten hyprlock devraldıysa ikincisini açma.
+    pgrep -x hyprlock >/dev/null && exit 0
     echo "fishy lock: kilit ekranı $code koduyla çıktı, hyprlock başlatılıyor" >&2
     exec hyprlock
 fi

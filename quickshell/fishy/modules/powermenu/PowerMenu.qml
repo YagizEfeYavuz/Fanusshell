@@ -22,11 +22,11 @@ Scope {
           command: ["systemctl", "reboot"] },
         // hypridle yoksa uyumadan önce kilidi biz açarız.
         { id: "suspend", label: "Uyku", icon: "bedtime", key: Qt.Key_U, confirm: false,
-          command: ["sh", "-c", "pidof hypridle >/dev/null || { pidof hyprlock || hyprlock & sleep 1; }; systemctl suspend"] },
+          command: ["sh", "-c", "pidof hypridle >/dev/null || { \"$HOME/.local/bin/fishy\" lock & sleep 1; }; systemctl suspend"] },
         { id: "logout", label: "Oturumu Kapat", icon: "logout", key: Qt.Key_O, confirm: true,
           command: ["sh", "-c", "hyprctl dispatch 'hl.dsp.exit()' || loginctl terminate-session \"$XDG_SESSION_ID\""] },
         { id: "lock", label: "Kilitle", icon: "lock", key: Qt.Key_L, confirm: false,
-          command: ["sh", "-c", "pidof hypridle >/dev/null && loginctl lock-session || pidof hyprlock || hyprlock"] }
+          command: ["sh", "-c", "exec \"$HOME/.local/bin/fishy\" lock"] }
     ]
 
     function show(): void {

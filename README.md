@@ -141,7 +141,7 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 - **Widget'lar:** masaüstünde durur, pencerelerin altında kalır (aşağıya bak).
 - **Pano:** `Super+V`. `cliphist` ve `wl-clipboard` gerekir.
 - **Gösterge:** ses ya da parlaklık değişince sağ kenarda belirir.
-- **Kilit ekranı:** giriş ekranıyla aynı düzen (`hypr/hyprlock.conf`).
+- **Kilit ekranı:** animasyonlu kilit (aşağıda); yedeği `hypr/hyprlock.conf`.
 
 Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
 
@@ -178,10 +178,16 @@ fishy lock preview   # kilitlemeden pencerede gösterir
 fishy lock           # gerçek kilit
 ```
 
-Ayrı bir Quickshell süreci olarak çalışır. Çökerse, PAM hata verirse ya da
-ekrandaki "Klasik kilit" yazısına tıklanırsa kilidi hyprlock devralır
-(`misc:allow_session_lock_restore`). `Super+L` ve boşta kilidi şimdilik
-hyprlock kullanır.
+`Super+L`, güç menüsündeki **Kilitle**, boşta kalma ve uyku bu kilidi açar.
+Ayrı bir Quickshell süreci olarak çalışır. Şu durumlarda kilidi hyprlock devralır
+(`misc:allow_session_lock_restore`):
+
+- süreç çökerse ya da PAM hata verirse,
+- iki kez yanlış parola girilirse (sistem üç hatada hesabı 10 dakika kilitler),
+- ekrandaki "Klasik kilit" yazısına tıklanırsa.
+
+Boşta kalma ayarı `hypridle` açılışta okunduğu için kurulumdan sonra bir kez
+oturumu kapatıp açmak gerekir.
 
 ## Güç menüsündeki maskot
 

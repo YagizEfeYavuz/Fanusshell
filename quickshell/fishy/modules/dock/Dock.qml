@@ -177,7 +177,7 @@ Scope {
                                     id: icon
                                     anchors.centerIn: parent
                                     implicitSize: 32
-                                    source: Quickshell.iconPath(slot.modelData.entry?.icon ?? slot.modelData.appId, "application-x-executable")
+                                    source: Quickshell.iconPath(slot.modelData.entry?.icon ?? slot.modelData.appId, true) || Quickshell.iconPath("application-x-executable")
                                 }
 
                                 // Açık uygulama göstergesi.

@@ -11,6 +11,7 @@ Scope {
     property bool failed: false
     property bool unlocking: false
     property string pending: ""
+    property int failures: 0
 
     signal wrong
     signal unlocked // çıkış animasyonu bitince
@@ -33,6 +34,7 @@ Scope {
     // Kilidi açmadan çık: scripts/lock.sh yerine hyprlock başlatır.
     function fallback() {
         if (preview) {
+            console.warn("önizleme: burada hyprlock devralırdı");
             busy = false;
             return;
         }
@@ -71,6 +73,10 @@ Scope {
             } else {
                 auth.failed = true;
                 auth.wrong();
+                // faillock varsayılanı 3 hatada hesabı 10 dk kilitler: ondan önce
+                // denenmiş kilide (hyprlock) geç.
+                if (++auth.failures >= 2)
+                    auth.fallback();
             }
         }
 

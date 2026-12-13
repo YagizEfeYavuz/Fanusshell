@@ -29,6 +29,15 @@ Item {
             selectionColor: Theme.primary
             selectedTextColor: Theme.on_primary
             Component.onCompleted: text = Widgets.note
+
+            // Dosya, widget oluştuktan sonra okunabilir: kayıtlı not gelince göster.
+            Connections {
+                target: Widgets
+                function onNoteChanged() {
+                    if (!editor.activeFocus && editor.text !== Widgets.note)
+                        editor.text = Widgets.note;
+                }
+            }
             onTextChanged: if (activeFocus) save.restart()
             Keys.onEscapePressed: focus = false
         }

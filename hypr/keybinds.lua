@@ -10,8 +10,8 @@ local apps = {
 
 -- Quickshell IPC: çalışan "fishy" örneğindeki IpcHandler { target: "powermenu" }.
 local powermenu = "qs ipc -c fishy call powermenu toggle"
--- hypridle çalışıyorsa kilidi o yönetir; çalışmıyorsa hyprlock doğrudan açılır.
-local lock = "pidof hypridle >/dev/null && loginctl lock-session || pidof hyprlock || hyprlock"
+-- Animasyonlu kilit; ikinci kopyayı açmaz, sorun olursa hyprlock'a geçer.
+local lock = home .. "/.local/bin/fishy lock"
 
 local function run(keys, cmd, opts)
     hl.bind(keys, hl.dsp.exec_cmd(cmd), opts)

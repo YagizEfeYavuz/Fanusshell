@@ -1,5 +1,5 @@
 // Masaüstü widget katmanı: duvar kağıdının üstünde, pencerelerin altında.
-//   qs ipc -c fishy call widgets toggle <kimlik> | reset | city <ad>
+//   qs ipc -c fishy call widgets toggle <kimlik> | reset | city <ad> | timer <dakika>
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -12,6 +12,12 @@ Scope {
         function toggle(id: string): void { Widgets.toggle(id); }
         function reset(): void { Widgets.resetLayout(); }
         function city(name: string): void { Widgets.setCity(name); }
+        function timer(minutes: int): void {
+            if (minutes > 0) {
+                Widgets.timerSet(minutes);
+                Widgets.timerToggle();
+            }
+        }
         function isOn(id: string): bool { return Widgets.isOn(id); }
     }
 
@@ -34,15 +40,27 @@ Scope {
                         taken.push({ x: f.targetX, y: f.targetY, w: f.width, h: f.height });
                 }
                 const gap = 12;
-                // Üstte dinamik adaya, altta dock'a yer bırak.
-                for (let x = 24; x + who.width <= width - 16; x += 24)
-                    for (let y = 48; y + who.height <= height - 100; y += 24)
-                        if (!taken.some(t => x < t.x + t.w + gap && x + who.width + gap > t.x
-                                && y < t.y + t.h + gap && y + who.height + gap > t.y))
+                // Üstte dinamik adaya, altta dock'a yer bırak. Boş yer kalmadıysa
+                // en az üst üste bindiren nokta seçilir.
+                let best = { x: 24, y: 48 }, least = Infinity;
+                for (let x = 24; x + who.width <= width - 16; x += 24) {
+                    for (let y = 48; y + who.height <= height - 100; y += 24) {
+                        let covered = 0;
+                        for (const t of taken) {
+                            const w = Math.min(x + who.width + gap, t.x + t.w + gap) - Math.max(x, t.x);
+                            const h = Math.min(y + who.height + gap, t.y + t.h + gap) - Math.max(y, t.y);
+                            if (w > 0 && h > 0)
+                                covered += w * h;
+                        }
+                        if (covered === 0)
                             return { x: x, y: y };
-                // Boş yer kalmadıysa ortaya, üst üste binmesin diye kaydırarak.
-                const shift = taken.length * 18;
-                return { x: (width - who.width) / 2 + shift % 120, y: (height - who.height) / 2 + shift % 90 };
+                        if (covered < least) {
+                            least = covered;
+                            best = { x: x, y: y };
+                        }
+                    }
+                }
+                return best;
             }
 
             function placeAll() {

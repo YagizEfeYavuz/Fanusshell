@@ -32,6 +32,7 @@ ShellRoot {
     WlSessionLock {
         id: sessionLock
         locked: !root.preview
+        onLockedChanged: if (!locked && !root.preview && !lockAuth.unlocking) lockAuth.fallback()
 
         WlSessionLockSurface {
             color: "black"
