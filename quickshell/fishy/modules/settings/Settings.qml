@@ -52,7 +52,9 @@ Scope {
 
                 Rectangle {
                     x: rail.x
-                    y: rail.y + (tabs.itemAt(Math.max(0, root.pages.findIndex(q => q.id === Prefs.settingsPage)))?.y ?? 0)
+                    // itemAt tek başına yenilenmez; count'a bağlanınca öğeler oluşunca güncellenir.
+                    readonly property int current: Math.max(0, root.pages.findIndex(q => q.id === Prefs.settingsPage))
+                    y: rail.y + (tabs.count > current ? tabs.itemAt(current).y : 0)
                     width: rail.width
                     height: 48
                     radius: 24

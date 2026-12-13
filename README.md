@@ -162,6 +162,19 @@ zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulama
 `Super+I` → **Dock**: uygulama ara ve ekle, çıkar, oklarla sırala. Liste
 `~/.config/fishy/dock.json` dosyasında saklanır (en çok 14 uygulama).
 
+## Görev görünümü ve kısayol rehberi
+
+- `Super+Tab`: 10 çalışma alanı ve pencere önizlemeleri. Tıkla git, sürükleyip başka
+  alana taşı, orta tık ya da çarpıyla kapat; oklar, `1`-`0`, `Enter`, `Esc` de çalışır.
+  Bazı pencerelerin önizlemesi alınamaz, yerlerine simge görünür.
+- `Super+F1`: kısayol rehberi.
+
+## Renk modu ve stili
+
+`Super+I` → **Görünüm** → **Renk stili**: koyu/açık ve dokuz matugen stili
+(`fishy wallpaper theme light scheme-expressive`). Yalnızca Fishy'nin ve Hyprland'in
+renklerini değiştirir.
+
 ## Giriş ekranı (SDDM)
 
 ```bash

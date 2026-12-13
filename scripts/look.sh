@@ -30,7 +30,7 @@ esac || { echo "kullanım: fishy look [ayar değer]" >&2; exit 1; }
 declare -A settings=()
 if [[ -f $FILE ]]; then
     while read -r k v; do settings[$k]="$v"; done \
-        < <(sed -nE 's/^    ([a-z_]+) = ([a-z0-9]+),$/\1 \2/p' "$FILE")
+        < <(sed -nE 's/^    ([[:lower:]_]+) = ([[:lower:][:digit:]]+),$/\1 \2/p' "$FILE")
 fi
 settings[$key]="$value"
 {

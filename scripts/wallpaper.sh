@@ -96,7 +96,7 @@ if [[ ${1:-} == theme ]]; then
         exit 0
     fi
     [[ $2 == dark || $2 == light ]] || die "mod dark ya da light olmalı"
-    [[ ${3:-} =~ ^scheme-[a-z-]+$ ]] || die "geçersiz renk stili: ${3:-}"
+    [[ ${3:-} =~ ^scheme-[[:lower:]-]+$ ]] || die "geçersiz renk stili: ${3:-}"
     MODE="$2" STYLE="$3"
     printf '%s\n' "$MODE" >"$STATE/theme-mode"
     printf '%s\n' "$STYLE" >"$STATE/theme-style"
