@@ -61,6 +61,16 @@ Scope {
         Quickshell.execDetached(action.command);
     }
 
+    // Menüdeki hareketli resim. Kendi GIF'in: ~/.config/fishy/power.gif
+    // (yoksa Caelestia'nınki; o da yoksa resimsiz). Resim repoda tutulmaz.
+    property string gif: ""
+
+    Process {
+        running: true
+        command: ["sh", "-c", 'for f in "$HOME/.config/fishy/power.gif" /etc/xdg/quickshell/caelestia/assets/kurukuru.gif; do [ -f "$f" ] && { printf %s "$f"; break; }; done']
+        stdout: StdioCollector { onStreamFinished: root.gif = text }
+    }
+
     IpcHandler {
         target: "powermenu"
 
@@ -150,6 +160,21 @@ Scope {
                     anchors.centerIn: parent
                     spacing: 18
 
+                    AnimatedImage {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        visible: root.gif !== ""
+                        source: root.gif === "" ? "" : "file://" + root.gif
+                        width: 166
+                        height: 140
+                        fillMode: Image.PreserveAspectFit
+                        playing: window.visible
+                        // Onay beklerken hızlanır.
+                        speed: root.armed ? 1.8 : 0.8
+                        // Menüyle birlikte zıplayarak gelir.
+                        scale: 0.4 + 0.6 * window.progress
+                        rotation: (1 - window.progress) * -25
+                    }
+
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: root.armed ? "Onaylamak için tekrar bas" : "Ne yapmak istersin?"
@@ -166,6 +191,11 @@ Scope {
                             PowerButton {
                                 required property var modelData
                                 required property int index
+
+                                // Düğmeler soldan sağa sırayla yükselir.
+                                readonly property real rise: Math.max(0, Math.min(1, window.progress * 2 - index * 0.2))
+                                opacity: rise
+                                transform: Translate { y: (1 - rise) * 26 }
 
                                 icon: modelData.icon
                                 label: modelData.label

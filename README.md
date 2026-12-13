@@ -57,6 +57,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `quickshell/fishy/modules/launcher/` | Uygulama başlatıcı |
 | `quickshell/fishy/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
 | `quickshell/fishy/modules/notifications/` | Bildirim balonları (`services/Notifs.qml` sunucu) |
+| `quickshell/fishy/lock.qml`, `modules/lock/` | Animasyonlu kilit ekranı (`scripts/lock.sh`) |
 | `quickshell/fishy/modules/clipboard/` | Pano geçmişi |
 | `quickshell/fishy/modules/osd/` | Ses / parlaklık göstergesi |
 | `quickshell/fishy/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
@@ -87,6 +88,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `fishy restore original` | Fishy öncesi hale dön |
 | `fishy wallpaper <dosya\|random>` | duvar kağıdı + tema |
 | `fishy menu` | güç menüsü |
+| `fishy lock [test\|preview]` | animasyonlu kilit ekranı |
 | `fishy sddm <preview\|install\|remove>` | giriş ekranı teması |
 
 ### Wallpaper Engine
@@ -155,6 +157,24 @@ Kurulum o anki renkleri ve duvar kağıdını (Wallpaper Engine sahnesinden tek
 kare) temaya gömer; duvar kağıdını değiştirince `install`'ı tekrar çalıştır.
 Mevcut SDDM ayar dosyalarına dokunulmaz, yalnızca
 `/etc/sddm.conf.d/zz-fishy.conf` eklenir. Gerekenler: `sddm`, `ttf-rubik-vf`.
+
+## Animasyonlu kilit ekranı
+
+```bash
+fishy lock test      # kilitler; ne olursa olsun 30 sn sonra açılır
+fishy lock preview   # kilitlemeden pencerede gösterir
+fishy lock           # gerçek kilit
+```
+
+Ayrı bir Quickshell süreci olarak çalışır. Çökerse, PAM hata verirse ya da
+ekrandaki "Klasik kilit" yazısına tıklanırsa kilidi hyprlock devralır
+(`misc:allow_session_lock_restore`). `Super+L` ve boşta kilidi şimdilik
+hyprlock kullanır.
+
+## Güç menüsündeki resim
+
+`~/.config/fishy/power.gif` varsa o, yoksa kuruluysa Caelestia'nın GIF'i
+gösterilir. Resim dosyası repoya dahil değildir.
 
 ## Ayarlar penceresi
 

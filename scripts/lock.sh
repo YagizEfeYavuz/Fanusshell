@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Animasyonlu kilit ekranı (quickshell/fishy/lock.qml).
+#   lock.sh           kilitle
+#   lock.sh test      kilitle; parola ne olursa olsun 30 sn sonra açılır
+#   lock.sh preview   kilitlemeden pencerede göster (Esc kapatır)
+# Ekran bir sorun çıkarırsa (çökme, PAM hatası) kilidi hyprlock devralır.
+set -uo pipefail
+
+MODE="${1:-}"
+case "$MODE" in
+    "" | test | preview) ;;
+    *)
+        echo "Kullanım: fishy lock [test|preview]" >&2
+        exit 1
+        ;;
+esac
+
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
+ENTRY="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/fishy/lock.qml"
+
+# Zaten kilitliyse ikinci bir kilit açma.
+if [[ $MODE != preview ]]; then
+    pgrep -x hyprlock >/dev/null && exit 0
+    exec 9>"${XDG_RUNTIME_DIR:-/tmp}/fishy-lock.lock"
+    flock -n 9 || exit 0
+fi
+
+# Sahneden alınmış tam kare varsa o, yoksa güncel duvar kağıdı.
+wallpaper="$STATE/current-wallpaper"
+if [[ -f $STATE/wpe-id ]]; then
+    frame="${XDG_CACHE_HOME:-$HOME/.cache}/fishy/scene-$(<"$STATE/wpe-id").png"
+    [[ -s $frame ]] && wallpaper="$frame"
+fi
+[[ -e $wallpaper ]] && wallpaper="$(readlink -f -- "$wallpaper")" || wallpaper=""
+
+# Çökme yakalayıcı kapalı: çökerse sıfır olmayan kodla çıksın, hyprlock devralsın.
+FISHY_LOCK_MODE="$MODE" FISHY_LOCK_WALLPAPER="$wallpaper" QS_DISABLE_CRASH_HANDLER=1 \
+    qs -p "$ENTRY"
+code=$?
+
+if [[ $code -ne 0 && $MODE != preview ]]; then
+    echo "fishy lock: kilit ekranı $code koduyla çıktı, hyprlock başlatılıyor" >&2
+    exec hyprlock
+fi
+exit "$code"

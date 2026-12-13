@@ -1,0 +1,79 @@
+// Kilidin durumu ve PAM doğrulaması (hyprlock ile aynı PAM ayarı).
+import QtQuick
+import Quickshell
+import Quickshell.Services.Pam
+
+Scope {
+    id: auth
+
+    property bool preview: false // pencere önizlemesi: hiçbir şey kilitli değil
+    property bool busy: false
+    property bool failed: false
+    property bool unlocking: false
+    property string pending: ""
+
+    signal wrong
+    signal unlocked // çıkış animasyonu bitince
+
+    function submit(password) {
+        if (busy || unlocking || password === "")
+            return;
+        pending = password;
+        busy = true;
+        failed = false;
+        if (!pam.start())
+            broken();
+    }
+
+    function succeed() {
+        unlocking = true;
+        finish.start();
+    }
+
+    // Kilidi açmadan çık: scripts/lock.sh yerine hyprlock başlatır.
+    function fallback() {
+        if (preview) {
+            busy = false;
+            return;
+        }
+        Qt.exit(1);
+    }
+
+    function broken() {
+        console.warn("PAM kullanılamıyor, hyprlock'a geçiliyor");
+        fallback();
+    }
+
+    Timer {
+        id: finish
+        interval: 520 // LockView'daki çıkış animasyonu kadar
+        onTriggered: auth.unlocked()
+    }
+
+    PamContext {
+        id: pam
+        config: "hyprlock"
+        // Sahte PAM ayarı yalnızca önizlemede kabul edilir (kilit yokken).
+        configDirectory: auth.preview && Quickshell.env("FISHY_PAM_DIR") ? Quickshell.env("FISHY_PAM_DIR") : "/etc/pam.d"
+
+        onPamMessage: {
+            if (responseRequired)
+                respond(auth.pending);
+        }
+
+        onCompleted: result => {
+            auth.pending = "";
+            auth.busy = false;
+            if (result === PamResult.Success) {
+                auth.succeed();
+            } else if (result === PamResult.Error) {
+                auth.broken();
+            } else {
+                auth.failed = true;
+                auth.wrong();
+            }
+        }
+
+        onError: auth.broken()
+    }
+}

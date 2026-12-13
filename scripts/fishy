@@ -6,7 +6,7 @@ HERE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 cmd="${1:-help}"
 shift || true
 case "$cmd" in
-    install | sync | backup | restore | wallpaper | look | sddm) exec "$HERE/$cmd.sh" "$@" ;;
+    install | sync | backup | restore | wallpaper | look | sddm | lock) exec "$HERE/$cmd.sh" "$@" ;;
     menu) exec qs ipc -c fishy call powermenu toggle ;;
     *)
         cat <<'EOF'
@@ -18,6 +18,7 @@ fishy wallpaper <dosya|random>      duvar kağıdı + Material You renkleri
 fishy wallpaper wpe <id>            Wallpaper Engine sahnesi + renkleri
 fishy menu                          güç menüsünü aç/kapat
 fishy sddm preview|install|remove   giriş ekranı teması
+fishy lock [test|preview]           animasyonlu kilit ekranı
 fishy look [ayar değer]             pencere stili (ayarlar penceresi bunu kullanır)
 EOF
         ;;

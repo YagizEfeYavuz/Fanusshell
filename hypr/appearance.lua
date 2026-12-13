@@ -47,6 +47,8 @@ hl.config({
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
         force_default_wallpaper  = 0,
+        -- Kilit ekranı çökerse hyprlock kilidi devralabilsin (bkz. scripts/lock.sh).
+        allow_session_lock_restore = true,
         -- Duvar kağıdı programı yokken görünen zemin: en alttaki tonal yüzey.
         background_color         = rgba(c.surface),
     },
