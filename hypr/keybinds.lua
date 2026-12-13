@@ -50,6 +50,13 @@ run(mod .. " + W", apps.browser)
 run(mod .. " + E", apps.files)
 run(mod .. " + C", apps.editor)
 
+-- Super'e tek başına basıp bırakınca terminal.
+run(mod .. " + SUPER_L", apps.terminal, { release = true })
+
+-- Başlatıcı ve hızlı ayarlar
+run(mod .. " + Space", "qs ipc -c fishy call launcher toggle")
+run(mod .. " + A", "qs ipc -c fishy call corner toggle")
+
 -- Güç menüsü ve oturum
 run("CTRL + ALT + Delete", powermenu)
 run(mod .. " + Escape", powermenu)

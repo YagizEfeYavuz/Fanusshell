@@ -26,6 +26,11 @@ Singleton {
     readonly property color error: palette.error
     readonly property color scrim: palette.scrim
 
+    // Buzlu cam yüzeyler (arkasını rules.lua'daki blur kuralları bulanıklaştırır).
+    readonly property color glass: Qt.alpha(surface_container, 0.74)
+    readonly property color glassHigh: Qt.alpha(surface_container_highest, 0.62)
+    readonly property color glassEdge: Qt.alpha(on_surface, 0.10)
+
     FileView {
         path: Quickshell.env("HOME") + "/.local/state/fishy/colors.json"
         watchChanges: true

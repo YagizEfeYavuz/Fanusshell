@@ -7,6 +7,8 @@ import Quickshell
 Singleton {
     property alias keepAwake: saved.keepAwake // kilit ve uyku durdurulsun mu
     property bool settingsOpen: false
+    property bool launcherOpen: false
+    property bool panelPinned: false // hızlı ayarlar tuşla sabitlendi mi
     property string settingsPage: "appearance"
 
     // QML yeniden yüklense de korunur; oturum kapanınca sıfırlanır.

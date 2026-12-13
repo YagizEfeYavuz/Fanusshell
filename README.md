@@ -1,14 +1,14 @@
 # Fishy
 
 CachyOS + Hyprland için Lua ile yazılmış, üst barsız, Material You temalı config.
-Arayüz katmanı Quickshell; wofi / rofi yok.
+Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Gereksinimler
 
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
 - `matugen`, `awww` (swww'nin yeni adı), `hypridle`
-- Kısayollarda geçenler: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber`
+- Kısayollarda geçenler: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
 
 ```bash
 sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
@@ -33,8 +33,8 @@ Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalı�
 hypr/hyprland.lua ─ require ─> env, monitors, input, keybinds,
                                appearance (─> colors.lua), animations,
                                rules, autostart, user (varsa)
-autostart.lua ─> qs -c fishy ─> quickshell/fishy/shell.qml ─> PowerMenu ─> PowerButton
-keybinds.lua  ─> qs ipc -c fishy call powermenu toggle ─> IpcHandler
+autostart.lua ─> qs -c fishy ─> quickshell/fishy/shell.qml ─> modules/*
+keybinds.lua  ─> qs ipc -c fishy call <launcher|corner|powermenu|settings> toggle ─> IpcHandler
 wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua           (Hyprland)
                                                 ├─> colors.json          (Theme.qml)
                                                 └─> hyprlock-colors.conf (hyprlock)
@@ -53,6 +53,12 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `hypr/hyprlock.conf`, `hypridle.conf` | Kilit ve boşta kalma (hyprlang) |
 | `hypr/matugen/` | Renk şablonları |
 | `quickshell/fishy/theme/Theme.qml` | Renk paleti (canlı güncellenir) |
+| `quickshell/fishy/modules/launcher/` | Uygulama başlatıcı |
+| `quickshell/fishy/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
+| `quickshell/fishy/modules/notifications/` | Bildirim balonları (`services/Notifs.qml` sunucu) |
+| `quickshell/fishy/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
+| `quickshell/fishy/modules/desktop/` | Masaüstü saati |
+| `quickshell/fishy/modules/settings/` | Ayarlar penceresi |
 | `quickshell/fishy/modules/powermenu/` | Kapatma menüsü |
 
 `~/.config/quickshell/shell.qml` oluşturma: Quickshell o zaman alt klasörleri
@@ -105,6 +111,10 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original
 |---|---|
 | `Ctrl+Alt+Del`, `Super+Esc` | Güç menüsü |
 | `Super+L` / `Super+Shift+L` | Kilitle / uyku |
+| `Super` (tek başına) | Terminal |
+| `Super+Space` | Uygulama başlatıcı |
+| `Super+A` | Hızlı ayarlar |
+| `Super+I` | Ayarlar penceresi |
 | `Super+T` `W` `E` `C` | Terminal (kitty), tarayıcı, dosyalar, editör |
 | `Super+M` / `Super+D` | Spotify / Discord gizli alanını aç-kapat (kapalıysa başlatır) |
 | `Super+Q` `Super+F` `Super+Alt+Space` | Pencere kapat, tam ekran, yüzdür |
@@ -115,17 +125,22 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original
 Güç menüsünde: `← →` seç, `Enter` uygula, `Esc` kapat, harfler `K Y U O L`.
 Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 
-## Sağ alt köşe
+## Kabuk
 
-İmleci ekranın sağ alt köşesine götür: **Uyanık tut** (kilit ve uykuyu durdurur)
-ve **Ayarlar**.
+- **Hızlı ayarlar:** imleci sağ alt köşeye götür ya da `Super+A`. Wi-Fi,
+  Bluetooth, uyanık tut, rahatsız etme, ses, parlaklık, medya ve bildirimler.
+- **Dock:** imleci alt kenarın ortasına götür; boş çalışma alanında hep görünür.
+- **Başlatıcı:** `Super+Space` ya da dock'taki ilk düğme. Yaz, `Enter`.
+- **Saat:** masaüstünde durur, pencerelerin altında kalır.
+
+Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
 
 ## Ayarlar penceresi
 
-`Super+I` veya köşe menüsü. Sayfalar: Ağ, Bluetooth, Ses, Görünüm (Wallpaper
+`Super+I` veya hızlı ayarlar paneli. Sayfalar: Ağ, Bluetooth, Ses, Görünüm (Wallpaper
 Engine sahneleri, pencere stili), Güç ve Ekran. Pencere stili seçimleri
 `~/.config/hypr/look.lua` dosyasına yazılır; silersen varsayılanlara dönülür.
 
 ## Kapsam dışı
 
-Uygulama başlatıcı, bildirim arayüzü ve bar yoktur.
+Üst bar yoktur.

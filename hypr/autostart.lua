@@ -23,7 +23,6 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd(home .. "/.local/bin/fishy wallpaper restore")
     if_installed("hypridle")
-    if_installed("mako") -- bildirim daemonu (isteğe bağlı)
     if_installed("cliphist", "wl-paste --type text --watch cliphist store")
     if_installed("cliphist", "wl-paste --type image --watch cliphist store")
 end)

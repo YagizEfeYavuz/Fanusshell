@@ -136,7 +136,7 @@ Scope {
                 width: content.implicitWidth + 48
                 height: content.implicitHeight + 48
                 radius: 36
-                color: Theme.surface_container
+                color: Theme.glass
                 border.width: 1
                 border.color: Theme.outline_variant
                 opacity: window.progress

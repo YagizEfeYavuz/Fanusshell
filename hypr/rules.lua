@@ -45,6 +45,17 @@ hl.window_rule({
     center = true,
 })
 
+-- Buzlu cam: yarı saydam kabuk katmanlarının arkasını bulanıklaştır.
+for _, name in ipairs({ "launcher", "quick", "dock", "toast", "clock" }) do
+    hl.layer_rule({
+        name         = "fishy-" .. name,
+        match        = { namespace = "^fishy:" .. name .. "$" },
+        blur         = true,
+        ignore_alpha = 0.3, -- kartın dışındaki saydam alan bulanmasın
+        no_anim      = true,
+    })
+end
+
 -- Güç menüsü katmanı: arkasını bulanıklaştır. Açılış animasyonunu QML yaptığı
 -- için Hyprland'in katman animasyonu kapalı.
 hl.layer_rule({

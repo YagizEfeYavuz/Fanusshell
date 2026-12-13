@@ -36,7 +36,7 @@ Scope {
             title: "Fishy Ayarlar" // rules.lua bu başlıkla ortalayıp yüzdürür
             implicitWidth: 900
             implicitHeight: 600
-            color: Theme.surface
+            color: Qt.alpha(Theme.surface, 0.88)
             // Super+Q ile kapatılınca durum da kapansın.
             onClosed: Prefs.settingsOpen = false
 

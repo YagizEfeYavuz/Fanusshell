@@ -44,7 +44,7 @@ start_wpe() { # $1 = workshop id
         while read -r mon; do
             args+=(--screen-root "$mon" --bg "$1" --scaling fill)
         done < <(hyprctl monitors -j | jq -r '.[].name')
-        linux-wallpaperengine "${args[@]}" --layer bottom --fps 15 --silent \
+        linux-wallpaperengine "${args[@]}" --layer background --fps 15 --silent \
             --no-fullscreen-pause >/dev/null 2>&1 &
         disown
     fi
