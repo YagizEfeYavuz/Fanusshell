@@ -8,17 +8,51 @@ interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in Eng
 ## Requirements
 
 - Arch Linux or a distribution based on it. Tested on CachyOS.
-- Everything below is in the official repositories, except `ttf-rubik-vf` (login screen theme)
-  and `linux-wallpaperengine` (optional), which are in the AUR.
 - Hyprland >= 0.55 (Lua config). Tested with 0.57.2.
-- `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
-- `matugen`, `awww` (the new name of swww), `hypridle`
-- Used by the keybinds: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
-- Optional: `hyprsunset` (night light), `wf-recorder` (screen recording)
+- Everything is in the official repositories, except the `ttf-rubik-vf` font and
+  `linux-wallpaperengine` (optional), which are in the AUR.
+
+**1. Required:**
 
 ```bash
-sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
+sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync git jq ttf-material-symbols-variable qt6-imageformats
 ```
+
+The interface font is Rubik (AUR; use your AUR helper). Without it another font is used.
+
+```bash
+yay -S ttf-rubik-vf
+```
+
+**2. Used by the keybinds** (swap the apps in `hypr/keybinds.lua` if you use others):
+
+```bash
+sudo pacman -S --needed kitty firefox nautilus code grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify
+```
+
+**3. For the Wi-Fi, Bluetooth, battery and power profile controls:**
+
+```bash
+sudo pacman -S --needed networkmanager bluez upower power-profiles-daemon
+```
+
+If Wi-Fi and Bluetooth are not already running (skip NetworkManager if something else
+manages your network):
+
+```bash
+sudo systemctl enable --now NetworkManager bluetooth
+```
+
+**4. Optional:**
+
+| Package | For |
+|---|---|
+| `hyprsunset` | night light |
+| `wf-recorder` | screen recording |
+| `polkit-gnome` | password prompts from apps |
+| `gnome-keyring` | saved passwords of apps |
+| `sddm` | the login screen theme |
+| `linux-wallpaperengine` (AUR) | Wallpaper Engine scenes |
 
 ## Install
 
@@ -31,12 +65,32 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ```
 
 The installer checks the config and backs up your current one before copying anything.
-If you move the repo afterwards, run `install.sh` again from the new place
-(`~/.local/bin/fanusshell` points into the repo).
+
+Then:
+
+1. **Log out and log back into Hyprland** once, so the background programs (idle lock,
+   clipboard history, night light) start.
+2. Pick a wallpaper; the colours come from it: `~/.local/bin/fanusshell wallpaper <picture>`
+3. To type just `fanusshell`, `~/.local/bin` must be in your `PATH`.
 
 **Keyboard layout:** the first install keeps the layout already in your `input.lua`, or takes
 the system's (`localectl`), and asks you to confirm when run in a terminal. It is stored in
 `~/.config/hypr/keyboard.lua`; later installs leave that file alone.
+
+**Update:**
+
+```bash
+cd ~/Fanusshell && git pull && scripts/install.sh
+```
+
+**Go back** to how it was before Fanusshell:
+
+```bash
+~/Fanusshell/scripts/restore.sh original
+```
+
+If you move the repo afterwards, run `install.sh` again from the new place
+(`~/.local/bin/fanusshell` points into the repo).
 
 ## Language
 

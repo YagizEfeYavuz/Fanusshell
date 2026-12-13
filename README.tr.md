@@ -8,17 +8,50 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 ## Gereksinimler
 
 - Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi.
-- Aşağıdakilerin hepsi resmi depolarda; yalnızca `ttf-rubik-vf` (giriş ekranı teması) ve
-  `linux-wallpaperengine` (isteğe bağlı) AUR'da.
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
-- `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
-- `matugen`, `awww` (swww'nin yeni adı), `hypridle`
-- Kısayollarda geçenler: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
-- İsteğe bağlı: `hyprsunset` (gece ışığı), `wf-recorder` (ekran kaydı)
+- Hepsi resmi depolarda; yalnızca `ttf-rubik-vf` yazı tipi ve `linux-wallpaperengine`
+  (isteğe bağlı) AUR'da.
+
+**1. Zorunlu:**
 
 ```bash
-sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
+sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync git jq ttf-material-symbols-variable qt6-imageformats
 ```
+
+Arayüzün yazı tipi Rubik (AUR; kendi AUR aracını kullan). Kurulu değilse başka bir yazı tipi görünür.
+
+```bash
+yay -S ttf-rubik-vf
+```
+
+**2. Kısayollarda kullanılanlar** (başka uygulama kullanıyorsan `hypr/keybinds.lua` içinde değiştir):
+
+```bash
+sudo pacman -S --needed kitty firefox nautilus code grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify
+```
+
+**3. Wi-Fi, Bluetooth, pil ve güç profili denetimleri için:**
+
+```bash
+sudo pacman -S --needed networkmanager bluez upower power-profiles-daemon
+```
+
+Wi-Fi ve Bluetooth zaten çalışmıyorsa (ağı başka bir program yönetiyorsa NetworkManager'ı atla):
+
+```bash
+sudo systemctl enable --now NetworkManager bluetooth
+```
+
+**4. İsteğe bağlı:**
+
+| Paket | Ne için |
+|---|---|
+| `hyprsunset` | gece ışığı |
+| `wf-recorder` | ekran kaydı |
+| `polkit-gnome` | uygulamaların yetki (parola) penceresi |
+| `gnome-keyring` | uygulamaların kayıtlı parolaları |
+| `sddm` | giriş ekranı teması |
+| `linux-wallpaperengine` (AUR) | Wallpaper Engine sahneleri |
 
 ## Kurulum
 
@@ -30,12 +63,33 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ~/Fanusshell/scripts/install.sh
 ```
 
-Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalıştır
-(`~/.local/bin/fanusshell` repo'ya bağlıdır).
+Kurulum hiçbir şeyi kopyalamadan önce ayarları doğrular ve mevcut olanları yedekler.
+
+Sonra:
+
+1. Arka plan programları (boşta kilit, pano geçmişi, gece ışığı) başlasın diye bir kez
+   **oturumu kapatıp Hyprland'e yeniden gir**.
+2. Bir duvar kağıdı seç; renkler ondan üretilir: `~/.local/bin/fanusshell wallpaper <resim>`
+3. Yalnızca `fanusshell` yazabilmek için `~/.local/bin` klasörü `PATH` içinde olmalı.
 
 **Klavye düzeni:** ilk kurulum `input.lua`'nda yazan düzeni korur, yoksa sistemin düzenini
 (`localectl`) alır; terminalden çalıştırınca onaylamanı ister. `~/.config/hypr/keyboard.lua`
 dosyasında saklanır; sonraki kurulumlar ona dokunmaz.
+
+**Güncelleme:**
+
+```bash
+cd ~/Fanusshell && git pull && scripts/install.sh
+```
+
+**Fanusshell'den önceki hale dönmek için:**
+
+```bash
+~/Fanusshell/scripts/restore.sh original
+```
+
+Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalıştır
+(`~/.local/bin/fanusshell` repo'ya bağlıdır).
 
 ## Yapı ve bağlantılar
 
