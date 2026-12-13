@@ -161,6 +161,8 @@ zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulama
 
 `Super+I` → **Dock**: uygulama ara ve ekle, çıkar, oklarla sırala. Liste
 `~/.config/fishy/dock.json` dosyasında saklanır (en çok 14 uygulama).
+Dock'ta imlecin altındaki simgeler dalga halinde büyür, adı görünür; açılan uygulamanın
+simgesi penceresi gelene kadar zıplar.
 
 ## Görev görünümü ve kısayol rehberi
 
