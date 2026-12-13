@@ -47,7 +47,7 @@ Item {
         anchors { fill: scroll }
         visible: editor.text === "" && !editor.activeFocus
         wrapMode: Text.WordWrap
-        text: "Not yazmak için tıkla"
+        text: I18n.t("Not yazmak için tıkla", "Click to write a note")
         font.pixelSize: 15
         color: Theme.on_primary_container
         opacity: 0.7

@@ -5,12 +5,13 @@
 #   lock.sh preview   kilitlemeden pencerede göster (Esc kapatır)
 # Ekran bir sorun çıkarırsa (çökme, PAM hatası) kilidi hyprlock devralır.
 set -uo pipefail
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 
 MODE="${1:-}"
 case "$MODE" in
     "" | test | preview) ;;
     *)
-        echo "Kullanım: fanusshell lock [test|preview]" >&2
+        echo "$(t "Kullanım: fanusshell lock [test|preview]" "Usage: fanusshell lock [test|preview]")" >&2
         exit 1
         ;;
 esac
@@ -41,7 +42,7 @@ code=$?
 if [[ $code -ne 0 && $MODE != preview ]]; then
     # Kilidi zaten hyprlock devraldıysa ikincisini açma.
     pgrep -x hyprlock >/dev/null && exit 0
-    echo "fanusshell lock: kilit ekranı $code koduyla çıktı, hyprlock başlatılıyor" >&2
+    echo "$(t "fanusshell lock: kilit ekranı $code koduyla çıktı, hyprlock başlatılıyor" "fanusshell lock: lock screen exited with code $code, starting hyprlock")" >&2
     exec hyprlock
 fi
 exit "$code"

@@ -148,7 +148,7 @@ Scope {
 
                         Text {
                             anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                            text: clock.date.toLocaleDateString(Qt.locale("tr_TR"), "d MMMM dddd")
+                            text: clock.date.toLocaleDateString(I18n.locale, I18n.dayFormat)
                             font.pixelSize: 13
                             color: Theme.on_surface_variant
                         }
@@ -169,7 +169,7 @@ Scope {
                             live: root.open
                             icon: Networking.wifiEnabled ? "wifi" : "wifi_off"
                             label: "Wi-Fi"
-                            detail: !Networking.wifiEnabled ? "Kapalı" : current?.name ?? "Açık"
+                            detail: !Networking.wifiEnabled ? I18n.t("Kapalı", "Off") : current?.name ?? I18n.t("Açık", "On")
                             active: Networking.wifiEnabled
                             onClicked: Networking.wifiEnabled = !Networking.wifiEnabled
                         }
@@ -183,7 +183,7 @@ Scope {
                             live: root.open
                             icon: adapter?.enabled ? "bluetooth" : "bluetooth_disabled"
                             label: "Bluetooth"
-                            detail: !adapter?.enabled ? "Kapalı" : device?.name ?? "Açık"
+                            detail: !adapter?.enabled ? I18n.t("Kapalı", "Off") : device?.name ?? I18n.t("Açık", "On")
                             active: adapter?.enabled ?? false
                             onClicked: if (adapter) adapter.enabled = !adapter.enabled
                         }
@@ -194,8 +194,8 @@ Scope {
                             effect: "coffee"
                             live: root.open
                             icon: "coffee"
-                            label: "Uyanık tut"
-                            detail: Prefs.keepAwake ? "Açık" : "Kapalı"
+                            label: I18n.t("Uyanık tut", "Keep awake")
+                            detail: Prefs.keepAwake ? I18n.t("Açık", "On") : I18n.t("Kapalı", "Off")
                             active: Prefs.keepAwake
                             onClicked: Prefs.keepAwake = !Prefs.keepAwake
                         }
@@ -206,8 +206,8 @@ Scope {
                             effect: "dnd"
                             live: root.open
                             icon: Notifs.dnd ? "do_not_disturb_on" : "notifications"
-                            label: "Rahatsız etme"
-                            detail: Notifs.dnd ? "Açık" : "Kapalı"
+                            label: I18n.t("Rahatsız etme", "Do not disturb")
+                            detail: Notifs.dnd ? I18n.t("Açık", "On") : I18n.t("Kapalı", "Off")
                             active: Notifs.dnd
                             onClicked: Notifs.dnd = !Notifs.dnd
                         }
@@ -217,7 +217,7 @@ Scope {
 
                     MSlider {
                         readonly property var sink: Pipewire.defaultAudioSink
-                        label: "Ses"
+                        label: I18n.t("Ses", "Volume")
                         icon: sink?.audio?.muted ? "volume_off" : value < 0.01 ? "volume_mute"
                             : value < 0.5 ? "volume_down" : "volume_up"
                         value: sink?.audio?.volume ?? 0
@@ -226,7 +226,7 @@ Scope {
 
                     MSlider {
                         id: brightness
-                        label: "Parlaklık"
+                        label: I18n.t("Parlaklık", "Brightness")
                         icon: value < 0.34 ? "brightness_5" : value < 0.67 ? "brightness_6" : "brightness_7"
                         onMoved: v => {
                             value = v;
@@ -354,14 +354,14 @@ Scope {
 
                         Text {
                             x: 4
-                            text: "Bildirimler"
+                            text: I18n.t("Bildirimler", "Notifications")
                             font.pixelSize: 12
                             color: Theme.on_surface_variant
                         }
 
                         Text {
                             anchors { right: parent.right; rightMargin: 4 }
-                            text: "Temizle"
+                            text: I18n.t("Temizle", "Clear")
                             font.pixelSize: 12
                             color: Theme.primary
 
@@ -425,7 +425,7 @@ Scope {
 
                         Chip {
                             icon: "power_settings_new"
-                            text: "Güç"
+                            text: I18n.t("Güç", "Power")
                             filled: true
                             onClicked: {
                                 root.hovering = false;
@@ -436,7 +436,7 @@ Scope {
 
                         Chip {
                             icon: "settings"
-                            text: "Ayarlar"
+                            text: I18n.t("Ayarlar", "Settings")
                             onClicked: root.openSettings()
                         }
                     }

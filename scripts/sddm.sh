@@ -5,6 +5,7 @@
 #   sddm.sh install   kur ve etkinleştir (sudo ister)
 #   sddm.sh remove    kaldır; önceki SDDM teması geri gelir (sudo ister)
 set -euo pipefail
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 
 REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
@@ -45,7 +46,7 @@ render_scene() {
 }
 
 build() {
-    [[ -f $STATE/colors.json ]] || die "renk dosyası yok; önce: fanusshell wallpaper <resim>"
+    [[ -f $STATE/colors.json ]] || die "$(t "renk dosyası yok; önce: fanusshell wallpaper <resim>" "no colour file; first run: fanusshell wallpaper <image>")"
 
     rm -rf -- "$STAGE"
     mkdir -p -- "$STAGE"
@@ -70,6 +71,7 @@ build() {
                "secondaryContainer=\(.secondary_container)",
                "onSecondaryContainer=\(.on_secondary_container)",
                "error=\(.error)"' "$STATE/colors.json"
+        echo "lang=$(fanusshell_lang)"
     } >"$STAGE/theme.conf.user"
 }
 
@@ -79,7 +81,7 @@ case "${1:-}" in
         exec sddm-greeter-qt6 --test-mode --theme "$STAGE"
         ;;
     install)
-        [[ $EUID -ne 0 ]] || die "sudo ile çağırma; gerekince betik kendisi ister"
+        [[ $EUID -ne 0 ]] || die "$(t "sudo ile çağırma; gerekince betik kendisi ister" "do not run with sudo; the script asks when it needs it")"
         build
         echo "==> Kuruluyor: $THEME_DIR"
         sudo sh -ec '
@@ -89,15 +91,15 @@ case "${1:-}" in
             chmod -R u=rwX,go=rX "$2"
             printf "# Fanusshell: scripts/sddm.sh remove ile silinir.\n[Theme]\nCurrent=fanusshell\n" >"$3"
         ' sh "$STAGE" "$THEME_DIR" "$CONF"
-        echo "Bitti. Bir sonraki giriş ekranında görünür."
-        echo "Geri almak için: $REPO/scripts/sddm.sh remove"
+        echo "$(t "Bitti. Bir sonraki giriş ekranında görünür." "Done. It shows up on the next login screen.")"
+        echo "$(t "Geri almak için: $REPO/scripts/sddm.sh remove" "To undo: $REPO/scripts/sddm.sh remove")"
         ;;
     remove)
         sudo rm -rf -- "$THEME_DIR" "$CONF"
-        echo "Kaldırıldı; önceki SDDM teması geri döndü."
+        echo "$(t "Kaldırıldı; önceki SDDM teması geri döndü." "Removed; your previous SDDM theme is back.")"
         ;;
     *)
-        echo "Kullanım: fanusshell sddm preview|install|remove" >&2
+        echo "$(t "Kullanım: fanusshell sddm preview|install|remove" "Usage: fanusshell sddm preview|install|remove")" >&2
         exit 1
         ;;
 esac

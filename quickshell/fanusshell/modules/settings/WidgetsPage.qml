@@ -5,12 +5,12 @@ import qs.services
 
 Page {
     id: page
-    title: "Widget'lar"
+    title: I18n.t("Widget'lar", "Widgets")
 
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
-        text: "Dokunarak ana ekrana ekle. Masaüstünde sürükleyip istediğin yere bırakabilirsin."
+        text: I18n.t("Dokunarak ana ekrana ekle. Masaüstünde sürükleyip istediğin yere bırakabilirsin.", "Tap to add to the desktop. Drag them anywhere you like.")
         font.pixelSize: 13
         color: Theme.on_surface_variant
     }
@@ -73,8 +73,8 @@ Page {
     Card {
         SettingRow {
             icon: "location_on"
-            title: "Hava durumu şehri"
-            subtitle: "Yazdığın ad hava bilgisi için wttr.in'e gönderilir"
+            title: I18n.t("Hava durumu şehri", "Weather city")
+            subtitle: I18n.t("Yazdığın ad hava bilgisi için wttr.in'e gönderilir", "The name you type is sent to wttr.in for the forecast")
 
             Rectangle {
                 width: 180
@@ -98,7 +98,7 @@ Page {
                 Text {
                     anchors { left: city.left; verticalCenter: parent.verticalCenter }
                     visible: city.text === "" && !city.activeFocus
-                    text: "Şehir, sonra Enter"
+                    text: I18n.t("Şehir, sonra Enter", "City, then Enter")
                     font.pixelSize: 13
                     color: Theme.on_surface_variant
                 }
@@ -106,8 +106,8 @@ Page {
         }
         SettingRow {
             icon: "restart_alt"
-            title: "Yerleri sıfırla"
-            subtitle: "Açık widget'ları yeniden dizer"
+            title: I18n.t("Yerleri sıfırla", "Reset positions")
+            subtitle: I18n.t("Açık widget'ları yeniden dizer", "Rearranges the widgets that are on")
             onClicked: Widgets.resetLayout()
         }
     }

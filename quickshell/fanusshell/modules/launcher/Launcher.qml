@@ -162,7 +162,7 @@ Scope {
                 Text {
                     anchors { left: field.left; verticalCenter: parent.verticalCenter }
                     visible: field.text === ""
-                    text: "Uygulama ara"
+                    text: I18n.t("Uygulama ara", "Search apps")
                     font.pixelSize: 16
                     color: Theme.on_surface_variant
                 }

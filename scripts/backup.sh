@@ -5,6 +5,7 @@
 #   backup.sh            yeni yedek al
 #   backup.sh --list     yedekleri listele
 set -euo pipefail
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/fanusshell-backups"
@@ -30,7 +31,7 @@ for t in "${TARGETS[@]}"; do
     [[ -e $CONFIG_HOME/$t ]] && found=1
 done
 if ((found == 0)); then
-    echo "Yedeklenecek config yok, atlanıyor."
+    echo "$(t "Yedeklenecek config yok, atlanıyor." "No config to back up, skipping.")"
     exit 0
 fi
 
@@ -54,7 +55,7 @@ for t in "${TARGETS[@]}"; do
     [[ -e $CONFIG_HOME/$t ]] && cp -a -- "$CONFIG_HOME/$t" "$partial/$t"
 done
 mv -- "$partial" "$BACKUP_ROOT/$stamp"
-echo "Yedek alındı: $BACKUP_ROOT/$stamp"
+echo "$(t "Yedek alındı: $BACKUP_ROOT/$stamp" "Backup saved: $BACKUP_ROOT/$stamp")"
 
 # Döndürme: en eski fazlalıkları sil.
 mapfile -t all < <(list_backups)

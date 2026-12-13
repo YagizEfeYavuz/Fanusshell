@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
 import qs.theme
+import qs.services
 
 Item {
     readonly property real radius: 44
@@ -38,14 +39,14 @@ Item {
 
         Text {
             topPadding: 6
-            text: clock.date.toLocaleDateString(Qt.locale("tr_TR"), "d MMMM dddd")
+            text: clock.date.toLocaleDateString(I18n.locale, I18n.dayFormat)
             font.pixelSize: 15
             color: Theme.on_surface
         }
 
         Text {
             visible: UPower.displayDevice?.isLaptopBattery ?? false
-            text: "Pil %" + Math.round((UPower.displayDevice?.percentage ?? 0) * 100)
+            text: I18n.t("Pil ", "Battery ") + I18n.percent(Math.round((UPower.displayDevice?.percentage ?? 0) * 100))
             font.pixelSize: 12
             color: Theme.on_surface_variant
         }

@@ -11,13 +11,13 @@ Scope {
     id: root
 
     readonly property var pages: [
-        { id: "network", label: "Ağ", icon: "wifi" },
+        { id: "network", label: I18n.t("Ağ", "Network"), icon: "wifi" },
         { id: "bluetooth", label: "Bluetooth", icon: "bluetooth" },
-        { id: "audio", label: "Ses", icon: "volume_up" },
-        { id: "appearance", label: "Görünüm", icon: "palette" },
-        { id: "widgets", label: "Widget'lar", icon: "widgets" },
+        { id: "audio", label: I18n.t("Ses", "Sound"), icon: "volume_up" },
+        { id: "appearance", label: I18n.t("Görünüm", "Appearance"), icon: "palette" },
+        { id: "widgets", label: I18n.t("Widget'lar", "Widgets"), icon: "widgets" },
         { id: "dock", label: "Dock", icon: "dock_to_bottom" },
-        { id: "power", label: "Güç ve Ekran", icon: "bolt" }
+        { id: "power", label: I18n.t("Güç ve Ekran", "Power and display"), icon: "bolt" }
     ]
 
     IpcHandler {
@@ -72,7 +72,7 @@ Scope {
                     Text {
                         x: 12
                         bottomPadding: 14
-                        text: "Ayarlar"
+                        text: I18n.t("Ayarlar", "Settings")
                         font.pixelSize: 20
                         color: Theme.on_surface
                     }

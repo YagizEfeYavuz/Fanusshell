@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import qs.theme
 import qs.modules.settings
+import qs.services
 
 Item {
     implicitWidth: 264
@@ -20,7 +21,7 @@ Item {
 
         MSlider {
             readonly property var sink: Pipewire.defaultAudioSink
-            label: "Ses"
+            label: I18n.t("Ses", "Volume")
             icon: sink?.audio?.muted ? "volume_off" : "volume_up"
             value: sink?.audio?.volume ?? 0
             onMoved: v => { if (sink?.audio) sink.audio.volume = v; }
@@ -28,7 +29,7 @@ Item {
 
         MSlider {
             id: brightness
-            label: "Parlaklık"
+            label: I18n.t("Parlaklık", "Brightness")
             icon: "brightness_6"
             onMoved: v => {
                 value = v;

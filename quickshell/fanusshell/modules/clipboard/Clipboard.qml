@@ -157,7 +157,7 @@ Scope {
                 Text {
                     anchors { left: field.left; verticalCenter: parent.verticalCenter }
                     visible: field.text === ""
-                    text: "Panoda ara"
+                    text: I18n.t("Panoda ara", "Search clipboard")
                     font.pixelSize: 16
                     color: Theme.on_surface_variant
                 }
@@ -233,7 +233,7 @@ Scope {
                     Text {
                         visible: row.modelData.image
                         anchors { left: thumb.right; leftMargin: 14; verticalCenter: parent.verticalCenter }
-                        text: "Görsel"
+                        text: I18n.t("Görsel", "Image")
                         font.pixelSize: 13
                         color: Theme.on_surface
                     }
@@ -262,7 +262,7 @@ Scope {
             Text {
                 anchors.centerIn: view
                 visible: view.count === 0
-                text: field.text === "" ? "Kopyaladıkların burada görünür" : "Eşleşen kayıt yok"
+                text: field.text === "" ? I18n.t("Kopyaladıkların burada görünür", "What you copy shows up here") : I18n.t("Eşleşen kayıt yok", "No matches")
                 font.pixelSize: 14
                 color: Theme.on_surface_variant
             }
@@ -283,7 +283,7 @@ Scope {
                     Text {
                         id: wipeText
                         anchors.centerIn: parent
-                        text: root.confirmWipe ? "Hepsi silinsin mi?" : "Tümünü sil"
+                        text: root.confirmWipe ? I18n.t("Hepsi silinsin mi?", "Delete everything?") : I18n.t("Tümünü sil", "Delete all")
                         font.pixelSize: 12
                         color: root.confirmWipe ? Theme.surface : Theme.on_surface
                     }

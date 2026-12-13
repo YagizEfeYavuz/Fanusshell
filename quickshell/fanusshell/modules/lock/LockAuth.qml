@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pam
+import qs.services
 
 Scope {
     id: auth
@@ -34,7 +35,7 @@ Scope {
     // Kilidi açmadan çık: scripts/lock.sh yerine hyprlock başlatır.
     function fallback() {
         if (preview) {
-            console.warn("önizleme: burada hyprlock devralırdı");
+            console.warn(I18n.t("önizleme: burada hyprlock devralırdı", "preview: hyprlock would take over here"));
             busy = false;
             return;
         }
@@ -42,7 +43,7 @@ Scope {
     }
 
     function broken() {
-        console.warn("PAM kullanılamıyor, hyprlock'a geçiliyor");
+        console.warn(I18n.t("PAM kullanılamıyor, hyprlock'a geçiliyor", "PAM unavailable, switching to hyprlock"));
         fallback();
     }
 

@@ -1,20 +1,22 @@
 # Fanusshell
 
-CachyOS + Hyprland için Lua ile yazılmış, üst barsız, Material You temalı config.
-Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
+**English** · [Türkçe](README.tr.md)
 
-## Gereksinimler
+A Material You Hyprland setup for CachyOS, written in Lua, with no top bar. The whole
+interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in English and Turkish.
 
-- Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
+## Requirements
+
+- Hyprland >= 0.55 (Lua config). Tested with 0.57.2.
 - `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
-- `matugen`, `awww` (swww'nin yeni adı), `hypridle`
-- Kısayollarda geçenler: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
+- `matugen`, `awww` (the new name of swww), `hypridle`
+- Used by the keybinds: `kitty firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify`
 
 ```bash
 sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
 ```
 
-## Kurulum
+## Install
 
 ```bash
 git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
@@ -24,209 +26,219 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ~/Fanusshell/scripts/install.sh
 ```
 
-Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalıştır
-(`~/.local/bin/fanusshell` repo'ya bağlıdır).
+The installer checks the config and backs up your current one before copying anything.
+If you move the repo afterwards, run `install.sh` again from the new place
+(`~/.local/bin/fanusshell` points into the repo).
 
-## Yapı ve bağlantılar
+**The keyboard layout is set to Turkish.** Change it in `hypr/input.lua` before installing,
+or in `~/.config/hypr/input.lua` afterwards.
+
+## Language
+
+The interface follows the system language: Turkish for `tr_*`, English otherwise. To choose:
+
+```bash
+fanusshell lang en     # tr | en | auto
+```
+
+The shell switches at once. For the login screen, run `fanusshell sddm install` again.
+Code comments are in Turkish.
+
+## Layout
 
 ```
 hypr/hyprland.lua ─ require ─> env, monitors, input, keybinds,
                                appearance (─> colors.lua), animations,
-                               rules, autostart, user (varsa)
+                               rules, autostart, user (if present)
 autostart.lua ─> qs -c fanusshell ─> quickshell/fanusshell/shell.qml ─> modules/*
 keybinds.lua  ─> qs ipc -c fanusshell call <launcher|corner|powermenu|settings> toggle ─> IpcHandler
-wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua           (Hyprland)
-                                                ├─> colors.json          (Theme.qml)
-                                                └─> hyprlock-colors.conf (hyprlock)
+wallpaper.sh  ─> awww (image) + matugen (colours) ─┬─> colors.lua           (Hyprland)
+                                                   ├─> colors.json          (Theme.qml)
+                                                   └─> hyprlock-colors.conf (hyprlock)
 ```
 
-| Dosya | Görevi |
+| File | Purpose |
 |---|---|
-| `hypr/env.lua` | Ortam değişkenleri |
-| `hypr/monitors.lua` | Ekran kuralları |
-| `hypr/input.lua` | Klavye (tr), touchpad, hareketler |
-| `hypr/keybinds.lua` | Kısayollar ve uygulama adları |
-| `hypr/appearance.lua` | Boşluk, köşe, gölge, blur, renk |
-| `hypr/animations.lua` | Yay ve bezier eğrileri |
-| `hypr/rules.lua` | Pencere ve katman kuralları |
-| `hypr/autostart.lua` | `hl.on("hyprland.start")` — `exec-once` karşılığı |
-| `hypr/hyprlock.conf`, `hypridle.conf` | Kilit ve boşta kalma (hyprlang) |
-| `hypr/matugen/` | Renk şablonları |
-| `sddm/fanusshell/` | Giriş ekranı teması (`scripts/sddm.sh` kurar) |
-| `quickshell/fanusshell/theme/Theme.qml` | Renk paleti (canlı güncellenir) |
-| `quickshell/fanusshell/modules/launcher/` | Uygulama başlatıcı |
-| `quickshell/fanusshell/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
-| `quickshell/fanusshell/modules/notifications/` | Bildirim balonları (`services/Notifs.qml` sunucu) |
-| `quickshell/fanusshell/lock.qml`, `modules/lock/` | Animasyonlu kilit ekranı (`scripts/lock.sh`) |
-| `quickshell/fanusshell/modules/clipboard/` | Pano geçmişi |
-| `quickshell/fanusshell/modules/osd/` | Ses / parlaklık göstergesi |
-| `quickshell/fanusshell/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
-| `quickshell/fanusshell/modules/desktop/` | Masaüstü widget'ları |
-| `quickshell/fanusshell/modules/settings/` | Ayarlar penceresi |
-| `quickshell/fanusshell/modules/powermenu/` | Kapatma menüsü |
+| `hypr/env.lua` | Environment variables |
+| `hypr/monitors.lua` | Monitor rules |
+| `hypr/input.lua` | Keyboard, touchpad, gestures |
+| `hypr/keybinds.lua` | Keybinds and app names |
+| `hypr/appearance.lua` | Gaps, corners, shadow, blur, colour |
+| `hypr/animations.lua` | Spring and bezier curves |
+| `hypr/rules.lua` | Window and layer rules |
+| `hypr/autostart.lua` | Programs started with the session |
+| `hypr/hyprlock.conf`, `hypridle.conf` | Fallback lock and idle handling |
+| `hypr/matugen/` | Colour templates |
+| `sddm/fanusshell/` | Login screen theme (installed by `scripts/sddm.sh`) |
+| `quickshell/fanusshell/theme/Theme.qml` | Colour palette (updates live) |
+| `quickshell/fanusshell/services/I18n.qml` | Interface language |
+| `quickshell/fanusshell/modules/launcher/` | App launcher, task view, shortcut guide |
+| `quickshell/fanusshell/modules/quick/` | Quick settings, media, notification list |
+| `quickshell/fanusshell/modules/notifications/` | Notification popups (server in `services/Notifs.qml`) |
+| `quickshell/fanusshell/lock.qml`, `modules/lock/` | Animated lock screen (`scripts/lock.sh`) |
+| `quickshell/fanusshell/modules/clipboard/` | Clipboard history |
+| `quickshell/fanusshell/modules/osd/` | Volume / brightness indicator |
+| `quickshell/fanusshell/modules/dock/` | Bottom dock |
+| `quickshell/fanusshell/modules/desktop/` | Desktop widgets |
+| `quickshell/fanusshell/modules/settings/` | Settings window |
+| `quickshell/fanusshell/modules/powermenu/` | Power menu |
 
-`~/.config/quickshell/shell.qml` oluşturma: Quickshell o zaman alt klasörleri
-(`fanusshell` dahil) yok sayar.
+Do not create `~/.config/quickshell/shell.qml`: Quickshell would then ignore the
+subfolders, `fanusshell` included.
 
-## Lua config notları
+## Notes on the Lua config
 
-- Hyprland `hyprland.lua` dosyasını doğrudan çalıştırır; üretici/köprü yoktur.
-- `exec-once` yerine `hl.on("hyprland.start", ...)`.
-- `hyprctl dispatch` de Lua ifadesi alır: `hyprctl dispatch 'hl.dsp.exit()'`.
-- API listesi: `/usr/share/hypr/stubs/hl.meta.lua`
-- Doğrulama: `Hyprland --verify-config -c hypr/hyprland.lua`
+- Hyprland runs `hyprland.lua` directly; there is no generator or bridge.
+- `exec-once` is replaced by `hl.on("hyprland.start", ...)`.
+- `hyprctl dispatch` also takes a Lua expression: `hyprctl dispatch 'hl.dsp.exit()'`.
+- API list: `/usr/share/hypr/stubs/hl.meta.lua`
+- Check a config: `Hyprland --verify-config -c hypr/hyprland.lua`
 
-## Komutlar
+## Commands
 
-| Komut | İş |
+| Command | What it does |
 |---|---|
-| `fanusshell install` | repo → `~/.config` (önce doğrular ve yedekler) |
+| `fanusshell install` | repo → `~/.config` (checks and backs up first) |
 | `fanusshell sync` | `~/.config` → repo |
-| `fanusshell backup --list` | yedekleri listele |
-| `fanusshell restore` | en son yedeğe dön |
-| `fanusshell restore 2026-12-13_18-30-00` | belirli yedeğe dön |
-| `fanusshell restore original` | Fanusshell öncesi hale dön |
-| `fanusshell wallpaper <dosya\|random>` | duvar kağıdı + tema |
-| `fanusshell menu` | güç menüsü |
-| `fanusshell lock [test\|preview]` | animasyonlu kilit ekranı |
-| `fanusshell sddm <preview\|install\|remove>` | giriş ekranı teması |
+| `fanusshell backup --list` | list backups |
+| `fanusshell restore` | go back to the latest backup |
+| `fanusshell restore 2026-12-13_18-30-00` | go back to a given backup |
+| `fanusshell restore original` | go back to how it was before Fanusshell |
+| `fanusshell wallpaper <file\|random>` | wallpaper and theme |
+| `fanusshell menu` | power menu |
+| `fanusshell lock [test\|preview]` | animated lock screen |
+| `fanusshell sddm <preview\|install\|remove>` | login screen theme |
+| `fanusshell lang [tr\|en\|auto]` | interface language |
 
 ### Wallpaper Engine
 
-`linux-wallpaperengine` kullanıyorsan `awww` yerine onu seç:
+If you use `linux-wallpaperengine`, pick a scene instead of an image:
 
 ```bash
 fanusshell wallpaper wpe <workshop-id>
 ```
 
-Seçim hatırlanır ve her oturum açılışında geri gelir. Renkler sahnenin önizleme
-resminden üretilir. `~/.config/hypr/scripts/wpe-auto-pause.py` varsa o da
-başlatılır. Düz bir resim seçince Wallpaper Engine kapanır.
+The choice is remembered and comes back at every login. Colours are taken from the
+scene's preview image. Picking a plain image closes Wallpaper Engine.
 
-`fanusshell wallpaper random` resimleri `~/Pictures/Wallpapers` klasöründen seçer;
-`Super+Shift+W` için oraya birkaç resim koy.
+`fanusshell wallpaper random` picks from `~/Pictures/Wallpapers`; put a few images there
+for `Super+Shift+W`.
 
-Yedekler `~/.local/share/fanusshell-backups/YYYY-MM-DD_HH-MM-SS/` altında; en yeni 5
-tanesi tutulur. `~/.local/share/fanusshell-original/` döndürmeye girmez.
+Backups live in `~/.local/share/fanusshell-backups/YYYY-MM-DD_HH-MM-SS/`; the newest 5
+are kept. `~/.local/share/fanusshell-original/` is never rotated away.
 
-Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fanusshell/scripts/restore.sh original`
+If Hyprland will not start, from a TTY (Ctrl+Alt+F3): `~/Fanusshell/scripts/restore.sh original`
 
-## Kısayollar
+## Keybinds
 
-| Tuş | İş |
+| Key | Action |
 |---|---|
-| `Ctrl+Alt+Del`, `Super+Esc` | Güç menüsü |
-| `Super+L` / `Super+Shift+L` | Kilitle / uyku |
-| `Super` (tek başına) | Terminal |
-| `Super+Space` | Uygulama başlatıcı |
-| `Super+A` | Hızlı ayarlar |
-| `Super+V` | Pano geçmişi (`Shift+Delete` seçileni siler) |
-| `Super+I` | Ayarlar penceresi |
-| `Super+T` `W` `E` `C` | Terminal (kitty), tarayıcı, dosyalar, editör |
-| `Super+M` / `Super+D` | Spotify / Discord gizli alanını aç-kapat (kapalıysa başlatır) |
-| `Super+Q` `Super+F` `Super+Alt+Space` | Pencere kapat, tam ekran, yüzdür |
-| `Super+1..0` | Çalışma alanı; `+Alt` taşı, `+Shift` sessiz taşı |
-| `Super+Shift+W` | Rastgele duvar kağıdı |
-| `Super+Shift+S` / `Print` | Alan / tam ekran görüntüsü |
+| `Ctrl+Alt+Del`, `Super+Esc` | Power menu |
+| `Super+L` / `Super+Shift+L` | Lock / sleep |
+| `Super` (alone) | Terminal |
+| `Super+Space` | App launcher |
+| `Super+A` | Quick settings |
+| `Super+Tab` | Task view |
+| `Super+F1` | Shortcut guide |
+| `Super+V` | Clipboard history (`Shift+Delete` removes the selection) |
+| `Super+I` | Settings |
+| `Super+T` `W` `E` `C` | Terminal (kitty), browser, files, editor |
+| `Super+M` / `Super+D` | Toggle the Spotify / Discord scratch space (starts the app if closed) |
+| `Super+Q` `Super+F` `Super+Alt+Space` | Close, fullscreen, float |
+| `Super+1..0` | Workspace; `+Alt` move window, `+Shift` move silently |
+| `Super+Shift+W` | Random wallpaper |
+| `Super+Shift+S` / `Print` | Region / full screenshot |
 
-Güç menüsünde: `← →` seç, `Enter` uygula, `Esc` kapat, harfler `K Y U O L`.
-Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
+In the power menu: `← →` select, `Enter` apply, `Esc` close, or the letters `K Y U O L`.
+Shut down, restart and log out ask for a second press.
 
-## Kabuk
+## The shell
 
-- **Hızlı ayarlar:** imleci sağ alt köşeye götür ya da `Super+A`. Wi-Fi,
-  Bluetooth, uyanık tut, rahatsız etme, ses, parlaklık, medya ve bildirimler.
-- **Dock:** imleci alt kenarın ortasına götür; boş çalışma alanında hep görünür.
-- **Başlatıcı:** `Super+Space` ya da dock'taki ilk düğme. Yaz, `Enter`.
-- **Widget'lar:** masaüstünde durur, pencerelerin altında kalır (aşağıya bak).
-- **Pano:** `Super+V`. `cliphist` ve `wl-clipboard` gerekir.
-- **Gösterge:** ses ya da parlaklık değişince sağ kenarda belirir.
-- **Kilit ekranı:** animasyonlu kilit (aşağıda); yedeği `hypr/hyprlock.conf`.
+- **Quick settings:** push the pointer into the bottom right corner or press `Super+A`.
+  Wi-Fi, Bluetooth, keep awake, do not disturb, volume, brightness, media and notifications.
+  Click or swipe a notification to remove it.
+- **Dock:** move the pointer to the middle of the bottom edge; always visible on an empty
+  workspace. Pin apps in `Super+I` → **Dock** (up to 14, stored in `~/.config/fanusshell/dock.json`).
+- **Launcher:** `Super+Space` or the first dock button. Type, then `Enter`.
+- **Task view:** `Super+Tab` shows 10 workspaces with window previews. Click to go there,
+  drag a window to another workspace, middle click to close it. Some windows cannot be
+  previewed and show their icon.
+- **Clipboard:** `Super+V`. Needs `cliphist` and `wl-clipboard`.
+- **Indicator:** appears on the right edge when volume or brightness changes.
 
-Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
+The shell shows notifications itself; do not run `mako` or `dunst` next to it.
 
-## Masaüstü widget'ları
+## Desktop widgets
 
-`Super+I` → **Widget'lar**: dokunarak ekle ya da kaldır. Masaüstünde sürükleyerek taşınır,
-üzerine gelince çıkan çarpıyla kaldırılır.
+`Super+I` → **Widgets**: tap to add or remove. Drag them on the desktop; the cross that
+appears on hover removes them.
 
-Büyük saat, kurabiye saat, tarih, takvim, hava durumu, müzik çalar, pil, sistem,
-zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulamalar, Fanusshell maskotu.
+Big clock, cookie clock, date, calendar, weather, music player, battery, system, time
+progress, timer, note, sound and light, quick toggles, apps, Fanusshell mascot.
 
-- Durum `~/.config/fanusshell/widgets.json` dosyasında saklanır.
-- Hava durumu yalnızca widget açık ve şehir yazılıyken `wttr.in`'e sorulur (30 dakikada bir).
-- `qs ipc -c fanusshell call widgets toggle <kimlik>`, `... widgets reset` ve `... widgets timer <dakika>` de kullanılabilir.
+- State is stored in `~/.config/fanusshell/widgets.json`.
+- Weather is requested from `wttr.in` only while the widget is on and a city is set.
+- Also: `qs ipc -c fanusshell call widgets toggle <id>`, `... widgets reset`, `... widgets timer <minutes>`.
 
-## Dock uygulamaları
+## Colour mode and style
 
-`Super+I` → **Dock**: uygulama ara ve ekle, çıkar, oklarla sırala. Liste
-`~/.config/fanusshell/dock.json` dosyasında saklanır (en çok 14 uygulama).
-Dock'ta imlecin altındaki simgeler dalga halinde büyür, adı görünür; açılan uygulamanın
-simgesi penceresi gelene kadar zıplar.
+`Super+I` → **Appearance** → **Colour style**: dark or light, and nine matugen styles
+(`fanusshell wallpaper theme light scheme-expressive`). Only Fanusshell's and Hyprland's
+colours change.
 
-Bildirimi tıklayarak ya da yana çekerek silebilirsin.
+## Smoothness
 
-## Görev görünümü ve kısayol rehberi
+- The frosted glass behind menus is sampled from the wallpaper, not from the windows
+  underneath (`xray` in `hypr/rules.lua`). Without it, menu animations drop to 30 fps on
+  weak GPUs.
+- Wallpaper Engine scenes run at 30 fps. If menus stutter, lower it and pick the wallpaper
+  again: `echo 15 > ~/.local/state/fanusshell/wpe-fps`
+- Opening the settings window still runs at 30 fps on weak hardware.
 
-- `Super+Tab`: 10 çalışma alanı ve pencere önizlemeleri. Tıkla git, sürükleyip başka
-  alana taşı, orta tık ya da çarpıyla kapat; oklar, `1`-`0`, `Enter`, `Esc` de çalışır.
-  Bazı pencerelerin önizlemesi alınamaz, yerlerine simge görünür.
-- `Super+F1`: kısayol rehberi.
+## Settings window
 
-## Renk modu ve stili
+`Super+I` or the quick settings panel. Pages: Network, Bluetooth, Sound, Appearance
+(Wallpaper Engine scenes, colour and window style), Widgets, Dock, Power and display.
+Window style choices are written to `~/.config/hypr/look.lua`; delete it to get the
+defaults back.
 
-`Super+I` → **Görünüm** → **Renk stili**: koyu/açık ve dokuz matugen stili
-(`fanusshell wallpaper theme light scheme-expressive`). Yalnızca Fanusshell'in ve Hyprland'in
-renklerini değiştirir.
-
-## Giriş ekranı (SDDM)
-
-```bash
-fanusshell sddm preview   # pencerede dene
-fanusshell sddm install   # kur ve etkinleştir (sudo)
-fanusshell sddm remove    # kaldır, önceki tema geri gelir (sudo)
-```
-
-Kurulum o anki renkleri ve duvar kağıdını (Wallpaper Engine sahnesinden tek
-kare) temaya gömer; duvar kağıdını değiştirince `install`'ı tekrar çalıştır.
-Mevcut SDDM ayar dosyalarına dokunulmaz, yalnızca
-`/etc/sddm.conf.d/zz-fanusshell.conf` eklenir. Gerekenler: `sddm`, `ttf-rubik-vf`.
-
-## Animasyonlu kilit ekranı
+## Login screen (SDDM)
 
 ```bash
-fanusshell lock test      # kilitler; ne olursa olsun 30 sn sonra açılır
-fanusshell lock preview   # kilitlemeden pencerede gösterir
-fanusshell lock           # gerçek kilit
+fanusshell sddm preview   # try it in a window
+fanusshell sddm install   # install and enable (sudo)
+fanusshell sddm remove    # remove, your previous theme comes back (sudo)
 ```
 
-`Super+L`, güç menüsündeki **Kilitle**, boşta kalma ve uyku bu kilidi açar.
-Ayrı bir Quickshell süreci olarak çalışır. Şu durumlarda kilidi hyprlock devralır
-(`misc:allow_session_lock_restore`):
+Installing bakes the current colours, language and wallpaper (one frame of a Wallpaper
+Engine scene) into the theme; run `install` again after changing them. Your SDDM config
+files are left alone; only `/etc/sddm.conf.d/zz-fanusshell.conf` is added. Needs `sddm`
+and `ttf-rubik-vf`.
 
-- süreç çökerse ya da PAM hata verirse,
-- iki kez yanlış parola girilirse (sistem üç hatada hesabı 10 dakika kilitler),
-- ekrandaki "Klasik kilit" yazısına tıklanırsa.
+## Animated lock screen
 
-Boşta kalma ayarı `hypridle` açılışta okunduğu için kurulumdan sonra bir kez
-oturumu kapatıp açmak gerekir.
+```bash
+fanusshell lock test      # locks; unlocks by itself after 30 s
+fanusshell lock preview   # shows it in a window without locking
+fanusshell lock           # real lock
+```
 
-## Güç menüsündeki maskot
+`Super+L`, **Lock** in the power menu, idling and sleep all use this lock. It runs as its
+own Quickshell process. hyprlock takes over if the process crashes or PAM fails, after two
+wrong passwords, or when you click "Classic lock".
 
-Balık kapüşonlu Fanusshell maskotu bu repo için çizilmiş özgün bir karakterdir
-(`quickshell/fanusshell/assets/mascot.py` üretir). Kendi resmini kullanmak için
-`~/.config/fanusshell/power.webp` ya da `power.gif` koy.
+`hypridle` reads its config at startup, so log out and back in once after installing.
 
-## Ayarlar penceresi
+## The mascot
 
-`Super+I` veya hızlı ayarlar paneli. Sayfalar: Ağ, Bluetooth, Ses, Görünüm (Wallpaper
-Engine sahneleri, pencere stili), Güç ve Ekran. Pencere stili seçimleri
-`~/.config/hypr/look.lua` dosyasına yazılır; silersen varsayılanlara dönülür.
+The mascot with the fish hood is an original character drawn for this repo (generated by
+`quickshell/fanusshell/assets/mascot.py`). To use your own picture in the power menu, add
+`~/.config/fanusshell/power.webp` or `power.gif`.
 
-## Kapsam dışı
+## Out of scope
 
-Üst bar yoktur.
+There is no top bar.
 
-## Lisans
+## License
 
 [MIT](LICENSE)

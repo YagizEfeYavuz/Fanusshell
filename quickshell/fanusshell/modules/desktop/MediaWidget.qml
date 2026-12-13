@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell.Services.Mpris
 import Quickshell.Widgets
 import qs.theme
+import qs.services
 
 Item {
     id: media
@@ -59,7 +60,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             textFormat: Text.PlainText
-            text: media.player?.trackTitle || "Çalan bir şey yok"
+            text: media.player?.trackTitle || I18n.t("Çalan bir şey yok", "Nothing playing")
             font.pixelSize: 15
             font.weight: Font.Medium
             color: Theme.on_secondary_container
@@ -69,7 +70,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             textFormat: Text.PlainText
-            text: media.player?.trackArtist || "Bir şarkı açınca burada görünür"
+            text: media.player?.trackArtist || I18n.t("Bir şarkı açınca burada görünür", "Play a song to see it here")
             font.pixelSize: 12
             color: Theme.on_surface_variant
         }

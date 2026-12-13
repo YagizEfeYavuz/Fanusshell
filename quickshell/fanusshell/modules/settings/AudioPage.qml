@@ -1,10 +1,11 @@
 import QtQuick
 import Quickshell.Services.Pipewire
 import qs.theme
+import qs.services
 
 Page {
     id: page
-    title: "Ses"
+    title: I18n.t("Ses", "Sound")
 
     readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio !== null)
     readonly property var sinks: nodes.filter(n => !n.isStream && n.isSink)
@@ -23,12 +24,12 @@ Page {
 
     Card {
         Volume {
-            label: "Hoparlör"
+            label: I18n.t("Hoparlör", "Speaker")
             node: Pipewire.defaultAudioSink
         }
         SettingRow {
             icon: "volume_off"
-            title: "Sessize al"
+            title: I18n.t("Sessize al", "Mute")
             MSwitch {
                 checked: Pipewire.defaultAudioSink?.audio?.muted ?? false
                 onToggled: Pipewire.defaultAudioSink.audio.muted = !Pipewire.defaultAudioSink.audio.muted
@@ -48,13 +49,13 @@ Page {
 
     Card {
         Volume {
-            label: "Mikrofon"
+            label: I18n.t("Mikrofon", "Microphone")
             node: Pipewire.defaultAudioSource
             icon: Pipewire.defaultAudioSource?.audio?.muted ? "mic_off" : "mic"
         }
         SettingRow {
             icon: "mic_off"
-            title: "Mikrofonu kapat"
+            title: I18n.t("Mikrofonu kapat", "Mute microphone")
             MSwitch {
                 checked: Pipewire.defaultAudioSource?.audio?.muted ?? false
                 onToggled: Pipewire.defaultAudioSource.audio.muted = !Pipewire.defaultAudioSource.audio.muted

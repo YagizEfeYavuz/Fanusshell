@@ -5,26 +5,27 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 Singleton {
     id: store
 
     readonly property var catalog: [
-        { id: "clock", label: "Büyük saat", icon: "schedule", file: "ClockWidget", x: 48, y: 56 },
-        { id: "analog", label: "Kurabiye saat", icon: "nest_clock_farsight_analog", file: "AnalogWidget" },
-        { id: "date", label: "Tarih", icon: "today", file: "DateWidget" },
-        { id: "calendar", label: "Takvim", icon: "calendar_month", file: "CalendarWidget" },
-        { id: "weather", label: "Hava durumu", icon: "partly_cloudy_day", file: "WeatherWidget" },
-        { id: "media", label: "Müzik çalar", icon: "music_note", file: "MediaWidget" },
-        { id: "battery", label: "Pil", icon: "battery_full", file: "BatteryWidget" },
-        { id: "system", label: "Sistem", icon: "memory", file: "SystemWidget" },
-        { id: "progress", label: "Zaman çizgisi", icon: "hourglass_top", file: "ProgressWidget" },
-        { id: "timer", label: "Zamanlayıcı", icon: "timer", file: "TimerWidget" },
-        { id: "note", label: "Not", icon: "sticky_note_2", file: "NoteWidget" },
-        { id: "sliders", label: "Ses ve ışık", icon: "tune", file: "SlidersWidget" },
-        { id: "toggles", label: "Hızlı anahtarlar", icon: "toggle_on", file: "TogglesWidget" },
-        { id: "apps", label: "Uygulamalar", icon: "apps", file: "AppsWidget" },
-        { id: "mascot", label: "Fanusshell maskotu", icon: "sound_detection_dog_barking", file: "MascotWidget" }
+        { id: "clock", label: I18n.t("Büyük saat", "Big clock"), icon: "schedule", file: "ClockWidget", x: 48, y: 56 },
+        { id: "analog", label: I18n.t("Kurabiye saat", "Cookie clock"), icon: "nest_clock_farsight_analog", file: "AnalogWidget" },
+        { id: "date", label: I18n.t("Tarih", "Date"), icon: "today", file: "DateWidget" },
+        { id: "calendar", label: I18n.t("Takvim", "Calendar"), icon: "calendar_month", file: "CalendarWidget" },
+        { id: "weather", label: I18n.t("Hava durumu", "Weather"), icon: "partly_cloudy_day", file: "WeatherWidget" },
+        { id: "media", label: I18n.t("Müzik çalar", "Music player"), icon: "music_note", file: "MediaWidget" },
+        { id: "battery", label: I18n.t("Pil", "Battery"), icon: "battery_full", file: "BatteryWidget" },
+        { id: "system", label: I18n.t("Sistem", "System"), icon: "memory", file: "SystemWidget" },
+        { id: "progress", label: I18n.t("Zaman çizgisi", "Time progress"), icon: "hourglass_top", file: "ProgressWidget" },
+        { id: "timer", label: I18n.t("Zamanlayıcı", "Timer"), icon: "timer", file: "TimerWidget" },
+        { id: "note", label: I18n.t("Not", "Note"), icon: "sticky_note_2", file: "NoteWidget" },
+        { id: "sliders", label: I18n.t("Ses ve ışık", "Sound and light"), icon: "tune", file: "SlidersWidget" },
+        { id: "toggles", label: I18n.t("Hızlı anahtarlar", "Quick toggles"), icon: "toggle_on", file: "TogglesWidget" },
+        { id: "apps", label: I18n.t("Uygulamalar", "Apps"), icon: "apps", file: "AppsWidget" },
+        { id: "mascot", label: I18n.t("Fanusshell maskotu", "Fanusshell mascot"), icon: "sound_detection_dog_barking", file: "MascotWidget" }
     ]
 
     readonly property alias city: saved.city
@@ -83,11 +84,16 @@ Singleton {
     readonly property bool wantsWeather: isOn("weather") && city !== ""
     onWantsWeatherChanged: if (wantsWeather && weather === null) fetchWeather()
 
+    Connections {
+        target: I18n
+        function onCodeChanged() { store.fetchWeather(); } // açıklama metni yeni dilde gelsin
+    }
+
     function fetchWeather() {
         if (!wantsWeather || weatherRequest.running)
             return;
         weatherRequest.command = ["curl", "-sf", "--max-time", "15",
-            "https://wttr.in/" + encodeURIComponent(city) + "?format=j1&lang=tr"];
+            "https://wttr.in/" + encodeURIComponent(city) + "?format=j1&lang=" + I18n.code];
         weatherRequest.running = true;
     }
 
@@ -102,7 +108,7 @@ Singleton {
                     store.weather = {
                         temp: now.temp_C,
                         code: Number(now.weatherCode),
-                        text: now.lang_tr?.[0]?.value ?? now.weatherDesc[0].value,
+                        text: now["lang_" + I18n.code]?.[0]?.value ?? now.weatherDesc[0].value,
                         max: today.maxtempC,
                         min: today.mintempC
                     };
@@ -184,8 +190,8 @@ Singleton {
             store.timerLeft = Math.max(0, Math.ceil((store.timerEnd - Date.now()) / 1000));
             if (store.timerLeft === 0) {
                 store.timerRunning = false;
-                Quickshell.execDetached(["notify-send", "-a", "Fanusshell", "Süre doldu",
-                    Math.round(store.timerTotal / 60) + " dakikalık zamanlayıcı bitti."]);
+                Quickshell.execDetached(["notify-send", "-a", "Fanusshell", I18n.t("Süre doldu", "Time is up"),
+                    Math.round(store.timerTotal / 60) + I18n.t(" dakikalık zamanlayıcı bitti.", " minute timer finished.")]);
             }
         }
     }

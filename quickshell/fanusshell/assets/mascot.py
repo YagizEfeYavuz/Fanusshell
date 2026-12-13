@@ -10,8 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-FRAMES = 32  # döngü
-DELAY = 6  # kare süresi (1/100 sn)
+FRAMES = 64  # döngü
+DELAY = 3  # kare süresi (1/100 sn)
 
 LINE = "#1f1b24"
 SKIN = "#ffe3d1"

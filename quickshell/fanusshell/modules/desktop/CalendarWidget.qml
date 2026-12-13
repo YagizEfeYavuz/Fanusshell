@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.theme
+import qs.services
 
 Item {
     id: calendar
@@ -32,7 +33,7 @@ Item {
             Text {
                 x: 6
                 anchors.verticalCenter: parent.verticalCenter
-                text: calendar.month.toLocaleDateString(Qt.locale("tr_TR"), "MMMM yyyy")
+                text: calendar.month.toLocaleDateString(I18n.locale, "MMMM yyyy")
                 font.pixelSize: 15
                 font.weight: Font.Medium
                 color: Theme.on_surface
@@ -48,7 +49,7 @@ Item {
 
         Row {
             Repeater {
-                model: ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]
+                model: I18n.english ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]
                 Text {
                     required property string modelData
                     width: 32

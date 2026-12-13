@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.theme
+import qs.services
 
 Scope {
     id: root
@@ -14,20 +15,20 @@ Scope {
 
     readonly property var columns: [
         [
-            { title: "Uygulamalar", keys: [["Super", "Terminal"], ["Super W", "Tarayıcı"], ["Super E", "Dosyalar"],
-                ["Super C", "Kod düzenleyici"], ["Super M", "Spotify"], ["Super D", "Discord"]] },
-            { title: "Fanusshell", keys: [["Super Boşluk", "Uygulama ara"], ["Super Tab", "Görev görünümü"],
-                ["Super A", "Hızlı ayarlar"], ["Super I", "Ayarlar"], ["Super V", "Pano geçmişi"], ["Super F1", "Bu rehber"]] }
+            { title: I18n.t("Uygulamalar", "Apps"), keys: [["Super", "Terminal"], ["Super W", I18n.t("Tarayıcı", "Browser")], ["Super E", I18n.t("Dosyalar", "Files")],
+                ["Super C", I18n.t("Kod düzenleyici", "Code editor")], ["Super M", "Spotify"], ["Super D", "Discord"]] },
+            { title: "Fanusshell", keys: [[I18n.t("Super Boşluk", "Super Space"), I18n.t("Uygulama ara", "Search apps")], ["Super Tab", I18n.t("Görev görünümü", "Task view")],
+                ["Super A", I18n.t("Hızlı ayarlar", "Quick settings")], ["Super I", I18n.t("Ayarlar", "Settings")], ["Super V", I18n.t("Pano geçmişi", "Clipboard history")], ["Super F1", I18n.t("Bu rehber", "This guide")]] }
         ],
         [
-            { title: "Pencereler", keys: [["Super Q", "Kapat"], ["Super F", "Tam ekran"], ["Super Alt F", "Ekranı kapla"],
-                ["Super Alt Boşluk", "Yüzdür"], ["Super P", "Sabitle"], ["Super J", "Bölme yönü"],
-                ["Super oklar", "Odağı taşı"], ["Super Shift oklar", "Pencereyi taşı"]] },
-            { title: "Çalışma alanları", keys: [["Super 1-0", "Alana git"], ["Super Alt 1-0", "Pencereyi götür"], ["Super S", "Gizli alan"]] }
+            { title: I18n.t("Pencereler", "Windows"), keys: [["Super Q", I18n.t("Kapat", "Close")], ["Super F", I18n.t("Tam ekran", "Fullscreen")], ["Super Alt F", I18n.t("Ekranı kapla", "Maximize")],
+                [I18n.t("Super Alt Boşluk", "Super Alt Space"), I18n.t("Yüzdür", "Float")], ["Super P", I18n.t("Sabitle", "Pin")], ["Super J", I18n.t("Bölme yönü", "Split direction")],
+                [I18n.t("Super oklar", "Super arrows"), I18n.t("Odağı taşı", "Move focus")], [I18n.t("Super Shift oklar", "Super Shift arrows"), I18n.t("Pencereyi taşı", "Move window")]] },
+            { title: I18n.t("Çalışma alanları", "Workspaces"), keys: [["Super 1-0", I18n.t("Alana git", "Go to workspace")], ["Super Alt 1-0", I18n.t("Pencereyi götür", "Send window there")], ["Super S", I18n.t("Gizli alan", "Scratch space")]] }
         ],
         [
-            { title: "Oturum", keys: [["Super L", "Kilitle"], ["Super Shift L", "Uyku"], ["Super Esc", "Güç menüsü"]] },
-            { title: "Araçlar", keys: [["Super Shift S", "Bölge görüntüsü"], ["Print", "Ekran görüntüsü"], ["Super Shift W", "Rastgele duvar kağıdı"]] }
+            { title: I18n.t("Oturum", "Session"), keys: [["Super L", I18n.t("Kilitle", "Lock")], ["Super Shift L", I18n.t("Uyku", "Sleep")], ["Super Esc", I18n.t("Güç menüsü", "Power menu")]] },
+            { title: I18n.t("Araçlar", "Tools"), keys: [["Super Shift S", I18n.t("Bölge görüntüsü", "Region screenshot")], ["Print", I18n.t("Ekran görüntüsü", "Screenshot")], ["Super Shift W", I18n.t("Rastgele duvar kağıdı", "Random wallpaper")]] }
         ]
     ]
 

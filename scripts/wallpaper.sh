@@ -8,6 +8,7 @@
 #   wallpaper.sh restore          son kullanılanı geri getir (autostart bunu çağırır)
 #   wallpaper.sh theme [dark|light <scheme-…>]  renk modunu/stilini göster ya da değiştir
 set -euo pipefail
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
 CURRENT="$STATE/current-wallpaper"
@@ -32,6 +33,14 @@ wpe_preview() { # $1 = workshop id -> önizleme resminin yolu
 
 WPE_PROC='(^|/)linux-wallpaperengine ' # süreç komut satırı deseni
 
+# Canlı duvar kağıdının kare hızı. Menüler takılırsa düşür:
+#   echo 15 > ~/.local/state/fanusshell/wpe-fps
+wpe_fps() {
+    local fps
+    fps="$(cat "$STATE/wpe-fps" 2>/dev/null || true)"
+    [[ $fps =~ ^[[:digit:]]+$ ]] && echo "$fps" || echo 30
+}
+
 stop_wpe() {
     pkill -f "$WPE_PROC" 2>/dev/null || return 0
     pkill -CONT -f "$WPE_PROC" 2>/dev/null || true # duraklatılmışsa sinyali alabilsin
@@ -45,7 +54,7 @@ start_wpe() { # $1 = workshop id
         while read -r mon; do
             args+=(--screen-root "$mon" --bg "$1" --scaling fill)
         done < <(hyprctl monitors -j | jq -r '.[].name')
-        linux-wallpaperengine "${args[@]}" --layer background --fps 15 --silent \
+        linux-wallpaperengine "${args[@]}" --layer background --fps "$(wpe_fps)" --silent \
             --no-fullscreen-pause >/dev/null 2>&1 &
         disown
     fi
@@ -58,9 +67,9 @@ start_wpe() { # $1 = workshop id
 }
 
 use_wpe() { # $1 = workshop id; wpe ve img değişkenlerini ayarlar
-    command -v linux-wallpaperengine >/dev/null || die "linux-wallpaperengine kurulu değil"
+    command -v linux-wallpaperengine >/dev/null || die "$(t "linux-wallpaperengine kurulu değil" "linux-wallpaperengine is not installed")"
     img="$(wpe_preview "$1")"
-    [[ -n $img ]] || die "Wallpaper Engine sahnesi bulunamadı: $1"
+    [[ -n $img ]] || die "$(t "Wallpaper Engine sahnesi bulunamadı: $1" "Wallpaper Engine scene not found: $1")"
     wpe="$1"
 }
 
@@ -95,8 +104,8 @@ if [[ ${1:-} == theme ]]; then
         jq -cn --arg mode "$MODE" --arg style "$STYLE" '$ARGS.named'
         exit 0
     fi
-    [[ $2 == dark || $2 == light ]] || die "mod dark ya da light olmalı"
-    [[ ${3:-} =~ ^scheme-[[:lower:]-]+$ ]] || die "geçersiz renk stili: ${3:-}"
+    [[ $2 == dark || $2 == light ]] || die "$(t "mod dark ya da light olmalı" "mode must be dark or light")"
+    [[ ${3:-} =~ ^scheme-[[:lower:]-]+$ ]] || die "$(t "geçersiz renk stili: ${3:-}" "invalid colour style: ${3:-}")"
     MODE="$2" STYLE="$3"
     printf '%s\n' "$MODE" >"$STATE/theme-mode"
     printf '%s\n' "$STYLE" >"$STATE/theme-style"
@@ -110,13 +119,13 @@ case "${1:-}" in
     wpe)
         id="${2:-}"
         [[ -n $id || ! -f $WPE_STATE ]] || id="$(<"$WPE_STATE")"
-        [[ $id =~ ^[0-9]+$ ]] || die "kullanım: fanusshell wallpaper wpe <workshop-id>"
+        [[ $id =~ ^[0-9]+$ ]] || die "$(t "kullanım: fanusshell wallpaper wpe <workshop-id>" "usage: fanusshell wallpaper wpe <workshop-id>")"
         use_wpe "$id"
         ;;
     random)
         dir="${2:-$HOME/Pictures/Wallpapers}"
         img="$(find "$dir" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) 2>/dev/null | shuf -n1)"
-        [[ -n $img ]] || die "$dir içinde resim yok"
+        [[ -n $img ]] || die "$(t "$dir içinde resim yok" "no image in $dir")"
         ;;
     restore)
         restore=1
@@ -130,10 +139,10 @@ case "${1:-}" in
             exit 0
         fi
         ;;
-    "") die "kullanım: fanusshell wallpaper <dosya|random|wpe ID|restore>" ;;
+    "") die "$(t "kullanım: fanusshell wallpaper <dosya|random|wpe ID|restore>" "usage: fanusshell wallpaper <file|random|wpe ID|restore>")" ;;
     *) img="$1" ;;
 esac
-[[ -f $img ]] || die "dosya yok: $img"
+[[ -f $img ]] || die "$(t "dosya yok: $img" "no such file: $img")"
 img="$(readlink -f -- "$img")"
 
 # --- 1. Duvar kağıdını çiz (awww = swww'nin yeni adı) ---
@@ -177,7 +186,7 @@ elif command -v hyprpaper >/dev/null; then
     hyprpaper -c "$STATE/hyprpaper.conf" >/dev/null 2>&1 &
     disown
 else
-    echo "Uyarı: awww/swww/hyprpaper yok; yalnızca renkler güncellenecek." >&2
+    echo "$(t "Uyarı: awww/swww/hyprpaper yok; yalnızca renkler güncellenecek." "Warning: no awww/swww/hyprpaper; only colours will change.")" >&2
 fi
 
 ln -sfn -- "$img" "$CURRENT"
@@ -190,7 +199,7 @@ printf '$wallpaper = %s\n' "$lock_img" >"$CONFIG/hyprlock-wallpaper.conf"
 # --- 2. Renkleri üret ---
 if ! command -v matugen >/dev/null; then
     ((restore)) && exit 0
-    die "matugen kurulu değil: sudo pacman -S matugen"
+    die "$(t "matugen kurulu değil: sudo pacman -S matugen" "matugen is not installed: sudo pacman -S matugen")"
 fi
 # --source-color-index 0: birden çok aday renk çıkınca soru sormasın.
 matugen image "$img" -c "$CONFIG/matugen/config.toml" -m "$MODE" -t "$STYLE" --source-color-index 0 -q
@@ -198,4 +207,4 @@ matugen image "$img" -c "$CONFIG/matugen/config.toml" -m "$MODE" -t "$STYLE" --s
 # --- 3. Tetikle ---
 # Quickshell colors.json'u kendisi izler; Hyprland'e yeniden yükle diyoruz.
 [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] && hyprctl reload >/dev/null
-echo "Tema güncellendi: $img"
+echo "$(t "Tema güncellendi: $img" "Theme updated: $img")"

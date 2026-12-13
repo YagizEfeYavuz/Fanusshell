@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Services.UPower
 import qs.theme
+import qs.services
 
 Item {
     id: battery
@@ -40,7 +41,7 @@ Item {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: battery.present ? "%" + Math.round(battery.level * 100) : "Priz"
+            text: battery.present ? I18n.percent(Math.round(battery.level * 100)) : I18n.t("Priz", "Plugged in")
             font.pixelSize: 22
             font.weight: Font.Medium
             color: Theme.on_surface

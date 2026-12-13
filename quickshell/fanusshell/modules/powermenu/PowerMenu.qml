@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.theme
+import qs.services
 
 Scope {
     id: root
@@ -16,16 +17,16 @@ Scope {
 
     // confirm: true olanlar iki kez basılmak ister (yanlışlıkla kapatmaya karşı).
     readonly property var actions: [
-        { id: "shutdown", label: "Kapat", icon: "power_settings_new", key: Qt.Key_K, confirm: true,
+        { id: "shutdown", label: I18n.t("Kapat", "Shut down"), icon: "power_settings_new", key: Qt.Key_K, confirm: true,
           command: ["systemctl", "poweroff"] },
-        { id: "reboot", label: "Yeniden Başlat", icon: "restart_alt", key: Qt.Key_Y, confirm: true,
+        { id: "reboot", label: I18n.t("Yeniden Başlat", "Restart"), icon: "restart_alt", key: Qt.Key_Y, confirm: true,
           command: ["systemctl", "reboot"] },
         // hypridle yoksa uyumadan önce kilidi biz açarız.
-        { id: "suspend", label: "Uyku", icon: "bedtime", key: Qt.Key_U, confirm: false,
+        { id: "suspend", label: I18n.t("Uyku", "Sleep"), icon: "bedtime", key: Qt.Key_U, confirm: false,
           command: ["sh", "-c", "pidof hypridle >/dev/null || { \"$HOME/.local/bin/fanusshell\" lock & sleep 1; }; systemctl suspend"] },
-        { id: "logout", label: "Oturumu Kapat", icon: "logout", key: Qt.Key_O, confirm: true,
+        { id: "logout", label: I18n.t("Oturumu Kapat", "Log out"), icon: "logout", key: Qt.Key_O, confirm: true,
           command: ["sh", "-c", "hyprctl dispatch 'hl.dsp.exit()' || loginctl terminate-session \"$XDG_SESSION_ID\""] },
-        { id: "lock", label: "Kilitle", icon: "lock", key: Qt.Key_L, confirm: false,
+        { id: "lock", label: I18n.t("Kilitle", "Lock"), icon: "lock", key: Qt.Key_L, confirm: false,
           command: ["sh", "-c", "exec \"$HOME/.local/bin/fanusshell\" lock"] }
     ]
 
@@ -211,7 +212,7 @@ Scope {
 
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: root.armed ? "Onaylamak için tekrar bas" : "Ne yapmak istersin?"
+                        text: root.armed ? I18n.t("Onaylamak için tekrar bas", "Press again to confirm") : I18n.t("Ne yapmak istersin?", "What would you like to do?")
                         font.pixelSize: 18
                         color: Theme.on_surface
                     }
@@ -277,7 +278,7 @@ Scope {
 
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: "← →  seç  ·  Enter  uygula  ·  Esc  kapat"
+                        text: I18n.t("← →  seç  ·  Enter  uygula  ·  Esc  kapat", "← →  select  ·  Enter  apply  ·  Esc  close")
                         font.pixelSize: 12
                         color: Theme.on_surface_variant
                     }

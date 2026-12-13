@@ -58,8 +58,8 @@ Page {
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
-        text: page.full ? "Dock dolu: yeni uygulama eklemek için birini çıkar."
-            : "Sabitlenen uygulamalar dock'ta bu sırayla durur. Açık uygulamalar ayrıca görünür."
+        text: page.full ? I18n.t("Dock dolu: yeni uygulama eklemek için birini çıkar.", "The dock is full: remove an app to add another.")
+            : I18n.t("Sabitlenen uygulamalar dock'ta bu sırayla durur. Açık uygulamalar ayrıca görünür.", "Pinned apps sit in the dock in this order. Running apps also appear.")
         font.pixelSize: 13
         color: Theme.on_surface_variant
     }
@@ -70,7 +70,7 @@ Page {
             x: 14
             height: 40
             verticalAlignment: Text.AlignVCenter
-            text: "Sabit uygulama yok. Aşağıdan ekle."
+            text: I18n.t("Sabit uygulama yok. Aşağıdan ekle.", "No pinned apps. Add some below.")
             font.pixelSize: 13
             color: Theme.on_surface_variant
         }
@@ -161,7 +161,7 @@ Page {
         Text {
             anchors { left: search.left; verticalCenter: parent.verticalCenter }
             visible: search.text === ""
-            text: "Eklenecek uygulamayı ara"
+            text: I18n.t("Eklenecek uygulamayı ara", "Search for an app to add")
             font.pixelSize: 14
             color: Theme.on_surface_variant
         }

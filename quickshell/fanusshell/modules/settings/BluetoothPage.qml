@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Bluetooth
 import qs.theme
+import qs.services
 
 Page {
     id: page
@@ -27,7 +28,7 @@ Page {
         SettingRow {
             icon: "bluetooth"
             title: "Bluetooth"
-            subtitle: !page.adapter ? "Bağdaştırıcı bulunamadı" : page.adapter.enabled ? "Açık" : "Kapalı"
+            subtitle: !page.adapter ? I18n.t("Bağdaştırıcı bulunamadı", "No adapter found") : page.adapter.enabled ? I18n.t("Açık", "On") : I18n.t("Kapalı", "Off")
             MSwitch {
                 checked: page.adapter?.enabled ?? false
                 onToggled: if (page.adapter) page.adapter.enabled = !page.adapter.enabled
@@ -38,7 +39,7 @@ Page {
     Chip {
         visible: page.adapter?.enabled ?? false
         icon: "search"
-        text: page.adapter?.discovering ? "Aranıyor… (durdur)" : "Cihaz ara"
+        text: page.adapter?.discovering ? I18n.t("Aranıyor… (durdur)", "Searching… (stop)") : I18n.t("Cihaz ara", "Search for devices")
         filled: page.adapter?.discovering ?? false
         onClicked: page.adapter.discovering = !page.adapter.discovering
     }
@@ -57,9 +58,9 @@ Page {
                     : modelData.icon === "input-keyboard" ? "keyboard"
                     : modelData.icon === "input-gaming" ? "sports_esports" : "bluetooth"
                 title: modelData.name
-                subtitle: modelData.pairing ? "Eşleştiriliyor…"
-                    : modelData.connected ? "Bağlı" + (modelData.batteryAvailable ? " · pil %" + Math.round(modelData.battery * 100) : "")
-                    : modelData.paired ? "Eşleşmiş" : "Yeni cihaz — eşleştirmek için tıkla"
+                subtitle: modelData.pairing ? I18n.t("Eşleştiriliyor…", "Pairing…")
+                    : modelData.connected ? I18n.t("Bağlı", "Connected") + (modelData.batteryAvailable ? " · pil %" + Math.round(modelData.battery * 100) : "")
+                    : modelData.paired ? I18n.t("Eşleşmiş", "Paired") : I18n.t("Yeni cihaz — eşleştirmek için tıkla", "New device — click to pair")
                 active: modelData.connected
                 onClicked: page.pick(modelData)
             }

@@ -62,7 +62,8 @@ Item {
 
         Text {
             visible: Widgets.weather !== null
-            text: Widgets.weather ? "En çok " + Widgets.weather.max + "°, en az " + Widgets.weather.min + "°" : ""
+            text: Widgets.weather ? I18n.t("En çok " + Widgets.weather.max + "°, en az " + Widgets.weather.min + "°",
+                    "High " + Widgets.weather.max + "°, low " + Widgets.weather.min + "°") : ""
             font.pixelSize: 11
             color: Theme.on_primary_container
         }
@@ -71,8 +72,8 @@ Item {
             width: parent.width
             wrapMode: Text.WordWrap
             visible: Widgets.weather === null
-            text: Widgets.city === "" ? "Şehrini Ayarlar > Widget'lar'dan yaz"
-                : Widgets.weatherError ? "Hava bilgisi alınamadı" : "Alınıyor…"
+            text: Widgets.city === "" ? I18n.t("Şehrini Ayarlar > Widget'lar'dan yaz", "Set your city in Settings > Widgets")
+                : Widgets.weatherError ? I18n.t("Hava bilgisi alınamadı", "Could not get the weather") : I18n.t("Alınıyor…", "Loading…")
             font.pixelSize: 13
             color: Theme.on_primary_container
         }

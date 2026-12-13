@@ -46,12 +46,15 @@ hl.window_rule({
 })
 
 -- Buzlu cam: yarı saydam kabuk katmanlarının arkasını bulanıklaştır.
+-- xray: bulanıklık arkadaki pencerelerden değil duvar kağıdından alınır. Bu
+-- olmadan zayıf ekran kartında menü animasyonları 30 kareye düşüyor.
 for _, name in ipairs({ "launcher", "clipboard", "quick", "dock", "toast", "widgets", "osd", "overview", "keys" }) do
     hl.layer_rule({
         name         = "fanusshell-" .. name,
         match        = { namespace = "^fanusshell:" .. name .. "$" },
         blur         = true,
         ignore_alpha = 0.3, -- kartın dışındaki saydam alan bulanmasın
+        xray         = true,
         no_anim      = true,
     })
 end
@@ -63,5 +66,6 @@ hl.layer_rule({
     match        = { namespace = "^fanusshell:powermenu$" },
     blur         = true,
     ignore_alpha = 0.2,
+    xray         = true,
     no_anim      = true,
 })

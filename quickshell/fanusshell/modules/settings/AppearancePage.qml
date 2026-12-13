@@ -2,10 +2,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.theme
+import qs.services
 
 Page {
     id: page
-    title: "Görünüm"
+    title: I18n.t("Görünüm", "Appearance")
 
     readonly property string fanusshell: Quickshell.env("HOME") + "/.local/bin/fanusshell"
     property var wallpapers: []
@@ -39,11 +40,11 @@ Page {
 
     property var theme: ({ mode: "dark", style: "scheme-tonal-spot" })
     readonly property var styles: [
-        { id: "scheme-tonal-spot", label: "Dengeli" }, { id: "scheme-expressive", label: "Canlı" },
-        { id: "scheme-fidelity", label: "Sadık" }, { id: "scheme-content", label: "İçerik" },
-        { id: "scheme-vibrant", label: "Parlak" }, { id: "scheme-fruit-salad", label: "Meyve" },
-        { id: "scheme-rainbow", label: "Gökkuşağı" }, { id: "scheme-neutral", label: "Sakin" },
-        { id: "scheme-monochrome", label: "Siyah beyaz" }
+        { id: "scheme-tonal-spot", label: I18n.t("Dengeli", "Balanced") }, { id: "scheme-expressive", label: I18n.t("Canlı", "Vibrant") },
+        { id: "scheme-fidelity", label: I18n.t("Sadık", "Faithful") }, { id: "scheme-content", label: I18n.t("İçerik", "Content") },
+        { id: "scheme-vibrant", label: I18n.t("Parlak", "Expressive") }, { id: "scheme-fruit-salad", label: I18n.t("Meyve", "Fruit salad") },
+        { id: "scheme-rainbow", label: I18n.t("Gökkuşağı", "Rainbow") }, { id: "scheme-neutral", label: I18n.t("Sakin", "Neutral") },
+        { id: "scheme-monochrome", label: I18n.t("Siyah beyaz", "Monochrome") }
     ]
 
     Process {
@@ -66,7 +67,7 @@ Page {
     }
 
     Text {
-        text: apply.running ? "Uygulanıyor, renkler yenileniyor…" : "Duvar kağıdı"
+        text: apply.running ? I18n.t("Uygulanıyor, renkler yenileniyor…", "Applying, refreshing colours…") : I18n.t("Duvar kağıdı", "Wallpaper")
         font.pixelSize: 14
         color: Theme.on_surface_variant
     }
@@ -124,7 +125,7 @@ Page {
     }
 
     Text {
-        text: "Renk stili"
+        text: I18n.t("Renk stili", "Colour style")
         font.pixelSize: 14
         color: Theme.on_surface_variant
     }
@@ -135,13 +136,13 @@ Page {
 
         Chip {
             icon: "dark_mode"
-            text: "Koyu"
+            text: I18n.t("Koyu", "Dark")
             filled: page.theme.mode === "dark"
             onClicked: page.setTheme("dark", page.theme.style)
         }
         Chip {
             icon: "light_mode"
-            text: "Açık"
+            text: I18n.t("Açık", "Light")
             filled: page.theme.mode === "light"
             onClicked: page.setTheme("light", page.theme.style)
         }
@@ -163,7 +164,7 @@ Page {
     }
 
     Text {
-        text: "Pencere stili"
+        text: I18n.t("Pencere stili", "Window style")
         font.pixelSize: 14
         color: Theme.on_surface_variant
     }
@@ -178,17 +179,17 @@ Page {
     }
 
     Card {
-        LookSlider { label: "Köşe yuvarlaklığı"; icon: "rounded_corner"; key: "rounding"; max: 30 }
-        LookSlider { label: "Dış boşluk"; icon: "open_in_full"; key: "gaps_out"; max: 40 }
-        LookSlider { label: "Pencereler arası boşluk"; icon: "width"; key: "gaps_in"; max: 20 }
-        LookSlider { label: "Kenarlık kalınlığı"; icon: "border_style"; key: "border_size"; max: 6 }
+        LookSlider { label: I18n.t("Köşe yuvarlaklığı", "Corner radius"); icon: "rounded_corner"; key: "rounding"; max: 30 }
+        LookSlider { label: I18n.t("Dış boşluk", "Outer gap"); icon: "open_in_full"; key: "gaps_out"; max: 40 }
+        LookSlider { label: I18n.t("Pencereler arası boşluk", "Gap between windows"); icon: "width"; key: "gaps_in"; max: 20 }
+        LookSlider { label: I18n.t("Kenarlık kalınlığı", "Border width"); icon: "border_style"; key: "border_size"; max: 6 }
     }
 
     Card {
         SettingRow {
             icon: "blur_on"
-            title: "Bulanıklık"
-            subtitle: "Kapatmak zayıf ekran kartında akıcılığı artırır"
+            title: I18n.t("Bulanıklık", "Blur")
+            subtitle: I18n.t("Kapatmak zayıf ekran kartında akıcılığı artırır", "Turning it off helps smoothness on weak GPUs")
             MSwitch {
                 checked: page.look.blur ?? true
                 onToggled: page.setLook("blur", !checked)
@@ -196,7 +197,7 @@ Page {
         }
         SettingRow {
             icon: "animation"
-            title: "Animasyonlar"
+            title: I18n.t("Animasyonlar", "Animations")
             MSwitch {
                 checked: page.look.animations ?? true
                 onToggled: page.setLook("animations", !checked)

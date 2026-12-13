@@ -1,10 +1,11 @@
 import QtQuick
 import Quickshell.Networking
 import qs.theme
+import qs.services
 
 Page {
     id: page
-    title: "Ağ"
+    title: I18n.t("Ağ", "Network")
 
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property var networks: (wifi?.networks.values ?? []).slice()
@@ -35,7 +36,7 @@ Page {
         SettingRow {
             icon: "wifi"
             title: "Wi-Fi"
-            subtitle: Networking.wifiEnabled ? "Açık" : "Kapalı"
+            subtitle: Networking.wifiEnabled ? I18n.t("Açık", "On") : I18n.t("Kapalı", "Off")
             MSwitch {
                 checked: Networking.wifiEnabled
                 onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
@@ -64,17 +65,17 @@ Page {
                 Connections {
                     target: item.modelData
                     function onConnectionFailed() {
-                        page.error = item.modelData.name + ": bağlanılamadı (parola yanlış olabilir)";
+                        page.error = item.modelData.name + I18n.t(": bağlanılamadı (parola yanlış olabilir)", ": could not connect (wrong password?)");
                     }
                 }
 
                 SettingRow {
                     icon: page.bars(item.modelData.signalStrength)
                     title: item.modelData.name
-                    subtitle: item.modelData.connected ? "Bağlı — kesmek için tıkla"
-                        : item.modelData.stateChanging ? "Bağlanıyor…"
-                        : item.modelData.known ? "Kayıtlı"
-                        : item.modelData.security === WifiSecurityType.Open ? "Açık ağ" : "Parola gerekli"
+                    subtitle: item.modelData.connected ? I18n.t("Bağlı — kesmek için tıkla", "Connected — click to disconnect")
+                        : item.modelData.stateChanging ? I18n.t("Bağlanıyor…", "Connecting…")
+                        : item.modelData.known ? I18n.t("Kayıtlı", "Saved")
+                        : item.modelData.security === WifiSecurityType.Open ? I18n.t("Açık ağ", "Open network") : I18n.t("Parola gerekli", "Password required")
                     active: item.modelData.connected
                     onClicked: page.pick(item.modelData)
                 }
@@ -101,7 +102,7 @@ Page {
                     Text {
                         anchors { left: password.left; verticalCenter: parent.verticalCenter }
                         visible: password.text === ""
-                        text: "Parola"
+                        text: I18n.t("Parola", "Password")
                         color: Theme.on_surface_variant
                         font.pixelSize: 14
                     }
@@ -109,7 +110,7 @@ Page {
                     Chip {
                         id: connectChip
                         anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                        text: "Bağlan"
+                        text: I18n.t("Bağlan", "Connect")
                         filled: true
                         onClicked: {
                             item.modelData.connectWithPsk(password.text);

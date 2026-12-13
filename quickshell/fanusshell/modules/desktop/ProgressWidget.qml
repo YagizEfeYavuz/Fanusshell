@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import qs.theme
+import qs.services
 
 Item {
     id: progress
@@ -30,7 +31,7 @@ Item {
         spacing: 10
 
         Repeater {
-            model: [{ label: "Gün", key: "day" }, { label: "Hafta", key: "week" }, { label: "Yıl", key: "year" }]
+            model: [{ label: I18n.t("Gün", "Day"), key: "day" }, { label: I18n.t("Hafta", "Week"), key: "week" }, { label: I18n.t("Yıl", "Year"), key: "year" }]
 
             Item {
                 id: line

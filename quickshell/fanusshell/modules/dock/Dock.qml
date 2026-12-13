@@ -311,7 +311,7 @@ Scope {
                                         id: name
                                         anchors.centerIn: parent
                                         textFormat: Text.PlainText
-                                        text: slot.launcher ? "Uygulamalar" : slot.app.entry?.name ?? slot.app.appId
+                                        text: slot.launcher ? I18n.t("Uygulamalar", "Apps") : slot.app.entry?.name ?? slot.app.appId
                                         font.pixelSize: 12
                                         color: Theme.on_surface
                                     }

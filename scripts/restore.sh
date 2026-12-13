@@ -6,6 +6,7 @@
 #   restore.sh original             Fanusshell kurulmadan önceki ilk hale dön
 #   restore.sh --list               yedekleri listele
 set -euo pipefail
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -22,13 +23,13 @@ case "$choice" in
         ;;
     latest)
         choice="$("$HERE/backup.sh" --list | tail -n1)"
-        [[ -n $choice ]] || { echo "Hiç yedek yok." >&2; exit 1; }
+        [[ -n $choice ]] || { echo "$(t "Hiç yedek yok." "There are no backups.")" >&2; exit 1; }
         src="$BACKUP_ROOT/$choice"
         ;;
     original) src="$ORIGINAL" ;;
     *) src="$BACKUP_ROOT/$choice" ;;
 esac
-[[ -d $src ]] || { echo "Yedek bulunamadı: $choice" >&2; exit 1; }
+[[ -d $src ]] || { echo "$(t "Yedek bulunamadı: $choice" "Backup not found: $choice")" >&2; exit 1; }
 
 # Seçilen yedeği önce bir kenara kopyala: hemen aşağıda alınacak güvenlik
 # yedeği döndürme sırasında tam da bu yedeği silebilir.
@@ -45,8 +46,8 @@ for t in hypr quickshell; do
     rsync -a --delete -- "$staging/$t/" "$CONFIG_HOME/$t/"
 done
 
-echo "Geri yüklendi: $choice"
+echo "$(t "Geri yüklendi: $choice" "Restored: $choice")"
 if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
-    hyprctl reload >/dev/null && echo "Hyprland yeniden yüklendi."
-    echo "Autostart programları için oturumu kapatıp aç."
+    hyprctl reload >/dev/null && echo "$(t "Hyprland yeniden yüklendi." "Hyprland reloaded.")"
+    echo "$(t "Autostart programları için oturumu kapatıp aç." "Log out and back in for autostart programs.")"
 fi

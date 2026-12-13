@@ -12,7 +12,7 @@ Item {
         spacing: 14
 
         Repeater {
-            model: [{ label: "İşlemci", key: "cpu" }, { label: "Bellek", key: "memory" }, { label: "Disk", key: "disk" }]
+            model: [{ label: I18n.t("İşlemci", "CPU"), key: "cpu" }, { label: I18n.t("Bellek", "Memory"), key: "memory" }, { label: "Disk", key: "disk" }]
 
             Column {
                 id: gauge

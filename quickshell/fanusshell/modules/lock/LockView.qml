@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
 import qs.theme
+import qs.services
 
 Item {
     id: view
@@ -143,7 +144,7 @@ Item {
         Text {
             topPadding: 52
             leftPadding: 6
-            text: view.now.toLocaleDateString(Qt.locale("tr_TR"), "d MMMM dddd")
+            text: view.now.toLocaleDateString(I18n.locale, I18n.dayFormat)
             font.family: "Rubik"
             font.pixelSize: 24
             color: Theme.on_surface_variant
@@ -154,7 +155,7 @@ Item {
         anchors { right: parent.right; top: parent.top; margins: 32 }
         visible: UPower.displayDevice?.isLaptopBattery ?? false
         opacity: view.slide
-        text: "Pil %" + Math.round((UPower.displayDevice?.percentage ?? 0) * 100)
+        text: I18n.t("Pil ", "Battery ") + I18n.percent(Math.round((UPower.displayDevice?.percentage ?? 0) * 100))
         font.family: "Rubik"
         font.pixelSize: 15
         color: Theme.on_surface
@@ -273,7 +274,7 @@ Item {
                     x: 24
                     anchors.verticalCenter: parent.verticalCenter
                     visible: input.length === 0
-                    text: "Parola"
+                    text: I18n.t("Parola", "Password")
                     font.family: "Rubik"
                     font.pixelSize: 16
                     color: Theme.on_surface_variant
@@ -349,7 +350,7 @@ Item {
         Text {
             id: warning
             anchors.centerIn: parent
-            text: "Parola yanlış. Tekrar dene."
+            text: I18n.t("Parola yanlış. Tekrar dene.", "Wrong password. Try again.")
             font.family: "Rubik"
             font.pixelSize: 14
             color: Theme.error
@@ -360,7 +361,7 @@ Item {
     Text {
         anchors { right: parent.right; bottom: parent.bottom; margins: 28 }
         opacity: view.slide * (classic.containsMouse ? 1 : 0.6)
-        text: "Sorun mu var? Klasik kilit"
+        text: I18n.t("Sorun mu var? Klasik kilit", "Trouble? Classic lock")
         font.family: "Rubik"
         font.pixelSize: 13
         color: Theme.on_surface

@@ -7,6 +7,10 @@ Rectangle {
 
     width: 1366
     height: 768
+    // Dil, kurulum sırasında theme.conf.user'a yazılır.
+    readonly property bool english: config.lang === "en"
+    function t(tr, en) { return english ? en : tr; }
+
     color: config.surface
 
     // Büyük ekranlarda her şey orantılı büyür (tasarım tabanı 1366x768).
@@ -133,7 +137,7 @@ Rectangle {
             Text {
                 topPadding: 52
                 leftPadding: 6
-                text: root.now.toLocaleDateString(Qt.locale("tr_TR"), "d MMMM dddd")
+                text: root.now.toLocaleDateString(Qt.locale(root.english ? "en_US" : "tr_TR"), root.english ? "dddd, MMMM d" : "d MMMM dddd")
                 font.family: "Rubik"
                 font.pixelSize: 24
                 color: root.inkSoft
@@ -262,7 +266,7 @@ Rectangle {
                     x: 24
                     anchors.verticalCenter: parent.verticalCenter
                     visible: password.length === 0
-                    text: "Parola"
+                    text: root.t("Parola", "Password")
                     font.family: "Rubik"
                     font.pixelSize: 16
                     color: root.inkSoft
@@ -344,7 +348,7 @@ Rectangle {
             Text {
                 id: warning
                 anchors.centerIn: parent
-                text: root.failed ? "Parola yanlış. Tekrar dene." : (keyboard.capsLock ? "Caps Lock açık" : "")
+                text: root.failed ? root.t("Parola yanlış. Tekrar dene.", "Wrong password. Try again.") : (keyboard.capsLock ? root.t("Caps Lock açık", "Caps Lock is on") : "")
                 font.family: "Rubik"
                 font.pixelSize: 14
                 color: root.failed ? config.error : root.ink
@@ -471,9 +475,9 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { icon: "bedtime", label: "Uyku", can: sddm.canSuspend, run: () => sddm.suspend() },
-                    { icon: "restart_alt", label: "Yeniden başlat", can: sddm.canReboot, run: () => sddm.reboot() },
-                    { icon: "power_settings_new", label: "Kapat", can: sddm.canPowerOff, run: () => sddm.powerOff() }
+                    { icon: "bedtime", label: root.t("Uyku", "Sleep"), can: sddm.canSuspend, run: () => sddm.suspend() },
+                    { icon: "restart_alt", label: root.t("Yeniden başlat", "Restart"), can: sddm.canReboot, run: () => sddm.reboot() },
+                    { icon: "power_settings_new", label: root.t("Kapat", "Shut down"), can: sddm.canPowerOff, run: () => sddm.powerOff() }
                 ]
 
                 IconButton {

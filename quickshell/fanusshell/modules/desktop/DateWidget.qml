@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.theme
+import qs.services
 
 Item {
     readonly property real radius: width / 2
@@ -19,7 +20,7 @@ Item {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: clock.date.toLocaleDateString(Qt.locale("tr_TR"), "dddd")
+            text: clock.date.toLocaleDateString(I18n.locale, "dddd")
             font.pixelSize: 13
             color: Theme.on_secondary_container
         }
@@ -34,7 +35,7 @@ Item {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: clock.date.toLocaleDateString(Qt.locale("tr_TR"), "MMMM")
+            text: clock.date.toLocaleDateString(I18n.locale, "MMMM")
             font.pixelSize: 13
             color: Theme.on_secondary_container
         }
