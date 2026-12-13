@@ -118,7 +118,6 @@ Page {
     Card {
         LookSlider { label: "Köşe yuvarlaklığı"; icon: "rounded_corner"; key: "rounding"; max: 30 }
         LookSlider { label: "Dış boşluk"; icon: "open_in_full"; key: "gaps_out"; max: 40 }
-        LookSlider { label: "Üst boşluk (dinamik ada için)"; icon: "vertical_align_top"; key: "top_space"; max: 60 }
         LookSlider { label: "Pencereler arası boşluk"; icon: "width"; key: "gaps_in"; max: 20 }
         LookSlider { label: "Kenarlık kalınlığı"; icon: "border_style"; key: "border_size"; max: 6 }
     }

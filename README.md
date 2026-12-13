@@ -115,11 +115,6 @@ Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original
 Güç menüsünde: `← →` seç, `Enter` uygula, `Esc` kapat, harfler `K Y U O L`.
 Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 
-## Üst boşluk
-
-Bar yok. Dinamik ada gibi üstte duran uygulamalar pencerelerin üzerine
-binmesin diye üstte 40 px boşluk bırakılır (Ayarlar → Görünüm → Üst boşluk).
-
 ## Sağ alt köşe
 
 İmleci ekranın sağ alt köşesine götür: **Uyanık tut** (kilit ve uykuyu durdurur)

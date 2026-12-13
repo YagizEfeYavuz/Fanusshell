@@ -4,8 +4,6 @@ local c = require("colors")
 local has_look, look = pcall(require, "look")
 if not has_look then look = {} end
 
-local gap = look.gaps_out or 12
-
 local function rgba(hex, alpha)
     return "rgba(" .. hex .. (alpha or "ff") .. ")"
 end
@@ -13,8 +11,7 @@ end
 hl.config({
     general = {
         gaps_in          = look.gaps_in or 6,
-        -- Üstte bar yok; yalnızca dinamik ada (coucou) için boş bir şerit.
-        gaps_out         = { top = look.top_space or 40, right = gap, bottom = gap, left = gap },
+        gaps_out         = look.gaps_out or 12, -- üst bar yok: dört kenarda eşit boşluk
         border_size      = look.border_size or 2,
         layout           = "dwindle",
         resize_on_border = true,
