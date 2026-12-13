@@ -17,11 +17,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd([[for a in /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/lib/polkit-kde-authentication-agent-1; do [ -x "$a" ] && exec "$a"; done]])
     if_installed("gnome-keyring-daemon", "gnome-keyring-daemon --start --components=secrets")
 
-    -- Arayüz katmanı: -c fishy = ~/.config/quickshell/fishy, -n = ikinci kopya açma,
+    -- Arayüz katmanı: -c fanusshell = ~/.config/quickshell/fanusshell, -n = ikinci kopya açma,
     -- -d = arka planda (daemon) çalış.
-    hl.exec_cmd("qs -c fishy -n -d")
+    hl.exec_cmd("qs -c fanusshell -n -d")
 
-    hl.exec_cmd(home .. "/.local/bin/fishy wallpaper restore")
+    hl.exec_cmd(home .. "/.local/bin/fanusshell wallpaper restore")
     if_installed("hypridle")
     if_installed("cliphist", "wl-paste --type text --watch cliphist store")
     if_installed("cliphist", "wl-paste --type image --watch cliphist store")

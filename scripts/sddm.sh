@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fishy SDDM teması: güncel renkleri ve duvar kağıdını temaya gömüp
+# Fanusshell SDDM teması: güncel renkleri ve duvar kağıdını temaya gömüp
 # önizler, kurar ya da kaldırır.
 #   sddm.sh preview   pencerede dene (root gerekmez)
 #   sddm.sh install   kur ve etkinleştir (sudo ister)
@@ -7,11 +7,11 @@
 set -euo pipefail
 
 REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
-STAGE="${XDG_CACHE_HOME:-$HOME/.cache}/fishy-sddm"
-THEME_DIR=/usr/share/sddm/themes/fishy
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
+STAGE="${XDG_CACHE_HOME:-$HOME/.cache}/fanusshell-sddm"
+THEME_DIR=/usr/share/sddm/themes/fanusshell
 # Alfabetik olarak sona kalır; mevcut ayar dosyalarına dokunmadan onları geçer.
-CONF=/etc/sddm.conf.d/zz-fishy.conf
+CONF=/etc/sddm.conf.d/zz-fanusshell.conf
 
 die() {
     echo "Hata: $*" >&2
@@ -23,7 +23,7 @@ die() {
 render_scene() {
     local out="$1" id size pid cache
     id="$(cat "$STATE/wpe-id" 2>/dev/null)" || return 1
-    cache="${XDG_CACHE_HOME:-$HOME/.cache}/fishy/scene-$id.png"
+    cache="${XDG_CACHE_HOME:-$HOME/.cache}/fanusshell/scene-$id.png"
     [[ -s $cache ]] && { cp -- "$cache" "$out"; return 0; }
     command -v linux-wallpaperengine >/dev/null || return 1
     size="$(hyprctl monitors -j 2>/dev/null | jq -r '.[0] | "\(.width)x\(.height)"')" || size=1920x1080
@@ -45,11 +45,11 @@ render_scene() {
 }
 
 build() {
-    [[ -f $STATE/colors.json ]] || die "renk dosyası yok; önce: fishy wallpaper <resim>"
+    [[ -f $STATE/colors.json ]] || die "renk dosyası yok; önce: fanusshell wallpaper <resim>"
 
     rm -rf -- "$STAGE"
     mkdir -p -- "$STAGE"
-    cp -- "$REPO"/sddm/fishy/* "$STAGE"/
+    cp -- "$REPO"/sddm/fanusshell/* "$STAGE"/
 
     local background=""
     if render_scene "$STAGE/background.png"; then
@@ -87,7 +87,7 @@ case "${1:-}" in
             mkdir -p -- "$2" "$(dirname -- "$3")"
             cp -- "$1"/* "$2"/
             chmod -R u=rwX,go=rX "$2"
-            printf "# Fishy: scripts/sddm.sh remove ile silinir.\n[Theme]\nCurrent=fishy\n" >"$3"
+            printf "# Fanusshell: scripts/sddm.sh remove ile silinir.\n[Theme]\nCurrent=fanusshell\n" >"$3"
         ' sh "$STAGE" "$THEME_DIR" "$CONF"
         echo "Bitti. Bir sonraki giriş ekranında görünür."
         echo "Geri almak için: $REPO/scripts/sddm.sh remove"
@@ -97,7 +97,7 @@ case "${1:-}" in
         echo "Kaldırıldı; önceki SDDM teması geri döndü."
         ;;
     *)
-        echo "Kullanım: fishy sddm preview|install|remove" >&2
+        echo "Kullanım: fanusshell sddm preview|install|remove" >&2
         exit 1
         ;;
 esac

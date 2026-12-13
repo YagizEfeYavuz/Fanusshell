@@ -1,4 +1,4 @@
-# Fishy'nin matugen ayarı. wallpaper.sh bunu `-c` ile açıkça verir.
+# Fanusshell'in matugen ayarı. wallpaper.sh bunu `-c` ile açıkça verir.
 # input_path bu dosyanın bulunduğu klasöre göre çözülür.
 [config]
 
@@ -8,7 +8,7 @@ output_path = "~/.config/hypr/colors.lua"
 
 [templates.quickshell]
 input_path = "templates/colors.json"
-output_path = "~/.local/state/fishy/colors.json"
+output_path = "~/.local/state/fanusshell/colors.json"
 
 [templates.hyprlock]
 input_path = "templates/hyprlock-colors.conf"

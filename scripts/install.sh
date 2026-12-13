@@ -5,11 +5,11 @@ set -euo pipefail
 REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
 # matugen'in (veya wallpaper.sh'ın) yazdığı dosyalar: yalnızca yoksa kopyalanır.
 GENERATED=(colors.lua hyprlock-colors.conf hyprlock-wallpaper.conf)
 
-# Repo dosyalarını bir hypr klasörüne yerleştirir. Fishy'ye ait olmayan
+# Repo dosyalarını bir hypr klasörüne yerleştirir. Fanusshell'e ait olmayan
 # dosyalara dokunulmaz; üretilen dosyalar yalnızca yoksa kopyalanır.
 deploy_hypr() { # $1 = hedef klasör
     local dest="$1" g excludes=(--exclude=/hyprland.lua --exclude=/colors.json)
@@ -37,31 +37,31 @@ if ! out="$(Hyprland --verify-config -c "$staging/hyprland.lua" 2>&1)"; then
     exit 1
 fi
 
-# 2. Yedek (+ Fishy öncesi halin döndürmeye girmeyen tek seferlik kopyası).
+# 2. Yedek (+ Fanusshell öncesi halin döndürmeye girmeyen tek seferlik kopyası).
 echo "==> Yedekleniyor"
 "$REPO/scripts/backup.sh"
-if [[ ! -e $DATA_HOME/fishy-original ]]; then
+if [[ ! -e $DATA_HOME/fanusshell-original ]]; then
     latest="$("$REPO/scripts/backup.sh" --list | tail -n1)"
-    [[ -n $latest ]] && cp -a -- "$DATA_HOME/fishy-backups/$latest" "$DATA_HOME/fishy-original"
+    [[ -n $latest ]] && cp -a -- "$DATA_HOME/fanusshell-backups/$latest" "$DATA_HOME/fanusshell-original"
 fi
 
 # 3. Kopyala.
 echo "==> Dosyalar kopyalanıyor"
-mkdir -p "$CONFIG_HOME/quickshell/fishy" "$STATE" "$HOME/.local/bin"
-rsync -a --delete --delay-updates "$REPO/quickshell/fishy/" "$CONFIG_HOME/quickshell/fishy/"
+mkdir -p "$CONFIG_HOME/quickshell/fanusshell" "$STATE" "$HOME/.local/bin"
+rsync -a --delete --delay-updates "$REPO/quickshell/fanusshell/" "$CONFIG_HOME/quickshell/fanusshell/"
 [[ -e $STATE/colors.json ]] || cp -- "$REPO/hypr/colors.json" "$STATE/colors.json"
-ln -sfn -- "$REPO/scripts/fishy" "$HOME/.local/bin/fishy"
+ln -sfn -- "$REPO/scripts/fanusshell" "$HOME/.local/bin/fanusshell"
 deploy_hypr "$CONFIG_HOME/hypr"
 
 if [[ -e $CONFIG_HOME/quickshell/shell.qml ]]; then
-    echo "Uyarı: ~/.config/quickshell/shell.qml var; bu durumda 'qs -c fishy' bulunamaz." >&2
+    echo "Uyarı: ~/.config/quickshell/shell.qml var; bu durumda 'qs -c fanusshell' bulunamaz." >&2
 fi
 
 # 4. Açık bir Hyprland oturumu varsa uygula.
 if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     echo "==> Hyprland yeniden yükleniyor"
     hyprctl reload >/dev/null
-    qs -c fishy -n -d >/dev/null 2>&1 || true
+    qs -c fanusshell -n -d >/dev/null 2>&1 || true
 fi
 
 missing=()
@@ -72,6 +72,6 @@ if ((${#missing[@]})); then
     echo
     echo "Eksik paketler (tema/duvar kağıdı/otomatik kilit için):"
     echo "    sudo pacman -S --needed ${missing[*]}"
-    echo "    fishy wallpaper restore"
+    echo "    fanusshell wallpaper restore"
 fi
-echo "Bitti. Geri dönmek için: fishy restore original"
+echo "Bitti. Geri dönmek için: fanusshell restore original"

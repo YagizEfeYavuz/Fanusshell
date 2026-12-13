@@ -1,4 +1,4 @@
-# Fishy
+# Fanusshell
 
 CachyOS + Hyprland için Lua ile yazılmış, üst barsız, Material You temalı config.
 Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
@@ -17,15 +17,15 @@ sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync
 ## Kurulum
 
 ```bash
-git clone https://github.com/YagizEfeYavuz/Fishy.git ~/Fishy
+git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ```
 
 ```bash
-~/Fishy/scripts/install.sh
+~/Fanusshell/scripts/install.sh
 ```
 
 Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalıştır
-(`~/.local/bin/fishy` repo'ya bağlıdır).
+(`~/.local/bin/fanusshell` repo'ya bağlıdır).
 
 ## Yapı ve bağlantılar
 
@@ -33,8 +33,8 @@ Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalı�
 hypr/hyprland.lua ─ require ─> env, monitors, input, keybinds,
                                appearance (─> colors.lua), animations,
                                rules, autostart, user (varsa)
-autostart.lua ─> qs -c fishy ─> quickshell/fishy/shell.qml ─> modules/*
-keybinds.lua  ─> qs ipc -c fishy call <launcher|corner|powermenu|settings> toggle ─> IpcHandler
+autostart.lua ─> qs -c fanusshell ─> quickshell/fanusshell/shell.qml ─> modules/*
+keybinds.lua  ─> qs ipc -c fanusshell call <launcher|corner|powermenu|settings> toggle ─> IpcHandler
 wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua           (Hyprland)
                                                 ├─> colors.json          (Theme.qml)
                                                 └─> hyprlock-colors.conf (hyprlock)
@@ -52,21 +52,21 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `hypr/autostart.lua` | `hl.on("hyprland.start")` — `exec-once` karşılığı |
 | `hypr/hyprlock.conf`, `hypridle.conf` | Kilit ve boşta kalma (hyprlang) |
 | `hypr/matugen/` | Renk şablonları |
-| `sddm/fishy/` | Giriş ekranı teması (`scripts/sddm.sh` kurar) |
-| `quickshell/fishy/theme/Theme.qml` | Renk paleti (canlı güncellenir) |
-| `quickshell/fishy/modules/launcher/` | Uygulama başlatıcı |
-| `quickshell/fishy/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
-| `quickshell/fishy/modules/notifications/` | Bildirim balonları (`services/Notifs.qml` sunucu) |
-| `quickshell/fishy/lock.qml`, `modules/lock/` | Animasyonlu kilit ekranı (`scripts/lock.sh`) |
-| `quickshell/fishy/modules/clipboard/` | Pano geçmişi |
-| `quickshell/fishy/modules/osd/` | Ses / parlaklık göstergesi |
-| `quickshell/fishy/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
-| `quickshell/fishy/modules/desktop/` | Masaüstü widget'ları |
-| `quickshell/fishy/modules/settings/` | Ayarlar penceresi |
-| `quickshell/fishy/modules/powermenu/` | Kapatma menüsü |
+| `sddm/fanusshell/` | Giriş ekranı teması (`scripts/sddm.sh` kurar) |
+| `quickshell/fanusshell/theme/Theme.qml` | Renk paleti (canlı güncellenir) |
+| `quickshell/fanusshell/modules/launcher/` | Uygulama başlatıcı |
+| `quickshell/fanusshell/modules/quick/` | Hızlı ayarlar, medya, bildirim listesi |
+| `quickshell/fanusshell/modules/notifications/` | Bildirim balonları (`services/Notifs.qml` sunucu) |
+| `quickshell/fanusshell/lock.qml`, `modules/lock/` | Animasyonlu kilit ekranı (`scripts/lock.sh`) |
+| `quickshell/fanusshell/modules/clipboard/` | Pano geçmişi |
+| `quickshell/fanusshell/modules/osd/` | Ses / parlaklık göstergesi |
+| `quickshell/fanusshell/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
+| `quickshell/fanusshell/modules/desktop/` | Masaüstü widget'ları |
+| `quickshell/fanusshell/modules/settings/` | Ayarlar penceresi |
+| `quickshell/fanusshell/modules/powermenu/` | Kapatma menüsü |
 
 `~/.config/quickshell/shell.qml` oluşturma: Quickshell o zaman alt klasörleri
-(`fishy` dahil) yok sayar.
+(`fanusshell` dahil) yok sayar.
 
 ## Lua config notları
 
@@ -80,36 +80,36 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 
 | Komut | İş |
 |---|---|
-| `fishy install` | repo → `~/.config` (önce doğrular ve yedekler) |
-| `fishy sync` | `~/.config` → repo |
-| `fishy backup --list` | yedekleri listele |
-| `fishy restore` | en son yedeğe dön |
-| `fishy restore 2026-12-13_18-30-00` | belirli yedeğe dön |
-| `fishy restore original` | Fishy öncesi hale dön |
-| `fishy wallpaper <dosya\|random>` | duvar kağıdı + tema |
-| `fishy menu` | güç menüsü |
-| `fishy lock [test\|preview]` | animasyonlu kilit ekranı |
-| `fishy sddm <preview\|install\|remove>` | giriş ekranı teması |
+| `fanusshell install` | repo → `~/.config` (önce doğrular ve yedekler) |
+| `fanusshell sync` | `~/.config` → repo |
+| `fanusshell backup --list` | yedekleri listele |
+| `fanusshell restore` | en son yedeğe dön |
+| `fanusshell restore 2026-12-13_18-30-00` | belirli yedeğe dön |
+| `fanusshell restore original` | Fanusshell öncesi hale dön |
+| `fanusshell wallpaper <dosya\|random>` | duvar kağıdı + tema |
+| `fanusshell menu` | güç menüsü |
+| `fanusshell lock [test\|preview]` | animasyonlu kilit ekranı |
+| `fanusshell sddm <preview\|install\|remove>` | giriş ekranı teması |
 
 ### Wallpaper Engine
 
 `linux-wallpaperengine` kullanıyorsan `awww` yerine onu seç:
 
 ```bash
-fishy wallpaper wpe <workshop-id>
+fanusshell wallpaper wpe <workshop-id>
 ```
 
 Seçim hatırlanır ve her oturum açılışında geri gelir. Renkler sahnenin önizleme
 resminden üretilir. `~/.config/hypr/scripts/wpe-auto-pause.py` varsa o da
 başlatılır. Düz bir resim seçince Wallpaper Engine kapanır.
 
-`fishy wallpaper random` resimleri `~/Pictures/Wallpapers` klasöründen seçer;
+`fanusshell wallpaper random` resimleri `~/Pictures/Wallpapers` klasöründen seçer;
 `Super+Shift+W` için oraya birkaç resim koy.
 
-Yedekler `~/.local/share/fishy-backups/YYYY-MM-DD_HH-MM-SS/` altında; en yeni 5
-tanesi tutulur. `~/.local/share/fishy-original/` döndürmeye girmez.
+Yedekler `~/.local/share/fanusshell-backups/YYYY-MM-DD_HH-MM-SS/` altında; en yeni 5
+tanesi tutulur. `~/.local/share/fanusshell-original/` döndürmeye girmez.
 
-Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original`
+Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fanusshell/scripts/restore.sh original`
 
 ## Kısayollar
 
@@ -151,16 +151,16 @@ Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
 üzerine gelince çıkan çarpıyla kaldırılır.
 
 Büyük saat, kurabiye saat, tarih, takvim, hava durumu, müzik çalar, pil, sistem,
-zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulamalar, Fishy maskotu.
+zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulamalar, Fanusshell maskotu.
 
-- Durum `~/.config/fishy/widgets.json` dosyasında saklanır.
+- Durum `~/.config/fanusshell/widgets.json` dosyasında saklanır.
 - Hava durumu yalnızca widget açık ve şehir yazılıyken `wttr.in`'e sorulur (30 dakikada bir).
-- `qs ipc -c fishy call widgets toggle <kimlik>`, `... widgets reset` ve `... widgets timer <dakika>` de kullanılabilir.
+- `qs ipc -c fanusshell call widgets toggle <kimlik>`, `... widgets reset` ve `... widgets timer <dakika>` de kullanılabilir.
 
 ## Dock uygulamaları
 
 `Super+I` → **Dock**: uygulama ara ve ekle, çıkar, oklarla sırala. Liste
-`~/.config/fishy/dock.json` dosyasında saklanır (en çok 14 uygulama).
+`~/.config/fanusshell/dock.json` dosyasında saklanır (en çok 14 uygulama).
 Dock'ta imlecin altındaki simgeler dalga halinde büyür, adı görünür; açılan uygulamanın
 simgesi penceresi gelene kadar zıplar.
 
@@ -176,28 +176,28 @@ Bildirimi tıklayarak ya da yana çekerek silebilirsin.
 ## Renk modu ve stili
 
 `Super+I` → **Görünüm** → **Renk stili**: koyu/açık ve dokuz matugen stili
-(`fishy wallpaper theme light scheme-expressive`). Yalnızca Fishy'nin ve Hyprland'in
+(`fanusshell wallpaper theme light scheme-expressive`). Yalnızca Fanusshell'in ve Hyprland'in
 renklerini değiştirir.
 
 ## Giriş ekranı (SDDM)
 
 ```bash
-fishy sddm preview   # pencerede dene
-fishy sddm install   # kur ve etkinleştir (sudo)
-fishy sddm remove    # kaldır, önceki tema geri gelir (sudo)
+fanusshell sddm preview   # pencerede dene
+fanusshell sddm install   # kur ve etkinleştir (sudo)
+fanusshell sddm remove    # kaldır, önceki tema geri gelir (sudo)
 ```
 
 Kurulum o anki renkleri ve duvar kağıdını (Wallpaper Engine sahnesinden tek
 kare) temaya gömer; duvar kağıdını değiştirince `install`'ı tekrar çalıştır.
 Mevcut SDDM ayar dosyalarına dokunulmaz, yalnızca
-`/etc/sddm.conf.d/zz-fishy.conf` eklenir. Gerekenler: `sddm`, `ttf-rubik-vf`.
+`/etc/sddm.conf.d/zz-fanusshell.conf` eklenir. Gerekenler: `sddm`, `ttf-rubik-vf`.
 
 ## Animasyonlu kilit ekranı
 
 ```bash
-fishy lock test      # kilitler; ne olursa olsun 30 sn sonra açılır
-fishy lock preview   # kilitlemeden pencerede gösterir
-fishy lock           # gerçek kilit
+fanusshell lock test      # kilitler; ne olursa olsun 30 sn sonra açılır
+fanusshell lock preview   # kilitlemeden pencerede gösterir
+fanusshell lock           # gerçek kilit
 ```
 
 `Super+L`, güç menüsündeki **Kilitle**, boşta kalma ve uyku bu kilidi açar.
@@ -213,9 +213,9 @@ oturumu kapatıp açmak gerekir.
 
 ## Güç menüsündeki maskot
 
-Balık kapüşonlu Fishy maskotu bu repo için çizilmiş özgün bir karakterdir
-(`quickshell/fishy/assets/mascot.py` üretir). Kendi resmini kullanmak için
-`~/.config/fishy/power.webp` ya da `power.gif` koy.
+Balık kapüşonlu Fanusshell maskotu bu repo için çizilmiş özgün bir karakterdir
+(`quickshell/fanusshell/assets/mascot.py` üretir). Kendi resmini kullanmak için
+`~/.config/fanusshell/power.webp` ya da `power.gif` koy.
 
 ## Ayarlar penceresi
 

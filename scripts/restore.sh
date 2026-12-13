@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Fishy geri yükleme.
+# Fanusshell geri yükleme.
 #
 #   restore.sh                      en son yedeğe dön
 #   restore.sh 2026-12-13_18-30-00  belirli bir yedeğe dön
-#   restore.sh original             Fishy kurulmadan önceki ilk hale dön
+#   restore.sh original             Fanusshell kurulmadan önceki ilk hale dön
 #   restore.sh --list               yedekleri listele
 set -euo pipefail
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-BACKUP_ROOT="$DATA_HOME/fishy-backups"
-ORIGINAL="$DATA_HOME/fishy-original"
+BACKUP_ROOT="$DATA_HOME/fanusshell-backups"
+ORIGINAL="$DATA_HOME/fanusshell-original"
 HERE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 
 choice="${1:-latest}"

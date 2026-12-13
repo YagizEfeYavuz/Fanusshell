@@ -37,10 +37,10 @@ hl.window_rule({
     workspace = "special:communication",
 })
 
--- Fishy ayarlar penceresi: yüzen ve ortada.
+-- Fanusshell ayarlar penceresi: yüzen ve ortada.
 hl.window_rule({
-    name   = "fishy-settings",
-    match  = { class = "^(org\\.quickshell)$", title = "^(Fishy Ayarlar)$" },
+    name   = "fanusshell-settings",
+    match  = { class = "^(org\\.quickshell)$", title = "^(Fanusshell Ayarlar)$" },
     float  = true,
     center = true,
 })
@@ -48,8 +48,8 @@ hl.window_rule({
 -- Buzlu cam: yarı saydam kabuk katmanlarının arkasını bulanıklaştır.
 for _, name in ipairs({ "launcher", "clipboard", "quick", "dock", "toast", "widgets", "osd", "overview", "keys" }) do
     hl.layer_rule({
-        name         = "fishy-" .. name,
-        match        = { namespace = "^fishy:" .. name .. "$" },
+        name         = "fanusshell-" .. name,
+        match        = { namespace = "^fanusshell:" .. name .. "$" },
         blur         = true,
         ignore_alpha = 0.3, -- kartın dışındaki saydam alan bulanmasın
         no_anim      = true,
@@ -59,8 +59,8 @@ end
 -- Güç menüsü katmanı: arkasını bulanıklaştır. Açılış animasyonunu QML yaptığı
 -- için Hyprland'in katman animasyonu kapalı.
 hl.layer_rule({
-    name         = "fishy-powermenu",
-    match        = { namespace = "^fishy:powermenu$" },
+    name         = "fanusshell-powermenu",
+    match        = { namespace = "^fanusshell:powermenu$" },
     blur         = true,
     ignore_alpha = 0.2,
     no_anim      = true,

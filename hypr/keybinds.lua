@@ -8,10 +8,10 @@ local apps = {
     editor   = "code",
 }
 
--- Quickshell IPC: çalışan "fishy" örneğindeki IpcHandler { target: "powermenu" }.
-local powermenu = "qs ipc -c fishy call powermenu toggle"
+-- Quickshell IPC: çalışan "fanusshell" örneğindeki IpcHandler { target: "powermenu" }.
+local powermenu = "qs ipc -c fanusshell call powermenu toggle"
 -- Animasyonlu kilit; ikinci kopyayı açmaz, sorun olursa hyprlock'a geçer.
-local lock = home .. "/.local/bin/fishy lock"
+local lock = home .. "/.local/bin/fanusshell lock"
 
 local function run(keys, cmd, opts)
     hl.bind(keys, hl.dsp.exec_cmd(cmd), opts)
@@ -54,21 +54,21 @@ run(mod .. " + C", apps.editor)
 run(mod .. " + SUPER_L", apps.terminal, { release = true })
 
 -- Başlatıcı ve hızlı ayarlar
-run(mod .. " + Space", "qs ipc -c fishy call launcher toggle")
-run(mod .. " + A", "qs ipc -c fishy call corner toggle")
-run(mod .. " + Tab", "qs ipc -c fishy call overview toggle")
-run(mod .. " + F1", "qs ipc -c fishy call keys toggle")
-run(mod .. " + V", "qs ipc -c fishy call clipboard toggle")
+run(mod .. " + Space", "qs ipc -c fanusshell call launcher toggle")
+run(mod .. " + A", "qs ipc -c fanusshell call corner toggle")
+run(mod .. " + Tab", "qs ipc -c fanusshell call overview toggle")
+run(mod .. " + F1", "qs ipc -c fanusshell call keys toggle")
+run(mod .. " + V", "qs ipc -c fanusshell call clipboard toggle")
 
 -- Güç menüsü ve oturum
 run("CTRL + ALT + Delete", powermenu)
 run(mod .. " + Escape", powermenu)
-run(mod .. " + I", "qs ipc -c fishy call settings toggle")
+run(mod .. " + I", "qs ipc -c fanusshell call settings toggle")
 run(mod .. " + L", lock)
 run(mod .. " + SHIFT + L", "systemctl suspend")
 
 -- Duvar kağıdı: rastgele seç, renkleri yeniden üret.
-run(mod .. " + SHIFT + W", home .. "/.local/bin/fishy wallpaper random")
+run(mod .. " + SHIFT + W", home .. "/.local/bin/fanusshell wallpaper random")
 
 -- Pencereler
 hl.bind(mod .. " + Q", hl.dsp.window.close())
@@ -111,8 +111,8 @@ run("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", he
 run("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", held)
 run("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", { locked = true })
 run("XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", { locked = true })
-run("XF86MonBrightnessUp", "brightnessctl -e4 -n2 set 5%+ && qs ipc -c fishy call osd brightness", held)
-run("XF86MonBrightnessDown", "brightnessctl -e4 -n2 set 5%- && qs ipc -c fishy call osd brightness", held)
+run("XF86MonBrightnessUp", "brightnessctl -e4 -n2 set 5%+ && qs ipc -c fanusshell call osd brightness", held)
+run("XF86MonBrightnessDown", "brightnessctl -e4 -n2 set 5%- && qs ipc -c fanusshell call osd brightness", held)
 run("XF86AudioPlay", "playerctl play-pause", { locked = true })
 run("XF86AudioPause", "playerctl play-pause", { locked = true })
 run("XF86AudioNext", "playerctl next", { locked = true })

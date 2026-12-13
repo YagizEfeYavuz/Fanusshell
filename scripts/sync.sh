@@ -7,9 +7,9 @@ REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 LIVE="$CONFIG_HOME/hypr"
 
-# Kurulu Fishy değilse (ör. eski yedeğe dönüldüyse) repoyu ezme.
-grep -q '^-- Fishy' "$LIVE/hyprland.lua" 2>/dev/null ||
-    { echo "Canlı config Fishy değil; sync iptal." >&2; exit 1; }
+# Kurulu Fanusshell değilse (ör. eski yedeğe dönüldüyse) repoyu ezme.
+grep -q '^-- Fanusshell' "$LIVE/hyprland.lua" 2>/dev/null ||
+    { echo "Canlı config Fanusshell değil; sync iptal." >&2; exit 1; }
 
 # Giriş dosyasının require ettiği modüller (yeni eklenenler dahil) + conf'lar.
 mapfile -t modules < <(grep -oP '^require\("\K[^"]+' "$LIVE/hyprland.lua" | grep -vx -e user -e colors)
@@ -23,6 +23,6 @@ for f in "${files[@]}"; do
     mkdir -p "$REPO/hypr/$(dirname -- "$f")"
     cp -- "$LIVE/$f" "$REPO/hypr/$f"
 done
-rsync -a --delete "$CONFIG_HOME/quickshell/fishy/" "$REPO/quickshell/fishy/"
+rsync -a --delete "$CONFIG_HOME/quickshell/fanusshell/" "$REPO/quickshell/fanusshell/"
 
 git -C "$REPO" status --short

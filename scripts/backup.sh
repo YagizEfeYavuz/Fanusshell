@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fishy yedekleme: Fishy'nin dokunduğu config klasörlerinin zaman damgalı
+# Fanusshell yedekleme: Fanusshell'in dokunduğu config klasörlerinin zaman damgalı
 # kopyasını alır ve yalnızca en yeni 5 yedeği saklar.
 #
 #   backup.sh            yeni yedek al
@@ -7,9 +7,9 @@
 set -euo pipefail
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-BACKUP_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/fishy-backups"
+BACKUP_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/fanusshell-backups"
 KEEP=5
-# Fishy yalnızca bu iki config klasörüne yazar (matugen ayarları hypr/matugen altında).
+# Fanusshell yalnızca bu iki config klasörüne yazar (matugen ayarları hypr/matugen altında).
 TARGETS=(hypr quickshell)
 # Yalnızca bu desene uyan klasörler "yedek" sayılır; döndürme başka hiçbir şeyi silmez.
 STAMP_RE='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'

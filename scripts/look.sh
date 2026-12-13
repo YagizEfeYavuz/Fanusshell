@@ -25,7 +25,7 @@ case "$key" in
     rounding | gaps_out | gaps_in | border_size) [[ $value =~ ^[0-9]{1,2}$ ]] ;;
     blur | animations) [[ $value == true || $value == false ]] ;;
     *) false ;;
-esac || { echo "kullanım: fishy look [ayar değer]" >&2; exit 1; }
+esac || { echo "kullanım: fanusshell look [ayar değer]" >&2; exit 1; }
 
 declare -A settings=()
 if [[ -f $FILE ]]; then
@@ -34,7 +34,7 @@ if [[ -f $FILE ]]; then
 fi
 settings[$key]="$value"
 {
-    echo "-- Ayarlar penceresi yazar; silersen Fishy varsayılanlarına dönülür."
+    echo "-- Ayarlar penceresi yazar; silersen Fanusshell varsayılanlarına dönülür."
     echo "return {"
     for k in "${!settings[@]}"; do printf '    %s = %s,\n' "$k" "${settings[$k]}"; done
     echo "}"

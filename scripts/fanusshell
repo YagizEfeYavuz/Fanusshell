@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Tek komutluk giriş: ~/.local/bin/fanusshell bu dosyaya bağlanır.
+set -euo pipefail
+HERE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
+
+cmd="${1:-help}"
+shift || true
+case "$cmd" in
+    install | sync | backup | restore | wallpaper | look | sddm | lock) exec "$HERE/$cmd.sh" "$@" ;;
+    menu) exec qs ipc -c fanusshell call powermenu toggle ;;
+    *)
+        cat <<'EOF'
+fanusshell install                       repo -> ~/.config (önce yedekler)
+fanusshell sync                          ~/.config -> repo
+fanusshell backup [--list]               yedek al / listele
+fanusshell restore [tarih|original]      yedeğe dön (argümansız: en son)
+fanusshell wallpaper <dosya|random>      duvar kağıdı + Material You renkleri
+fanusshell wallpaper wpe <id>            Wallpaper Engine sahnesi + renkleri
+fanusshell menu                          güç menüsünü aç/kapat
+fanusshell sddm preview|install|remove   giriş ekranı teması
+fanusshell lock [test|preview]           animasyonlu kilit ekranı
+fanusshell look [ayar değer]             pencere stili (ayarlar penceresi bunu kullanır)
+EOF
+        ;;
+esac

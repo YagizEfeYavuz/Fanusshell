@@ -1,5 +1,5 @@
 -- ============================================================================
--- Fishy — Hyprland ana giriş noktası (Hyprland >= 0.55, yerel Lua config)
+-- Fanusshell — Hyprland ana giriş noktası (Hyprland >= 0.55, yerel Lua config)
 -- ============================================================================
 -- Hyprland bu dosyayı gömülü Lua yorumlayıcısıyla doğrudan çalıştırır; ayrı bir
 -- üretici ya da köprü yoktur. `require("x")` aynı klasördeki x.lua'yı yükler.

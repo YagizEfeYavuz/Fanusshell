@@ -9,15 +9,15 @@
 #   wallpaper.sh theme [dark|light <scheme-…>]  renk modunu/stilini göster ya da değiştir
 set -euo pipefail
 
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
 CURRENT="$STATE/current-wallpaper"
 WPE_STATE="$STATE/wpe-id" # varsa duvar kağıdını Wallpaper Engine çiziyor
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 mkdir -p "$STATE"
 
 die() {
-    echo "fishy wallpaper: $*" >&2
-    command -v notify-send >/dev/null && notify-send "Fishy" "$*" || true
+    echo "fanusshell wallpaper: $*" >&2
+    command -v notify-send >/dev/null && notify-send "Fanusshell" "$*" || true
     exit 1
 }
 
@@ -110,7 +110,7 @@ case "${1:-}" in
     wpe)
         id="${2:-}"
         [[ -n $id || ! -f $WPE_STATE ]] || id="$(<"$WPE_STATE")"
-        [[ $id =~ ^[0-9]+$ ]] || die "kullanım: fishy wallpaper wpe <workshop-id>"
+        [[ $id =~ ^[0-9]+$ ]] || die "kullanım: fanusshell wallpaper wpe <workshop-id>"
         use_wpe "$id"
         ;;
     random)
@@ -130,7 +130,7 @@ case "${1:-}" in
             exit 0
         fi
         ;;
-    "") die "kullanım: fishy wallpaper <dosya|random|wpe ID|restore>" ;;
+    "") die "kullanım: fanusshell wallpaper <dosya|random|wpe ID|restore>" ;;
     *) img="$1" ;;
 esac
 [[ -f $img ]] || die "dosya yok: $img"
@@ -183,7 +183,7 @@ fi
 ln -sfn -- "$img" "$CURRENT"
 # Kilit ekranı: sahne için daha önce alınmış tam kare varsa (bkz. sddm.sh) onu kullan.
 lock_img="$img"
-frame="${XDG_CACHE_HOME:-$HOME/.cache}/fishy/scene-$wpe.png"
+frame="${XDG_CACHE_HOME:-$HOME/.cache}/fanusshell/scene-$wpe.png"
 [[ -n $wpe && -s $frame ]] && lock_img="$frame"
 printf '$wallpaper = %s\n' "$lock_img" >"$CONFIG/hyprlock-wallpaper.conf"
 
