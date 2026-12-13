@@ -9,9 +9,29 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fishy"
 # matugen'in (veya wallpaper.sh'ın) yazdığı dosyalar: yalnızca yoksa kopyalanır.
 GENERATED=(colors.lua hyprlock-colors.conf hyprlock-wallpaper.conf)
 
-# 1. Bozuk bir config canlıya hiç ulaşmasın.
+# Repo dosyalarını bir hypr klasörüne yerleştirir. Fishy'ye ait olmayan
+# dosyalara dokunulmaz; üretilen dosyalar yalnızca yoksa kopyalanır.
+deploy_hypr() { # $1 = hedef klasör
+    local dest="$1" g excludes=(--exclude=/hyprland.lua --exclude=/colors.json)
+    mkdir -p "$dest"
+    for g in "${GENERATED[@]}"; do
+        excludes+=(--exclude="/$g") # baştaki "/" matugen/templates'i etkilemez
+        [[ -e $dest/$g ]] || cp -- "$REPO/hypr/$g" "$dest/$g"
+    done
+    rsync -a "${excludes[@]}" "$REPO/hypr/" "$dest/"
+    [[ -e $dest/user.lua ]] || cp -- "$REPO/hypr/user.lua.example" "$dest/user.lua"
+    # Giriş dosyası en son: Hyprland yeniden yüklediğinde modüller yerinde olsun.
+    cp -- "$REPO/hypr/hyprland.lua" "$dest/hyprland.lua"
+}
+
+# 1. Bozuk bir config canlıya hiç ulaşmasın: sonucu önce geçici klasörde
+# kur (user.lua ve onun require ettikleri dahil) ve orada doğrula.
 echo "==> Lua config doğrulanıyor"
-if ! out="$(Hyprland --verify-config -c "$REPO/hypr/hyprland.lua" 2>&1)"; then
+staging="$(mktemp -d)"
+trap 'rm -rf -- "$staging"' EXIT
+[[ -d $CONFIG_HOME/hypr ]] && cp -a -- "$CONFIG_HOME/hypr/." "$staging/"
+deploy_hypr "$staging"
+if ! out="$(Hyprland --verify-config -c "$staging/hyprland.lua" 2>&1)"; then
     sed -n '/parsing result/,$p' <<<"$out" >&2
     echo "Doğrulama başarısız; hiçbir şey değiştirilmedi." >&2
     exit 1
@@ -25,22 +45,13 @@ if [[ ! -e $DATA_HOME/fishy-original ]]; then
     [[ -n $latest ]] && cp -a -- "$DATA_HOME/fishy-backups/$latest" "$DATA_HOME/fishy-original"
 fi
 
-# 3. Kopyala. Mevcut, Fishy'ye ait olmayan dosyalara dokunulmaz.
+# 3. Kopyala.
 echo "==> Dosyalar kopyalanıyor"
-mkdir -p "$CONFIG_HOME/hypr" "$CONFIG_HOME/quickshell/fishy" "$STATE" "$HOME/.local/bin"
-excludes=(--exclude=/hyprland.lua --exclude=/colors.json)
-for g in "${GENERATED[@]}"; do
-    excludes+=(--exclude="/$g")
-    [[ -e $CONFIG_HOME/hypr/$g ]] || cp -- "$REPO/hypr/$g" "$CONFIG_HOME/hypr/$g"
-done
-# Baştaki "/" yalnızca kökü dışlar; matugen/templates aynen kopyalanır.
-rsync -a "${excludes[@]}" "$REPO/hypr/" "$CONFIG_HOME/hypr/"
+mkdir -p "$CONFIG_HOME/quickshell/fishy" "$STATE" "$HOME/.local/bin"
 rsync -a --delete "$REPO/quickshell/fishy/" "$CONFIG_HOME/quickshell/fishy/"
 [[ -e $STATE/colors.json ]] || cp -- "$REPO/hypr/colors.json" "$STATE/colors.json"
-[[ -e $CONFIG_HOME/hypr/user.lua ]] || cp -- "$REPO/hypr/user.lua.example" "$CONFIG_HOME/hypr/user.lua"
 ln -sfn -- "$REPO/scripts/fishy" "$HOME/.local/bin/fishy"
-# Giriş dosyası en son: Hyprland yeniden yüklediğinde modüller yerinde olsun.
-cp -- "$REPO/hypr/hyprland.lua" "$CONFIG_HOME/hypr/hyprland.lua"
+deploy_hypr "$CONFIG_HOME/hypr"
 
 if [[ -e $CONFIG_HOME/quickshell/shell.qml ]]; then
     echo "Uyarı: ~/.config/quickshell/shell.qml var; bu durumda 'qs -c fishy' bulunamaz." >&2
