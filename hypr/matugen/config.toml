@@ -1,0 +1,15 @@
+# Fishy'nin matugen ayarı. wallpaper.sh bunu `-c` ile açıkça verir.
+# input_path bu dosyanın bulunduğu klasöre göre çözülür.
+[config]
+
+[templates.hyprland]
+input_path = "templates/colors.lua"
+output_path = "~/.config/hypr/colors.lua"
+
+[templates.quickshell]
+input_path = "templates/colors.json"
+output_path = "~/.local/state/fishy/colors.json"
+
+[templates.hyprlock]
+input_path = "templates/hyprlock-colors.conf"
+output_path = "~/.config/hypr/hyprlock-colors.conf"

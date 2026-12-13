@@ -1,0 +1,104 @@
+# Fishy
+
+CachyOS + Hyprland için Lua ile yazılmış, üst barsız, Material You temalı config.
+Arayüz katmanı Quickshell; wofi / rofi yok.
+
+## Gereksinimler
+
+- Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
+- `quickshell`, `ttf-material-symbols-variable`, `hyprlock`, `rsync`
+- `matugen`, `awww` (swww'nin yeni adı), `hypridle`
+- Kısayollarda geçenler: `foot firefox nautilus code grim slurp wl-clipboard brightnessctl playerctl wireplumber`
+
+```bash
+sudo pacman -S --needed hyprland quickshell hyprlock hypridle matugen awww rsync ttf-material-symbols-variable
+```
+
+## Kurulum
+
+```bash
+git clone <repo-adresi> ~/Fishy
+```
+
+```bash
+~/Fishy/scripts/install.sh
+```
+
+Repo'yu kurulumdan sonra taşırsan `install.sh`'ı yeni yerinden tekrar çalıştır
+(`~/.local/bin/fishy` repo'ya bağlıdır).
+
+## Yapı ve bağlantılar
+
+```
+hypr/hyprland.lua ─ require ─> env, monitors, input, keybinds,
+                               appearance (─> colors.lua), animations,
+                               rules, autostart, user (varsa)
+autostart.lua ─> qs -c fishy ─> quickshell/fishy/shell.qml ─> PowerMenu ─> PowerButton
+keybinds.lua  ─> qs ipc -c fishy call powermenu toggle ─> IpcHandler
+wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua           (Hyprland)
+                                                ├─> colors.json          (Theme.qml)
+                                                └─> hyprlock-colors.conf (hyprlock)
+```
+
+| Dosya | Görevi |
+|---|---|
+| `hypr/env.lua` | Ortam değişkenleri |
+| `hypr/monitors.lua` | Ekran kuralları |
+| `hypr/input.lua` | Klavye (tr), touchpad, hareketler |
+| `hypr/keybinds.lua` | Kısayollar ve uygulama adları |
+| `hypr/appearance.lua` | Boşluk, köşe, gölge, blur, renk |
+| `hypr/animations.lua` | Yay ve bezier eğrileri |
+| `hypr/rules.lua` | Pencere ve katman kuralları |
+| `hypr/autostart.lua` | `hl.on("hyprland.start")` — `exec-once` karşılığı |
+| `hypr/hyprlock.conf`, `hypridle.conf` | Kilit ve boşta kalma (hyprlang) |
+| `hypr/matugen/` | Renk şablonları |
+| `quickshell/fishy/theme/Theme.qml` | Renk paleti (canlı güncellenir) |
+| `quickshell/fishy/modules/powermenu/` | Kapatma menüsü |
+
+`~/.config/quickshell/shell.qml` oluşturma: Quickshell o zaman alt klasörleri
+(`fishy` dahil) yok sayar.
+
+## Lua config notları
+
+- Hyprland `hyprland.lua` dosyasını doğrudan çalıştırır; üretici/köprü yoktur.
+- `exec-once` yerine `hl.on("hyprland.start", ...)`.
+- `hyprctl dispatch` de Lua ifadesi alır: `hyprctl dispatch 'hl.dsp.exit()'`.
+- API listesi: `/usr/share/hypr/stubs/hl.meta.lua`
+- Doğrulama: `Hyprland --verify-config -c hypr/hyprland.lua`
+
+## Komutlar
+
+| Komut | İş |
+|---|---|
+| `fishy install` | repo → `~/.config` (önce doğrular ve yedekler) |
+| `fishy sync` | `~/.config` → repo |
+| `fishy backup --list` | yedekleri listele |
+| `fishy restore` | en son yedeğe dön |
+| `fishy restore 2026-12-13_18-30-00` | belirli yedeğe dön |
+| `fishy restore original` | Fishy öncesi hale dön |
+| `fishy wallpaper <dosya\|random>` | duvar kağıdı + tema |
+| `fishy menu` | güç menüsü |
+
+Yedekler `~/.local/share/fishy-backups/YYYY-MM-DD_HH-MM-SS/` altında; en yeni 5
+tanesi tutulur. `~/.local/share/fishy-original/` döndürmeye girmez.
+
+Hyprland açılmazsa TTY'den (Ctrl+Alt+F3): `~/Fishy/scripts/restore.sh original`
+
+## Kısayollar
+
+| Tuş | İş |
+|---|---|
+| `Ctrl+Alt+Del`, `Super+Esc` | Güç menüsü |
+| `Super+L` / `Super+Shift+L` | Kilitle / uyku |
+| `Super+T` `W` `E` `C` | Terminal, tarayıcı, dosyalar, editör |
+| `Super+Q` `Super+F` `Super+Alt+Space` | Pencere kapat, tam ekran, yüzdür |
+| `Super+1..0` | Çalışma alanı; `+Alt` taşı, `+Shift` sessiz taşı |
+| `Super+Shift+W` | Rastgele duvar kağıdı |
+| `Super+Shift+S` / `Print` | Alan / tam ekran görüntüsü |
+
+Güç menüsünde: `← →` seç, `Enter` uygula, `Esc` kapat, harfler `K Y U O L`.
+Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
+
+## Kapsam dışı
+
+Uygulama başlatıcı, bildirim arayüzü ve bar yoktur.

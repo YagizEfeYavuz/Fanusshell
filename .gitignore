@@ -1,0 +1,10 @@
+# Kişisel / makineye özel
+hypr/user.lua
+*.local
+
+# Yedek ve geçici dosyalar
+*.bak
+*.bak_*
+*~
+*.swp
+*.log

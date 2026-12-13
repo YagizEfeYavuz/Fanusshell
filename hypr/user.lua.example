@@ -1,0 +1,6 @@
+-- Kişisel ayarlar. ~/.config/hypr/user.lua olarak kopyalanır; repo'ya girmez,
+-- install.sh mevcut dosyanın üzerine yazmaz. En son yüklendiği için buradaki
+-- ayarlar Fishy'ninkileri ezer.
+
+-- hl.config({ input = { sensitivity = -0.2 } })
+-- hl.on("hyprland.start", function() hl.exec_cmd("uygulamam") end)
