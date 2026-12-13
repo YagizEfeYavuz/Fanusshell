@@ -61,7 +61,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `quickshell/fishy/modules/clipboard/` | Pano geçmişi |
 | `quickshell/fishy/modules/osd/` | Ses / parlaklık göstergesi |
 | `quickshell/fishy/modules/dock/` | Alt dock (sabit uygulamalar `Dock.qml` içinde) |
-| `quickshell/fishy/modules/desktop/` | Masaüstü saati |
+| `quickshell/fishy/modules/desktop/` | Masaüstü widget'ları |
 | `quickshell/fishy/modules/settings/` | Ayarlar penceresi |
 | `quickshell/fishy/modules/powermenu/` | Kapatma menüsü |
 
@@ -138,12 +138,24 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
   Bluetooth, uyanık tut, rahatsız etme, ses, parlaklık, medya ve bildirimler.
 - **Dock:** imleci alt kenarın ortasına götür; boş çalışma alanında hep görünür.
 - **Başlatıcı:** `Super+Space` ya da dock'taki ilk düğme. Yaz, `Enter`.
-- **Saat:** masaüstünde durur, pencerelerin altında kalır.
+- **Widget'lar:** masaüstünde durur, pencerelerin altında kalır (aşağıya bak).
 - **Pano:** `Super+V`. `cliphist` ve `wl-clipboard` gerekir.
 - **Gösterge:** ses ya da parlaklık değişince sağ kenarda belirir.
 - **Kilit ekranı:** giriş ekranıyla aynı düzen (`hypr/hyprlock.conf`).
 
 Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
+
+## Masaüstü widget'ları
+
+`Super+I` → **Widget'lar**: dokunarak ekle ya da kaldır. Masaüstünde sürükleyerek taşınır,
+üzerine gelince çıkan çarpıyla kaldırılır.
+
+Büyük saat, kurabiye saat, tarih, takvim, hava durumu, müzik çalar, pil, sistem,
+zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulamalar, Fishy maskotu.
+
+- Durum `~/.config/fishy/widgets.json` dosyasında saklanır.
+- Hava durumu yalnızca widget açık ve şehir yazılıyken `wttr.in`'e sorulur (30 dakikada bir).
+- `qs ipc -c fishy call widgets toggle <kimlik>` ve `... widgets reset` de kullanılabilir.
 
 ## Giriş ekranı (SDDM)
 

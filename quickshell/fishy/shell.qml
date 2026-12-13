@@ -12,7 +12,7 @@ import qs.modules.quick
 import qs.modules.settings
 
 ShellRoot {
-    Clock {}      // masaüstü saati (pencerelerin altında)
+    DesktopWidgets {} // masaüstü widget'ları (pencerelerin altında)
     Dock {}       // alt dock
     Launcher {}   // Super+Space
     Clipboard {}  // Super+V

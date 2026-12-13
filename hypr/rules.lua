@@ -46,7 +46,7 @@ hl.window_rule({
 })
 
 -- Buzlu cam: yarı saydam kabuk katmanlarının arkasını bulanıklaştır.
-for _, name in ipairs({ "launcher", "clipboard", "quick", "dock", "toast", "clock", "osd" }) do
+for _, name in ipairs({ "launcher", "clipboard", "quick", "dock", "toast", "widgets", "osd" }) do
     hl.layer_rule({
         name         = "fishy-" .. name,
         match        = { namespace = "^fishy:" .. name .. "$" },

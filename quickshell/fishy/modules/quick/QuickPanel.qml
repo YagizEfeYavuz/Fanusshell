@@ -161,6 +161,7 @@ Scope {
                         readonly property real tileWidth: (content.width - spacing) / 2
 
                         QuickTile {
+                            transform: Translate { x: (1 - window.progress) * 40 }
                             readonly property var current: Networking.devices.values
                                 .find(d => d.type === DeviceType.Wifi)?.networks.values.find(n => n.connected)
                             width: tiles.tileWidth
@@ -172,6 +173,7 @@ Scope {
                         }
 
                         QuickTile {
+                            transform: Translate { x: (1 - window.progress) * 76 }
                             readonly property var adapter: Bluetooth.defaultAdapter
                             readonly property var device: Bluetooth.devices.values.find(d => d.connected)
                             width: tiles.tileWidth
@@ -183,6 +185,7 @@ Scope {
                         }
 
                         QuickTile {
+                            transform: Translate { x: (1 - window.progress) * 112 }
                             width: tiles.tileWidth
                             icon: "coffee"
                             label: "Uyanık tut"
@@ -192,6 +195,7 @@ Scope {
                         }
 
                         QuickTile {
+                            transform: Translate { x: (1 - window.progress) * 148 }
                             width: tiles.tileWidth
                             icon: Notifs.dnd ? "do_not_disturb_on" : "notifications"
                             label: "Rahatsız etme"

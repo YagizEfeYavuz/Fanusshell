@@ -167,7 +167,14 @@ Scope {
                                 Behavior on scale { SpringAnimation { spring: 5; damping: 0.35; epsilon: 0.001 } }
                                 Behavior on radius { SpringAnimation { spring: 4; damping: 0.35; epsilon: 0.1 } }
 
+                                SequentialAnimation {
+                                    id: bounce
+                                    NumberAnimation { target: icon; property: "anchors.verticalCenterOffset"; to: -10; duration: 160; easing.type: Easing.OutQuad }
+                                    NumberAnimation { target: icon; property: "anchors.verticalCenterOffset"; to: 0; duration: 380; easing.type: Easing.OutBounce }
+                                }
+
                                 IconImage {
+                                    id: icon
                                     anchors.centerIn: parent
                                     implicitSize: 32
                                     source: Quickshell.iconPath(slot.modelData.entry?.icon ?? slot.modelData.appId, "application-x-executable")
@@ -178,6 +185,7 @@ Scope {
                                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: -5 }
                                     visible: slot.modelData.windows.length > 0
                                     width: slot.focused ? 16 : 5
+                                    Behavior on width { NumberAnimation { duration: 260; easing.type: Easing.OutBack } }
                                     height: 4
                                     radius: 2
                                     color: Theme.primary
@@ -188,7 +196,10 @@ Scope {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.open(slot.modelData)
+                                    onClicked: {
+                                        bounce.restart();
+                                        root.open(slot.modelData);
+                                    }
                                 }
                             }
                         }

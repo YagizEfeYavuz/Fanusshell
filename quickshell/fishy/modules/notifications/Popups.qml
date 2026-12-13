@@ -25,8 +25,13 @@ PanelWindow {
         width: 360
         spacing: 8
 
+        move: Transition {
+            NumberAnimation { properties: "y"; duration: 320; easing.type: Easing.OutCubic }
+        }
+
         Repeater {
-            model: Notifs.popups
+            // ScriptModel yalnızca değişeni ekler/siler; eskiler yeniden canlanmaz.
+            model: ScriptModel { values: Notifs.popups }
 
             NotificationCard {
                 id: toast
@@ -34,6 +39,14 @@ PanelWindow {
                 notification: modelData
                 width: stack.width
                 onActivated: Notifs.hidePopup(modelData)
+
+                transform: Translate { id: enter; x: 380 }
+                Component.onCompleted: slide.start()
+                NumberAnimation {
+                    id: slide
+                    target: enter; property: "x"; to: 0
+                    duration: 420; easing.type: Easing.OutBack; easing.overshoot: 0.9
+                }
 
                 Timer {
                     running: toast.modelData.urgency !== NotificationUrgency.Critical

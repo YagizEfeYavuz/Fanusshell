@@ -1,6 +1,6 @@
 // Fishy ayarlar penceresi.
 //   qs ipc -c fishy call settings toggle
-//   qs ipc -c fishy call settings page network|bluetooth|audio|appearance|power
+//   qs ipc -c fishy call settings page network|bluetooth|audio|appearance|widgets|power
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -15,6 +15,7 @@ Scope {
         { id: "bluetooth", label: "Bluetooth", icon: "bluetooth" },
         { id: "audio", label: "Ses", icon: "volume_up" },
         { id: "appearance", label: "Görünüm", icon: "palette" },
+        { id: "widgets", label: "Widget'lar", icon: "widgets" },
         { id: "power", label: "Güç ve Ekran", icon: "bolt" }
     ]
 
@@ -48,6 +49,16 @@ Scope {
                 focus: true
                 Keys.onEscapePressed: Prefs.settingsOpen = false
 
+                Rectangle {
+                    x: rail.x
+                    y: rail.y + (tabs.itemAt(Math.max(0, root.pages.findIndex(q => q.id === Prefs.settingsPage)))?.y ?? 0)
+                    width: rail.width
+                    height: 48
+                    radius: 24
+                    color: Theme.secondary_container
+                    Behavior on y { NumberAnimation { duration: 340; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
+                }
+
                 Column {
                     id: rail
                     x: 16
@@ -64,6 +75,7 @@ Scope {
                     }
 
                     Repeater {
+                        id: tabs
                         model: root.pages
 
                         Rectangle {
@@ -74,8 +86,7 @@ Scope {
                             width: rail.width
                             height: 48
                             radius: 24
-                            color: current ? Theme.secondary_container
-                                : hover.containsMouse ? Theme.surface_container_high : "transparent"
+                            color: !current && hover.containsMouse ? Theme.surface_container_high : "transparent"
                             Behavior on color { ColorAnimation { duration: 120 } }
 
                             Row {
@@ -115,8 +126,19 @@ Scope {
                 Component { id: audioPage; AudioPage {} }
                 Component { id: appearancePage; AppearancePage {} }
                 Component { id: powerPage; PowerPage {} }
+                Component { id: widgetsPage; WidgetsPage {} }
 
                 Loader {
+                    id: pageLoader
+                    transform: Translate { id: rise }
+                    onLoaded: arrive.restart()
+
+                    ParallelAnimation {
+                        id: arrive
+                        NumberAnimation { target: rise; property: "y"; from: 28; to: 0; duration: 320; easing.type: Easing.OutCubic }
+                        NumberAnimation { target: pageLoader; property: "opacity"; from: 0; to: 1; duration: 240 }
+                    }
+
                     anchors {
                         left: rail.right
                         leftMargin: 20
@@ -131,6 +153,7 @@ Scope {
                         bluetooth: bluetoothPage,
                         audio: audioPage,
                         appearance: appearancePage,
+                        widgets: widgetsPage,
                         power: powerPage
                     })[Prefs.settingsPage] ?? appearancePage
                 }

@@ -148,6 +148,21 @@ Scope {
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: root.matches(field.text)
+                highlightMoveDuration: 0
+
+                // Açılışta ve her aramada simgeler sırayla yerine oturur.
+                populate: Transition {
+                    id: pop
+                    SequentialAnimation {
+                        PropertyAction { property: "opacity"; value: 0 }
+                        PropertyAction { property: "scale"; value: 0.6 }
+                        PauseAnimation { duration: Math.min(pop.ViewTransition.index, 20) * 14 }
+                        ParallelAnimation {
+                            NumberAnimation { property: "opacity"; to: 1; duration: 140 }
+                            NumberAnimation { property: "scale"; to: 1; duration: 320; easing.type: Easing.OutBack; easing.overshoot: 2 }
+                        }
+                    }
+                }
 
                 delegate: Item {
                     id: cell
@@ -160,7 +175,11 @@ Scope {
                     Rectangle {
                         anchors { fill: parent; margins: 4 }
                         radius: 24
-                        color: grid.currentIndex === cell.index ? Theme.secondary_container : "transparent"
+                        color: Theme.secondary_container
+                        opacity: grid.currentIndex === cell.index ? 1 : 0
+                        scale: grid.currentIndex === cell.index ? 1 : 0.8
+                        Behavior on opacity { NumberAnimation { duration: 140 } }
+                        Behavior on scale { NumberAnimation { duration: 240; easing.type: Easing.OutBack; easing.overshoot: 2 } }
                     }
 
                     Column {
