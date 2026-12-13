@@ -79,6 +79,9 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `fishy wallpaper <dosya\|random>` | duvar kağıdı + tema |
 | `fishy menu` | güç menüsü |
 
+`fishy wallpaper random` resimleri `~/Pictures/Wallpapers` klasöründen seçer;
+`Super+Shift+W` için oraya birkaç resim koy.
+
 Yedekler `~/.local/share/fishy-backups/YYYY-MM-DD_HH-MM-SS/` altında; en yeni 5
 tanesi tutulur. `~/.local/share/fishy-original/` döndürmeye girmez.
 
