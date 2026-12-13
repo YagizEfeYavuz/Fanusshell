@@ -226,3 +226,7 @@ Engine sahneleri, pencere stili), Güç ve Ekran. Pencere stili seçimleri
 ## Kapsam dışı
 
 Üst bar yoktur.
+
+## Lisans
+
+[MIT](LICENSE)
