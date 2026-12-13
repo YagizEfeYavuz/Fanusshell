@@ -9,7 +9,10 @@ for f in test_${1:-*}.sh; do
     case $? in
         0) pass=$((pass + 1)) ;;
         77) skipped=$((skipped + 1)) ;;
-        *) failed=$((failed + 1)) ;;
+        *)
+            echo "    KALDI: ${f#test_}"
+            failed=$((failed + 1))
+            ;;
     esac
 done
 echo

@@ -20,4 +20,10 @@ rm "$XDG_CONFIG_HOME/hypr/keyboard.lua"
 printf 'hl.config({ input = {\n        kb_layout    = "fr",\n} })\n' >"$XDG_CONFIG_HOME/hypr/input.lua"
 "$REPO/scripts/install.sh" </dev/null >/dev/null
 [[ $(layout) == "fr " ]] || fail "eski düzen korunmadı: $(layout)"
+
+# localectl çalışmıyorsa (systemd yok) kurulum yarıda kesilmez.
+rm -- "$XDG_CONFIG_HOME/hypr/keyboard.lua" "$XDG_CONFIG_HOME/hypr/input.lua"
+fake localectl 'exit 1'
+"$REPO/scripts/install.sh" </dev/null >/dev/null 2>&1 || fail "localectl yokken kurulum başarısız"
+[[ $(layout) == "tr " ]] || fail "varsayılan düzen yok: $(layout)"
 finish

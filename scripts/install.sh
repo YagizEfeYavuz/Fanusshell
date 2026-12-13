@@ -21,8 +21,10 @@ choose_keyboard() {
         KB_VARIANT="$(sed -nE 's/^[[:space:]]*kb_variant[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/p' "$input" | head -n1)"
     fi
     if [[ -z $KB_LAYOUT ]] && command -v localectl >/dev/null; then
-        KB_LAYOUT="$(localectl status 2>/dev/null | sed -nE 's/^[[:space:]]*X11 Layout:[[:space:]]*//p')"
-        KB_VARIANT="$(localectl status 2>/dev/null | sed -nE 's/^[[:space:]]*X11 Variant:[[:space:]]*//p')"
+        local system
+        system="$(localectl status 2>/dev/null || true)"
+        KB_LAYOUT="$(sed -nE 's/^[[:space:]]*X11 Layout:[[:space:]]*//p' <<<"$system")"
+        KB_VARIANT="$(sed -nE 's/^[[:space:]]*X11 Variant:[[:space:]]*//p' <<<"$system")"
     fi
     # Değerler Lua koduna yazılır: yalnızca güvenli karakterler.
     [[ $KB_LAYOUT =~ $layouts ]] || KB_LAYOUT=tr KB_VARIANT=""
@@ -95,6 +97,9 @@ fi
 if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     echo "$(t "==> Hyprland yeniden yükleniyor" "==> Reloading Hyprland")"
     hyprctl reload >/dev/null
+    # Çalışan kabuk dosyalar kopyalanırken yarım hali yüklemiş olabilir
+    # ("X is not a type"); her şey yerindeyken bir kez daha yüklesin.
+    touch "$CONFIG_HOME/quickshell/fanusshell/shell.qml"
     qs -c fanusshell -n -d >/dev/null 2>&1 || true
 fi
 
