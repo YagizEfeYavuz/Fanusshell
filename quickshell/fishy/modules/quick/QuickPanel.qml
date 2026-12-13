@@ -380,21 +380,32 @@ Scope {
                         id: notes
                         width: parent.width
                         height: Math.min(contentHeight, 150)
-                        visible: count > 0
+                        // Son kart silinirken liste hemen gizlenirse kayma görünmüyor.
+                        visible: height > 0.5
                         clip: true
                         spacing: 6
                         boundsBehavior: Flickable.StopAtBounds
                         // ScriptModel: biri silinince diğerleri yeniden yaratılmaz, kayar.
                         model: ScriptModel { values: Notifs.list.slice().reverse() }
-                        Behavior on height { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+                        Behavior on height {
+                            SequentialAnimation {
+                                PauseAnimation { duration: notes.count === 0 ? 260 : 0 }
+                                NumberAnimation { duration: 240; easing.type: Easing.OutCubic }
+                            }
+                        }
+                        remove: Transition {
+                            NumberAnimation { property: "x"; to: notes.width; duration: 260; easing.type: Easing.InCubic }
+                            NumberAnimation { property: "opacity"; to: 0; duration: 260 }
+                        }
                         displaced: Transition {
                             NumberAnimation { property: "y"; duration: 220; easing.type: Easing.OutCubic }
+                            NumberAnimation { property: "opacity"; to: 1; duration: 160 }
                         }
 
                         delegate: NotificationCard {
                             required property var modelData
                             notification: modelData
-                            width: ListView.view.width
+                            width: notes.width
                             onActivated: modelData.dismiss()
                         }
                     }

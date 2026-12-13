@@ -1,5 +1,6 @@
 // Tek bildirim; balonda ve hızlı ayarlar listesinde aynı kart kullanılır.
 import QtQuick
+import Quickshell
 import qs.theme
 
 Item {
@@ -23,6 +24,12 @@ Item {
     }
 
     height: face.height * squash
+
+    // Kapatılan bildirim, kart kayıp gidene kadar silinmesin; yoksa yazılar boşalıyor.
+    RetainableLock {
+        object: card.notification
+        locked: true
+    }
 
     SequentialAnimation {
         id: out
