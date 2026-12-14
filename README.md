@@ -242,7 +242,8 @@ Shut down, restart and log out ask for a second press.
 
 - **Quick settings:** push the pointer into the bottom right corner or press `Super+A`.
   Wi-Fi, Bluetooth, keep awake, do not disturb, volume, brightness, media and notifications.
-  Click or swipe a notification to remove it.
+  Click or swipe a notification to remove it. The battery level is shown next to the date,
+  and the button beside the volume slider picks the sound output (speaker, headphones).
   **Running in background** lists the apps that have a tray icon: left click opens one,
   right click shows its menu (quit and so on). An app that was already running when the
   shell started may need a restart to appear.

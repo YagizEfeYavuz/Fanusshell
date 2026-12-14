@@ -229,6 +229,8 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 
 - **Hızlı ayarlar:** imleci sağ alt köşeye götür ya da `Super+A`. Wi-Fi,
   Bluetooth, uyanık tut, rahatsız etme, ses, parlaklık, medya ve bildirimler.
+  Pil yüzdesi tarihin yanında durur; ses kaydırıcısının yanındaki düğme ses çıkışını
+  (hoparlör, kulaklık) seçer.
   **Arka planda** bölümü tepsi simgesi olan uygulamaları gösterir: sol tık açar,
   sağ tık menüsünü (Çıkış vb.) getirir. Kabuk başladığında zaten açık olan bir
   uygulama, görünmesi için yeniden başlatılmayı isteyebilir.

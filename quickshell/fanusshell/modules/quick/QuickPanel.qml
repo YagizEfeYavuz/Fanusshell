@@ -8,7 +8,6 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Networking
 import Quickshell.Bluetooth
-import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import qs.theme
 import qs.services
@@ -24,6 +23,7 @@ Scope {
         Prefs.panelVisible = open;
         if (!open) {
             tray.reset();
+            volume.open = false;
             scroller.contentY = 0;
         }
         // Terminalden ya da kısayolla değişmiş olabilir.
@@ -168,11 +168,18 @@ Scope {
                                 color: Theme.on_surface
                             }
 
-                            Text {
+                            Row {
                                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                                text: clock.date.toLocaleDateString(I18n.locale, I18n.dayFormat)
-                                font.pixelSize: 13
-                                color: Theme.on_surface_variant
+                                spacing: 10
+
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: clock.date.toLocaleDateString(I18n.locale, I18n.dayFormat)
+                                    font.pixelSize: 13
+                                    color: Theme.on_surface_variant
+                                }
+
+                                BatteryStatus { anchors.verticalCenter: parent.verticalCenter }
                             }
                         }
 
@@ -263,15 +270,9 @@ Scope {
                             }
                         }
 
-                        PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
-
-                        MSlider {
-                            readonly property var sink: Pipewire.defaultAudioSink
-                            label: I18n.t("Ses", "Volume")
-                            icon: sink?.audio?.muted ? "volume_off" : value < 0.01 ? "volume_mute"
-                                : value < 0.5 ? "volume_down" : "volume_up"
-                            value: sink?.audio?.volume ?? 0
-                            onMoved: v => { if (sink?.audio) sink.audio.volume = v; }
+                        VolumeControl {
+                            id: volume
+                            width: parent.width
                         }
 
                         MSlider {
