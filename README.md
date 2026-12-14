@@ -84,6 +84,9 @@ Then:
    clipboard history, night light) start.
 2. Pick a wallpaper; the colours come from it: `~/.local/bin/fanusshell wallpaper <picture>`
 3. To type just `fanusshell`, `~/.local/bin` must be in your `PATH`.
+4. Apps with a tray icon (Discord, Steam and the like) are listed in quick settings
+   (`Super+A`) under **Running in background**. No extra package is needed. Do not run
+   another tray or bar that would take the icons.
 
 **Keyboard layout:** the first install keeps the layout already in your `input.lua`, or takes
 the system's (`localectl`), and asks you to confirm when run in a terminal. It is stored in
@@ -98,6 +101,9 @@ git -C ~/Fanusshell pull
 ```bash
 ~/Fanusshell/scripts/install.sh
 ```
+
+The running shell reloads by itself. If a background app is missing from quick settings
+afterwards, quit it and start it again.
 
 **Go back** to how it was before Fanusshell:
 
@@ -237,6 +243,9 @@ Shut down, restart and log out ask for a second press.
 - **Quick settings:** push the pointer into the bottom right corner or press `Super+A`.
   Wi-Fi, Bluetooth, keep awake, do not disturb, volume, brightness, media and notifications.
   Click or swipe a notification to remove it.
+  **Running in background** lists the apps that have a tray icon: left click opens one,
+  right click shows its menu (quit and so on). An app that was already running when the
+  shell started may need a restart to appear.
 - **Dock:** move the pointer to the middle of the bottom edge; always visible on an empty
   workspace. Pin apps in `Super+I` → **Dock** (up to 14, stored in `~/.config/fanusshell/dock.json`).
 - **Launcher:** `Super+Space` or the first dock button. Type, then `Enter`.
@@ -265,7 +274,8 @@ tests/run.sh
 ```
 
 They run in a temporary home folder with fake system commands and open nothing on screen.
-GitHub runs them, plus shellcheck, on every push and pull request.
+GitHub runs them, plus shellcheck, on every push and pull request. The background apps
+test also needs `dbus` and `python-gobject`, and is skipped without them.
 
 ## Desktop widgets
 

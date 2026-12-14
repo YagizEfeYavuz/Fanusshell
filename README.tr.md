@@ -84,6 +84,9 @@ Sonra:
    **oturumu kapatıp Hyprland'e yeniden gir**.
 2. Bir duvar kağıdı seç; renkler ondan üretilir: `~/.local/bin/fanusshell wallpaper <resim>`
 3. Yalnızca `fanusshell` yazabilmek için `~/.local/bin` klasörü `PATH` içinde olmalı.
+4. Tepsi simgesi olan uygulamalar (Discord, Steam gibi) hızlı ayarlarda (`Super+A`)
+   **Arka planda** başlığı altında listelenir. Ek paket gerekmez. Simgeleri alacak
+   başka bir tepsi ya da bar çalıştırma.
 
 **Klavye düzeni:** ilk kurulum `input.lua`'nda yazan düzeni korur, yoksa sistemin düzenini
 (`localectl`) alır; terminalden çalıştırınca onaylamanı ister. `~/.config/hypr/keyboard.lua`
@@ -98,6 +101,9 @@ git -C ~/Fanusshell pull
 ```bash
 ~/Fanusshell/scripts/install.sh
 ```
+
+Çalışan kabuk kendini yeniden yükler. Sonrasında bir arka plan uygulaması hızlı
+ayarlarda görünmüyorsa uygulamadan çıkıp yeniden başlat.
 
 **Fanusshell'den önceki hale dönmek için:**
 
@@ -223,6 +229,9 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 
 - **Hızlı ayarlar:** imleci sağ alt köşeye götür ya da `Super+A`. Wi-Fi,
   Bluetooth, uyanık tut, rahatsız etme, ses, parlaklık, medya ve bildirimler.
+  **Arka planda** bölümü tepsi simgesi olan uygulamaları gösterir: sol tık açar,
+  sağ tık menüsünü (Çıkış vb.) getirir. Kabuk başladığında zaten açık olan bir
+  uygulama, görünmesi için yeniden başlatılmayı isteyebilir.
 - **Dock:** imleci alt kenarın ortasına götür; boş çalışma alanında hep görünür.
 - **Başlatıcı:** `Super+Space` ya da dock'taki ilk düğme. Yaz, `Enter`.
 - **Widget'lar:** masaüstünde durur, pencerelerin altında kalır (aşağıya bak).
@@ -267,7 +276,8 @@ tests/run.sh
 ```
 
 Geçici bir ev klasöründe sahte sistem komutlarıyla çalışır, ekranda bir şey açmaz.
-GitHub her push ve pull request'te bunları ve shellcheck'i çalıştırır.
+GitHub her push ve pull request'te bunları ve shellcheck'i çalıştırır. Arka plan
+uygulamaları testi ayrıca `dbus` ve `python-gobject` ister; yoksa atlanır.
 
 ## Masaüstü widget'ları
 
