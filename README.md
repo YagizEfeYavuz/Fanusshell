@@ -7,7 +7,7 @@ interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in Eng
 
 ## Requirements
 
-- Arch Linux or a distribution based on it. Tested on CachyOS.
+- Arch Linux or a distribution based on it. Tested on CachyOS. For Fedora, Ubuntu and others see [docs/install-other-distros.md](docs/install-other-distros.md) (untested).
 - Hyprland >= 0.55 (Lua config). Tested with 0.57.2.
 
 ## Install

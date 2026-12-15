@@ -7,7 +7,7 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Gereksinimler
 
-- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi.
+- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi. Fedora, Ubuntu ve diğerleri için [docs/install-other-distros.tr.md](docs/install-other-distros.tr.md) (denenmedi).
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
 
 ## Kurulum
@@ -306,7 +306,7 @@ zaman çizgisi, zamanlayıcı, not, ses ve ışık, hızlı anahtarlar, uygulama
 Dock'ta imlecin altındaki simgeler dalga halinde büyür, adı görünür; açılan uygulamanın
 simgesi penceresi gelene kadar zıplar.
 
-Bildirimi tıklayarak ya da yana çekerek silebilirsin.
+Bildirimi yana çekerek silebilirsin; karta tıklamak varsayılan eylemini çalıştırır.
 
 ## Görev görünümü ve kısayol rehberi
 
