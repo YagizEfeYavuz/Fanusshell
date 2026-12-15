@@ -180,6 +180,7 @@ subfolders, `fanusshell` included.
 | Command | What it does |
 |---|---|
 | `fanusshell install` | repo → `~/.config` (checks and backs up first) |
+| `fanusshell update [check]` | update to the latest GitHub release (or just check for one) |
 | `fanusshell sync` | `~/.config` → repo |
 | `fanusshell backup --list` | list backups |
 | `fanusshell restore` | go back to the latest backup |
@@ -314,9 +315,15 @@ colours change.
 ## Settings window
 
 `Super+I` or the quick settings panel. Pages: Network, Bluetooth, Sound, Appearance
-(Wallpaper Engine scenes, colour and window style), Widgets, Dock, Power and display.
+(Wallpaper Engine scenes, colour and window style), Widgets, Dock, Power and display, About.
 Window style choices are written to `~/.config/hypr/look.lua`; delete it to get the
 defaults back.
+
+**Updating:** Settings > About shows the version (the `VERSION` file) and checks GitHub for the latest
+published release. The Update button (or `fanusshell update`) fast-forwards your clone to that release and
+runs the installer, which checks the config and backs up first; `fanusshell restore` goes back. It stops
+without changing anything if the clone has uncommitted changes or commits of its own. Only releases are
+installed, never unreleased commits on `main`.
 
 ## Login screen (SDDM)
 

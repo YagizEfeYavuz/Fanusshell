@@ -1,6 +1,6 @@
 // Fanusshell ayarlar penceresi.
 //   qs ipc -c fanusshell call settings toggle
-//   qs ipc -c fanusshell call settings page network|bluetooth|audio|appearance|widgets|dock|power
+//   qs ipc -c fanusshell call settings page network|bluetooth|audio|appearance|widgets|dock|power|about
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -17,7 +17,8 @@ Scope {
         { id: "appearance", label: I18n.t("Görünüm", "Appearance"), icon: "palette" },
         { id: "widgets", label: I18n.t("Widget'lar", "Widgets"), icon: "widgets" },
         { id: "dock", label: "Dock", icon: "dock_to_bottom" },
-        { id: "power", label: I18n.t("Güç ve Ekran", "Power and display"), icon: "bolt" }
+        { id: "power", label: I18n.t("Güç ve Ekran", "Power and display"), icon: "bolt" },
+        { id: "about", label: I18n.t("Hakkında", "About"), icon: "info" }
     ]
 
     IpcHandler {
@@ -131,6 +132,7 @@ Scope {
                 Component { id: powerPage; PowerPage {} }
                 Component { id: widgetsPage; WidgetsPage {} }
                 Component { id: dockPage; DockPage {} }
+                Component { id: aboutPage; AboutPage {} }
 
                 Loader {
                     id: pageLoader
@@ -159,7 +161,8 @@ Scope {
                         appearance: appearancePage,
                         widgets: widgetsPage,
                         dock: dockPage,
-                        power: powerPage
+                        power: powerPage,
+                        about: aboutPage
                     })[Prefs.settingsPage] ?? appearancePage
                 }
             }

@@ -168,6 +168,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | Komut | İş |
 |---|---|
 | `fanusshell install` | repo → `~/.config` (önce doğrular ve yedekler) |
+| `fanusshell update [check]` | GitHub'daki en son release'e güncelle (ya da yalnızca yeni sürüm var mı bak) |
 | `fanusshell sync` | `~/.config` → repo |
 | `fanusshell backup --list` | yedekleri listele |
 | `fanusshell restore` | en son yedeğe dön |
@@ -362,8 +363,14 @@ Balık kapüşonlu Fanusshell maskotu bu repo için çizilmiş özgün bir karak
 ## Ayarlar penceresi
 
 `Super+I` veya hızlı ayarlar paneli. Sayfalar: Ağ, Bluetooth, Ses, Görünüm (Wallpaper
-Engine sahneleri, renk ve pencere stili), Widget'lar, Dock, Güç ve Ekran. Pencere stili seçimleri
+Engine sahneleri, renk ve pencere stili), Widget'lar, Dock, Güç ve Ekran, Hakkında. Pencere stili seçimleri
 `~/.config/hypr/look.lua` dosyasına yazılır; silersen varsayılanlara dönülür.
+
+**Güncelleme:** Ayarlar > Hakkında sayfası sürümü (`VERSION` dosyası) gösterir ve GitHub'da yayımlanmış
+en son release'i denetler. Güncelle düğmesi (ya da `fanusshell update`) klonunu o release'e ileri sarar ve
+kurucuyu çalıştırır; kurucu önce config'i doğrular ve yedekler, `fanusshell restore` ile geri dönülür.
+Klonda kaydedilmemiş değişiklik ya da sana ait commit varsa hiçbir şey değiştirmeden durur. Yalnızca
+release'ler kurulur, `main`'deki yayımlanmamış commit'ler asla.
 
 ## Kapsam dışı
 

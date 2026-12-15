@@ -12,7 +12,7 @@ jobs:
     container: archlinux:latest
     steps:
       - name: Install packages
-        run: pacman -Syu --noconfirm git lua jq rsync procps-ng shellcheck quickshell dbus python-gobject
+        run: pacman -Syu --noconfirm git curl lua jq rsync procps-ng shellcheck quickshell dbus python-gobject
       - uses: actions/checkout@v4
       - name: Shellcheck
         run: shellcheck -s bash -S error scripts/*.sh scripts/fanusshell tests/*.sh
