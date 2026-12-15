@@ -243,6 +243,12 @@ Kapat, yeniden başlat ve oturumu kapat ikinci kez onay ister.
 
 Bildirimleri kabuk kendisi gösterir; yanında `mako`/`dunst` çalıştırma.
 
+Bildirim kartında uygulama simgesi (yoksa baş harfi), ne kadar önce geldiği ve kalan süreyi
+gösteren bir çubuk var; fare kartın üstündeyken süre durur. Karta tıklamak uygulamanın varsayılan
+eylemini çalıştırır (örneğin indirilen dosyayı açar) ve kartı kapatır; ✕ hiçbir şey yapmadan
+kapatır. Kritik bildirimler kırmızıdır ve sen kapatana kadar kalır. Kendi betiklerinde
+`notify-send -i glyph:battery_alert` ile Material Symbols simgesi kullanabilirsin.
+
 ## Dil
 
 Arayüz sistem diline bakar: `tr_*` ise Türkçe, değilse İngilizce. Elle seçmek için:

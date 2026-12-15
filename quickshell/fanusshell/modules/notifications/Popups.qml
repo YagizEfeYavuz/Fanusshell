@@ -77,13 +77,11 @@ PanelWindow {
                 duration: 420; easing.type: Easing.OutBack; easing.overshoot: 0.9
             }
 
-            Timer {
-                running: toast.modelData.urgency !== NotificationUrgency.Critical
-                // Fanusshell kendi süresini verebilir (kayıt başlamadan kaybolan uyarı).
-                interval: toast.modelData.appName === "Fanusshell" && toast.modelData.expireTimeout > 0
-                    ? toast.modelData.expireTimeout : 6000
-                onTriggered: Notifs.hidePopup(toast.modelData)
-            }
+            // Fanusshell kendi süresini verebilir (kayıt başlamadan kaybolan uyarı).
+            // Kritik bildirimde kart saymaz; kendiliğinden kapanmaz.
+            lifetime: modelData.appName === "Fanusshell" && modelData.expireTimeout > 0
+                ? modelData.expireTimeout : 6000
+            onExpired: Notifs.hidePopup(modelData)
         }
     }
 }

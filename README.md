@@ -242,7 +242,7 @@ Shut down, restart and log out ask for a second press.
 
 - **Quick settings:** push the pointer into the bottom right corner or press `Super+A`.
   Wi-Fi, Bluetooth, keep awake, do not disturb, volume, brightness, media and notifications.
-  Click or swipe a notification to remove it. The battery level is shown next to the date,
+  Swipe a notification to remove it. The battery level is shown next to the date,
   and the button beside the volume slider picks the sound output (speaker, headphones).
   **Running in background** lists the apps that have a tray icon: left click opens one,
   right click shows its menu (quit and so on). An app that was already running when the
@@ -257,6 +257,12 @@ Shut down, restart and log out ask for a second press.
 - **Indicator:** appears on the right edge when volume or brightness changes.
 
 The shell shows notifications itself; do not run `mako` or `dunst` next to it.
+
+A notification card shows the app icon (or its first letter), how long ago it arrived and a bar
+with the time left, which stops while the pointer is over the card. Clicking the card runs the
+app's default action (for example opening a download) and closes it; the ✕ closes it without
+doing anything. Critical notifications are red and stay until you close them. Scripts of your own
+can use a Material Symbols icon with `notify-send -i glyph:battery_alert`.
 
 ## Night light, screenshots and recording
 

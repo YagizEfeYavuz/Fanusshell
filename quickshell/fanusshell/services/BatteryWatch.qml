@@ -30,7 +30,7 @@ Scope {
         if (step <= warned)
             return;
         warned = step;
-        Quickshell.execDetached(["notify-send", "-a", "Fanusshell", "-u", step === 2 ? "critical" : "normal",
+        Quickshell.execDetached(["notify-send", "-a", "Fanusshell", "-i", "glyph:battery_alert", "-u", step === 2 ? "critical" : "normal",
             step === 2 ? I18n.t("Pil bitmek üzere", "Battery almost empty") : I18n.t("Pil azaldı", "Battery low"),
             I18n.percent(Math.round(level * 100)) + I18n.t(" kaldı. Şarja tak.", " left. Plug in the charger.")]);
     }
