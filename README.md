@@ -325,6 +325,9 @@ colours change.
 Window style choices are written to `~/.config/hypr/look.lua`; delete it to get the
 defaults back.
 
+**About:** Settings > About lists this computer's model, name, processor, memory, graphics card and system
+(`fanusshell sysinfo` prints the same as JSON; rows the machine does not report are hidden).
+
 **Updating:** Settings > About shows the version (the `VERSION` file) and checks GitHub for the latest
 published release. The Update button (or `fanusshell update`) fast-forwards your clone to that release and
 runs the installer, which checks the config and backs up first; `fanusshell restore` goes back. It stops

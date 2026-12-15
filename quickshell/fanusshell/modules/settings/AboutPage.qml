@@ -15,6 +15,7 @@ Page {
     // idle | checking | available | current | offline | updating | done | failed
     property string phase: "idle"
     property string message: ""
+    property var info: ({}) // fanusshell sysinfo: host, model, cpu, cores, memory, gpu, os, kernel
 
     readonly property bool busy: phase === "checking" || phase === "updating"
 
@@ -36,6 +37,20 @@ Page {
         command: [page.fanusshell, "update", "version"]
         running: true
         stdout: StdioCollector { onStreamFinished: page.version = text.trim() }
+    }
+
+    Process {
+        command: [page.fanusshell, "sysinfo"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    page.info = JSON.parse(text);
+                } catch (e) {
+                    page.info = ({});
+                }
+            }
+        }
     }
 
     Process {
@@ -71,6 +86,47 @@ Page {
             icon: "info"
             title: "Fanusshell"
             subtitle: page.version !== "" ? I18n.t("Sürüm ", "Version ") + page.version : ""
+        }
+    }
+
+    // Bu bilgisayar: boş olan satırlar gizlenir (ör. DMI vermeyen sanal makine).
+    Card {
+        SettingRow {
+            visible: (page.info.model ?? "") !== ""
+            icon: "laptop_mac"
+            title: page.info.model ?? ""
+            subtitle: I18n.t("Model", "Model")
+        }
+        SettingRow {
+            visible: (page.info.host ?? "") !== ""
+            icon: "badge"
+            title: page.info.host ?? ""
+            subtitle: I18n.t("Bilgisayar adı", "Computer name")
+        }
+        SettingRow {
+            visible: (page.info.cpu ?? "") !== ""
+            icon: "memory"
+            title: page.info.cpu ?? ""
+            subtitle: I18n.t("İşlemci", "Processor") + ((page.info.cores ?? 0) > 0
+                ? " · " + page.info.cores + I18n.t(" iş parçacığı", " threads") : "")
+        }
+        SettingRow {
+            visible: (page.info.memory ?? "") !== ""
+            icon: "memory_alt"
+            title: page.info.memory ?? ""
+            subtitle: I18n.t("Bellek", "Memory")
+        }
+        SettingRow {
+            visible: (page.info.gpu ?? "") !== ""
+            icon: "developer_board"
+            title: page.info.gpu ?? ""
+            subtitle: I18n.t("Ekran kartı", "Graphics")
+        }
+        SettingRow {
+            visible: (page.info.os ?? "") !== ""
+            icon: "terminal"
+            title: page.info.os ?? ""
+            subtitle: (page.info.kernel ?? "") !== "" ? "Linux " + page.info.kernel : ""
         }
     }
 

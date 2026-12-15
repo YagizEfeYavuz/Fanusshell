@@ -7,13 +7,14 @@ HERE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 cmd="${1:-help}"
 shift || true
 case "$cmd" in
-    install | update | sync | backup | restore | wallpaper | look | sddm | lock | lang | suspend | night) exec "$HERE/$cmd.sh" "$@" ;;
+    install | update | sysinfo | sync | backup | restore | wallpaper | look | sddm | lock | lang | suspend | night) exec "$HERE/$cmd.sh" "$@" ;;
     shot | record) exec "$HERE/capture.sh" "$cmd" "$@" ;;
     menu) exec qs ipc -c fanusshell call powermenu toggle ;;
     *)
         if [[ $(fanusshell_lang) == tr ]]; then cat <<'EOF'
 fanusshell install                       repo -> ~/.config (önce yedekler)
 fanusshell update [check]                en son release'e güncelle / yeni sürüm var mı bak
+fanusshell sysinfo                       bilgisayar adı, modeli, işlemci, bellek (JSON)
 fanusshell sync                          ~/.config -> repo
 fanusshell backup [--list]               yedek al / listele
 fanusshell restore [tarih|original]      yedeğe dön (argümansız: en son)
@@ -28,6 +29,7 @@ EOF
         else cat <<'EOF'
 fanusshell install                       repo -> ~/.config (backs up first)
 fanusshell update [check]                update to the latest release / check for one
+fanusshell sysinfo                       computer name, model, CPU, memory (JSON)
 fanusshell sync                          ~/.config -> repo
 fanusshell backup [--list]               make / list backups
 fanusshell restore [date|original]       go back to a backup (default: latest)

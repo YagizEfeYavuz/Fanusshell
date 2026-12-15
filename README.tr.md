@@ -369,6 +369,9 @@ Balık kapüşonlu Fanusshell maskotu bu repo için çizilmiş özgün bir karak
 Engine sahneleri, renk ve pencere stili), Widget'lar, Dock, Güç ve Ekran, Hakkında. Pencere stili seçimleri
 `~/.config/hypr/look.lua` dosyasına yazılır; silersen varsayılanlara dönülür.
 
+**Hakkında:** Ayarlar > Hakkında bu bilgisayarın modelini, adını, işlemcisini, belleğini, ekran kartını ve
+sistemini listeler (`fanusshell sysinfo` aynısını JSON olarak basar; makinenin bildirmediği satırlar gizlenir).
+
 **Güncelleme:** Ayarlar > Hakkında sayfası sürümü (`VERSION` dosyası) gösterir ve GitHub'da yayımlanmış
 en son release'i denetler. Güncelle düğmesi (ya da `fanusshell update`) klonunu o release'e ileri sarar ve
 kurucuyu çalıştırır; kurucu önce config'i doğrular ve yedekler, `fanusshell restore` ile geri dönülür.

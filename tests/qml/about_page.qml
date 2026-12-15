@@ -11,6 +11,8 @@ ShellRoot {
         interval: 400; running: true
         onTriggered: {
             T.check(page.version === "1.5" && page.phase === "idle", "açılışta sürüm: " + page.version + " / " + page.phase);
+            T.check(page.info.model === "ASUS ROG" && page.info.host === "zephyrus" && page.info.cores === 16,
+                "cihaz bilgisi: " + JSON.stringify(page.info));
             page.update(); // denetlenmeden güncellenmez
             T.check(page.phase === "idle", "denetim olmadan güncelleme başlamaz");
             page.check();
