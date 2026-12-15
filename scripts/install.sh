@@ -85,6 +85,8 @@ echo "$(t "==> Dosyalar kopyalanıyor" "==> Copying files")"
 mkdir -p "$CONFIG_HOME/quickshell/fanusshell" "$STATE" "$HOME/.local/bin"
 rsync -a --delete --delay-updates "$REPO/quickshell/fanusshell/" "$CONFIG_HOME/quickshell/fanusshell/"
 [[ -e $STATE/colors.json ]] || cp -- "$REPO/hypr/colors.json" "$STATE/colors.json"
+mkdir -p "$DATA_HOME/fanusshell/wallpapers"
+rsync -a --include='*.jpg' --include='*.png' --exclude='*' "$REPO/wallpapers/" "$DATA_HOME/fanusshell/wallpapers/"
 ln -sfn -- "$REPO/scripts/fanusshell" "$HOME/.local/bin/fanusshell"
 deploy_hypr "$CONFIG_HOME/hypr"
 "$REPO/scripts/lang.sh" sync

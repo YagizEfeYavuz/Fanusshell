@@ -82,7 +82,10 @@ Sonra:
 
 1. Arka plan programları (boşta kilit, pano geçmişi, gece ışığı) başlasın diye bir kez
    **oturumu kapatıp Hyprland'e yeniden gir**.
-2. Bir duvar kağıdı seç; renkler ondan üretilir: `~/.local/bin/fanusshell wallpaper <resim>`
+2. İlk girişte hazır bir duvar kağıdı (`wallpapers/default.jpg`, `wallpapers/make_default.py` ile çizildi)
+   kurulur ve renkler ondan üretilir. Kendi resmini kullanmak için Ayarlar > Görünüm'den seç ya da
+   `~/.local/bin/fanusshell wallpaper <resim>` çalıştır; senin seçimin (ya da `~/.config/background.png`)
+   hazır olanın önüne geçer.
 3. Yalnızca `fanusshell` yazabilmek için `~/.local/bin` klasörü `PATH` içinde olmalı.
 4. Tepsi simgesi olan uygulamalar (Discord, Steam gibi) hızlı ayarlarda (`Super+A`)
    **Arka planda** başlığı altında listelenir. Ek paket gerekmez. Simgeleri alacak

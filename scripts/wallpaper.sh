@@ -14,6 +14,8 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/fanusshell"
 CURRENT="$STATE/current-wallpaper"
 WPE_STATE="$STATE/wpe-id" # varsa duvar kağıdını Wallpaper Engine çiziyor
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
+# install.sh'in kopyaladığı hazır duvar kağıtları; ilk kurulumda varsayılan.
+BUNDLED="${XDG_DATA_HOME:-$HOME/.local/share}/fanusshell/wallpapers"
 mkdir -p "$STATE"
 
 die() {
@@ -86,7 +88,7 @@ list() { # ayarlar penceresi için: kullanılabilir duvar kağıtları (JSON)
                 '{kind: "wpe", id: $id, title: (.title // $id), preview: $preview, current: ($id == $cur)}' \
                 "$d/project.json"
         done
-        for f in "$HOME"/.config/background.png "$HOME"/Pictures/Wallpapers/*.{png,jpg,jpeg,webp}; do
+        for f in "$HOME"/.config/background.png "$BUNDLED"/*.{png,jpg,jpeg,webp} "$HOME"/Pictures/Wallpapers/*.{png,jpg,jpeg,webp}; do
             [[ -f $f ]] || continue
             jq -cn --arg path "$f" --arg cur "$cur_img" --arg real "$(readlink -f -- "$f")" \
                 '{kind: "image", path: $path, title: ($path | split("/") | last), preview: $path, current: ($real == $cur)}'
@@ -135,6 +137,8 @@ case "${1:-}" in
             img="$(readlink -f -- "$CURRENT")"
         elif [[ -f $HOME/.config/background.png ]]; then
             img="$HOME/.config/background.png"
+        elif [[ -f $BUNDLED/default.jpg ]]; then
+            img="$BUNDLED/default.jpg" # hiç duvar kağıdı seçilmemiş: hazır olan
         else
             exit 0
         fi

@@ -77,12 +77,18 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ```
 
 The installer checks the config and backs up your current one before copying anything.
+It also copies a ready-made wallpaper (`wallpapers/default.jpg`, drawn by `wallpapers/make_default.py`)
+to `~/.local/share/fanusshell/wallpapers/`. It is used, and the colours are made from it, only until you
+pick your own in Settings > Appearance; your own choice or `~/.config/background.png` always wins.
 
 Then:
 
 1. **Log out and log back into Hyprland** once, so the background programs (idle lock,
    clipboard history, night light) start.
-2. Pick a wallpaper; the colours come from it: `~/.local/bin/fanusshell wallpaper <picture>`
+2. A ready-made wallpaper (`wallpapers/default.jpg`, drawn by `wallpapers/make_default.py`) is
+   set on the first login and the colours come from it. To use your own, pick one in Settings >
+   Appearance or run `~/.local/bin/fanusshell wallpaper <picture>`; your choice (or
+   `~/.config/background.png`) always wins over the ready-made one.
 3. To type just `fanusshell`, `~/.local/bin` must be in your `PATH`.
 4. Apps with a tray icon (Discord, Steam and the like) are listed in quick settings
    (`Super+A`) under **Running in background**. No extra package is needed. Do not run
