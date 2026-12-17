@@ -174,7 +174,9 @@ set_with_swww() { # $1 = istemci adı: awww veya swww
 
 if [[ -n $wpe ]]; then
     # Wallpaper Engine çiziyor: başka duvar kağıdı programı çalışmasın.
-    command -v awww >/dev/null && awww kill >/dev/null 2>&1 || true
+    for w in awww swww; do
+        if command -v "$w" >/dev/null; then "$w" kill >/dev/null 2>&1 || true; fi
+    done
     pkill -x hyprpaper 2>/dev/null || true
     printf '%s\n' "$wpe" >"$WPE_STATE"
     start_wpe "$wpe"

@@ -145,7 +145,9 @@ fi
 
 missing=()
 for pkg in matugen awww hypridle; do
-    command -v "$pkg" >/dev/null || missing+=("$pkg")
+    command -v "$pkg" >/dev/null && continue
+    [[ $pkg == awww ]] && command -v swww >/dev/null && continue # swww = awww'nin eski adı
+    missing+=("$pkg")
 done
 if ((${#missing[@]})); then
     echo

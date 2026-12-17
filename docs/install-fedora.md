@@ -27,7 +27,7 @@ It asks for your `sudo` password when it needs it.
 | rsync, jq, git, kitty, firefox, nautilus, grim, slurp, wl-clipboard, wf-recorder, brightnessctl, playerctl, wireplumber, libnotify, NetworkManager, bluez, upower, power-profiles-daemon, polkit, gnome-keyring, sddm, Qt image formats | `dnf` |
 | cliphist | `dnf`, from the COPR `alternateved/cliphist` |
 | matugen | `cargo install` (the installer first installs `cargo`) |
-| awww | built from source with `cargo` (upstream: codeberg.org/LGFae/awww) |
+| awww (or its old name swww) | `dnf` if packaged; otherwise built from source with `cargo` (awww from codeberg.org/LGFae/awww, swww from github.com/LGFae/swww if that fails). Either one works |
 | Material Symbols Rounded, Rubik | downloaded to `~/.local/share/fonts/fanusshell/` |
 | **starship** (required) | the official release, downloaded and checked against its SHA-256 sum, placed in `~/.local/bin` |
 

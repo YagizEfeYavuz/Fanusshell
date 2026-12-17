@@ -8,6 +8,7 @@
 #   deps.sh hint <paket>…  "şunu kur" komutunu yaz (hata mesajları için)
 #
 # Ortam: FANUSSHELL_OS_RELEASE (os-release yolu), FANUSSHELL_DRY_RUN=1 (komutları çalıştırmadan yaz),
+#        FANUSSHELL_DRY_FAIL (deneme kipinde, eşleşen komut başarısız olur),
 #        FANUSSHELL_COPR_HYPRLAND / FANUSSHELL_COPR_QUICKSHELL (Fedora COPR depoları),
 #        FANUSSHELL_UBUNTU_PPA (Ubuntu'da eklenecek isteğe bağlı PPA, örn. ppa:kullanici/depo).
 set -euo pipefail
@@ -28,8 +29,14 @@ die() {
     exit 1
 }
 warn() { echo "$(t "Uyarı:" "Warning:") $*" >&2; }
+# Deneme kipinde FANUSSHELL_DRY_FAIL (regex) ile eşleşen komut başarısız sayılır: yedek yolları test edilir.
 run() {
-    if [[ -n $DRY ]]; then echo "+ $*"; else "$@"; fi
+    if [[ -n $DRY ]]; then
+        echo "+ $*"
+        [[ -z ${FANUSSHELL_DRY_FAIL:-} || ! "$*" =~ $FANUSSHELL_DRY_FAIL ]]
+    else
+        "$@"
+    fi
 }
 priv() {
     if ((EUID == 0)); then run "$@"; else run sudo "$@"; fi
@@ -213,14 +220,34 @@ ensure_matugen() {
     run cargo install --locked --root "$HOME/.local" matugen
 }
 
+have_wallpaper() { have awww || have swww; } # awww = swww'nin yeni adı; wallpaper.sh ikisini de kullanır
+
+build_wallpaper() { # $1 = ad (awww|swww), $2 = git adresi
+    local src="$BUILD/$1"
+    run git clone --depth 1 "$2" "$src" &&
+        run cargo build --release --locked --manifest-path "$src/Cargo.toml" &&
+        mkdir -p "$BIN" &&
+        run install -m755 "$src/target/release/$1" "$src/target/release/$1-daemon" "$BIN/"
+}
+
+# Sıra: paket (awww, yoksa swww) -> awww'yu kaynaktan derle -> swww'yu kaynaktan derle.
 ensure_awww() {
-    have awww && return 0
+    have_wallpaper && return 0
+    local p
+    case "$(family)" in
+        fedora)
+            priv dnf install -y awww || priv dnf install -y swww || true
+            ;;
+        ubuntu)
+            for p in awww swww; do
+                if apt_has "$p" && priv apt-get install -y "$p"; then break; fi
+            done
+            ;;
+    esac
+    [[ -n $DRY ]] || ! have_wallpaper || return 0
     cargo_ready || return 1
-    local src="$BUILD/awww"
-    run git clone --depth 1 https://codeberg.org/LGFae/awww.git "$src"
-    run cargo build --release --locked --manifest-path "$src/Cargo.toml"
-    mkdir -p "$BIN"
-    run install -m755 "$src/target/release/awww" "$src/target/release/awww-daemon" "$BIN/"
+    build_wallpaper awww https://codeberg.org/LGFae/awww.git ||
+        build_wallpaper swww https://github.com/LGFae/swww.git
 }
 
 ensure_quickshell() {
@@ -313,7 +340,7 @@ main() {
     if [[ $fam != arch ]]; then
         have qs || special+=(quickshell)
         have matugen || special+=(matugen)
-        have awww || special+=(awww)
+        have_wallpaper || special+=(awww)
         have starship || special+=(starship)
         if have fc-list; then
             font_present 'Material Symbols Rounded' || special+=(font:Material-Symbols)

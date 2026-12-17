@@ -27,7 +27,7 @@ Gerektiğinde `sudo` parolanı ister.
 | rsync, jq, git, kitty, firefox, nautilus, grim, slurp, wl-clipboard, wf-recorder, brightnessctl, playerctl, wireplumber, libnotify, NetworkManager, bluez, upower, power-profiles-daemon, polkit, gnome-keyring, sddm, Qt resim biçimleri | `dnf` |
 | cliphist | `dnf`; `alternateved/cliphist` COPR deposundan |
 | matugen | `cargo install` (kurucu önce `cargo`'yu kurar) |
-| awww | `cargo` ile kaynaktan derlenir (kaynak: codeberg.org/LGFae/awww) |
+| awww (ya da eski adı swww) | paketliyse `dnf`; değilse `cargo` ile kaynaktan derlenir (önce codeberg.org/LGFae/awww, olmazsa github.com/LGFae/swww). İkisi de çalışır |
 | Material Symbols Rounded, Rubik | `~/.local/share/fonts/fanusshell/` içine indirilir |
 | **starship** (zorunlu) | resmi sürüm indirilir, SHA-256 toplamı doğrulanır, `~/.local/bin` içine konur |
 

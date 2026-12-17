@@ -86,6 +86,27 @@ out="$(FANUSSHELL_OS_RELEASE=$fedora "$DEPS" --user-only </dev/null 2>&1)" || fa
 grep -q 'starship-.*-unknown-linux-musl.tar.gz' <<<"$out" || fail "--user-only starship indirmedi: $out"
 grep -qE 'dnf|apt-get|pacman|sudo' <<<"$out" && fail "--user-only paket yöneticisini çağırdı: $out"
 
+# 8c. awww paketi yoksa swww denenir; sonra kaynaktan derlenir (awww, o da olmazsa swww).
+rm -f "$T/bin/awww"
+out="$(FANUSSHELL_OS_RELEASE=$fedora FANUSSHELL_DRY_FAIL='install -y (awww|swww)$' "$DEPS" --yes </dev/null 2>&1)"
+grep -q 'dnf install -y awww' <<<"$out" || fail "awww paketi denenmedi: $out"
+grep -q 'dnf install -y swww' <<<"$out" || fail "awww yokken swww paketi denenmedi: $out"
+grep -q 'git clone .*awww.git' <<<"$out" || fail "awww kaynağı alınmadı: $out"
+grep -q 'git clone .*swww.git' <<<"$out" && fail "awww derlenebiliyorken swww'ye düşüldü: $out"
+out="$(FANUSSHELL_OS_RELEASE=$fedora FANUSSHELL_DRY_FAIL='install -y (awww|swww)$|clone .*awww.git' "$DEPS" --yes </dev/null 2>&1)"
+grep -q 'git clone .*github.com/LGFae/swww.git' <<<"$out" || fail "awww derlenemeyince swww kaynağına düşülmedi: $out"
+grep -q 'target/release/swww-daemon' <<<"$out" || fail "swww kurulmadı: $out"
+fake apt-cache 'echo "  Candidate: 0.57.2-1"'
+out="$(FANUSSHELL_OS_RELEASE=$ubuntu "$DEPS" --yes </dev/null 2>&1)"
+grep -q 'apt-get install -y awww' <<<"$out" || fail "ubuntu'da awww paketi denenmedi: $out"
+
+# swww kuruluysa awww aranmaz.
+fake swww 'exit 0'
+out="$(FANUSSHELL_OS_RELEASE=$fedora "$DEPS" --yes </dev/null 2>&1)"
+grep -qE 'awww|swww' <<<"$out" && fail "swww varken duvar kağıdı programı kurulmaya çalışıldı: $out"
+fake awww 'exit 0'
+rm -f "$T/bin/swww"
+
 # 9. Her şey kuruluysa hiçbir şey yapılmaz (sudo parolası da istenmez).
 fake rpm 'exit 0'
 for c in qs matugen awww starship; do fake "$c" 'exit 0'; done

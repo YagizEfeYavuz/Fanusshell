@@ -31,7 +31,7 @@ It asks for your `sudo` password when it needs it.
 | Quickshell | `apt` if your release has it, otherwise built from source (git, cmake, ninja and the Qt 6 development packages are installed for that; it goes to `~/.local`) |
 | rsync, jq, git, curl, kitty, firefox, nautilus, grim, slurp, wl-clipboard, cliphist, wf-recorder, brightnessctl, playerctl, wireplumber, libnotify-bin, network-manager, bluez, upower, power-profiles-daemon, policykit-1-gnome, gnome-keyring, sddm, Qt image formats and QML modules | `apt` (a package your release lacks is skipped with a warning) |
 | matugen | `cargo install` (the installer first installs `cargo`) |
-| awww | built from source with `cargo` (upstream: codeberg.org/LGFae/awww) |
+| awww (or its old name swww) | `apt` if packaged; otherwise built from source with `cargo` (awww from codeberg.org/LGFae/awww, swww from github.com/LGFae/swww if that fails). Either one works |
 | Material Symbols Rounded, Rubik | downloaded to `~/.local/share/fonts/fanusshell/` |
 | **starship** (required) | the official release, downloaded and checked against its SHA-256 sum, placed in `~/.local/bin` |
 

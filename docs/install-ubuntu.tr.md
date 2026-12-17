@@ -30,7 +30,7 @@ Gerektiğinde `sudo` parolanı ister.
 | Quickshell | sürümünde varsa `apt`, yoksa kaynaktan derlenir (bunun için git, cmake, ninja ve Qt 6 geliştirme paketleri kurulur; `~/.local`'a gider) |
 | rsync, jq, git, curl, kitty, firefox, nautilus, grim, slurp, wl-clipboard, cliphist, wf-recorder, brightnessctl, playerctl, wireplumber, libnotify-bin, network-manager, bluez, upower, power-profiles-daemon, policykit-1-gnome, gnome-keyring, sddm, Qt resim biçimleri ve QML modülleri | `apt` (sürümünde olmayan paket uyarıyla atlanır) |
 | matugen | `cargo install` (kurucu önce `cargo`'yu kurar) |
-| awww | `cargo` ile kaynaktan derlenir (kaynak: codeberg.org/LGFae/awww) |
+| awww (ya da eski adı swww) | paketliyse `apt`; değilse `cargo` ile kaynaktan derlenir (önce codeberg.org/LGFae/awww, olmazsa github.com/LGFae/swww). İkisi de çalışır |
 | Material Symbols Rounded, Rubik | `~/.local/share/fonts/fanusshell/` içine indirilir |
 | **starship** (zorunlu) | resmi sürüm indirilir, SHA-256 toplamı doğrulanır, `~/.local/bin` içine konur |
 
