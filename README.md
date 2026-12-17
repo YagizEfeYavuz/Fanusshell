@@ -7,7 +7,7 @@ interface is Quickshell with frosted glass; no wofi or rofi. The UI comes in Eng
 
 ## Requirements
 
-- Arch Linux or a distribution based on it. Tested on CachyOS. For Fedora, Ubuntu and others see [docs/install-other-distros.md](docs/install-other-distros.md) (tested on Fedora and Ubuntu; the others are untested).
+- Arch Linux or a distribution based on it. Tested on CachyOS. Fedora and Ubuntu have their own pages with an installer that sets everything up: [Fedora](docs/install-fedora.md), [Ubuntu](docs/install-ubuntu.md). For other distributions see [docs/install-other-distros.md](docs/install-other-distros.md) (untested).
 - Hyprland >= 0.55 (Lua config). Tested with 0.57.2.
 
 ## Install
@@ -43,8 +43,10 @@ yay -S --needed kitty firefox nautilus code
 ### 4. Tools
 
 ```bash
-yay -S --needed grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify hyprsunset wf-recorder
+yay -S --needed grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify hyprsunset wf-recorder starship
 ```
+
+[starship](https://starship.rs) is required: the installer hooks its prompt into your shell (see below).
 
 ### 5. System
 
@@ -76,7 +78,14 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ~/Fanusshell/scripts/install.sh
 ```
 
-The installer checks the config and backs up your current one before copying anything.
+The installer first installs whatever is missing for your distribution (Arch with `yay`/`paru`, Fedora with
+`dnf`, Ubuntu with `apt`; it lists the packages and asks once; `--yes` skips the question, `--no-deps` only checks).
+It then checks the config and backs up your current one before copying anything.
+
+**starship is required and set up automatically:** the installer adds a small marked block to `~/.bashrc`
+(and `~/.zshrc` or fish's `config.fish` if you use them) and writes `~/.config/starship.toml` if you have none.
+An existing config is never changed. `fanusshell starship unwire` removes the block, `fanusshell starship status`
+shows where it is hooked in; `fanusshell restore original` removes it too.
 It also copies a ready-made wallpaper (`wallpapers/default.jpg`, drawn by `wallpapers/make_default.py`)
 to `~/.local/share/fanusshell/wallpapers/`. It is used, and the colours are made from it, only until you
 pick your own in Settings > Appearance; your own choice or `~/.config/background.png` always wins.
@@ -197,6 +206,7 @@ subfolders, `fanusshell` included.
 | `fanusshell lock [test\|preview]` | animated lock screen |
 | `fanusshell sddm <preview\|install\|remove>` | login screen theme |
 | `fanusshell lang [tr\|en\|auto]` | interface language |
+| `fanusshell starship [wire\|unwire\|status]` | hook the starship prompt into your shell / remove it |
 | `fanusshell night [on\|off\|toggle\|temp K]` | night light (1000–6500 K) |
 | `fanusshell shot <region\|screen>` | screenshot |
 | `fanusshell record [region\|screen\|stop]` | start or stop screen recording |

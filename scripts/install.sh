@@ -3,6 +3,16 @@
 set -euo pipefail
 . "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/i18n.sh"
 
+# --yes: soru sormadan kur, --no-deps: bağımlılık kurulumunu atla (yalnızca kontrol).
+YES=() DEPS=1
+for arg in "$@"; do
+    case $arg in
+        --yes | -y) YES=(--yes) ;;
+        --no-deps) DEPS=0 ;;
+        *) echo "usage: install.sh [--yes] [--no-deps]" >&2; exit 2 ;;
+    esac
+done
+
 REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -61,16 +71,28 @@ deploy_hypr() { # $1 = hedef klasör
 # dokunmadan, hepsini birden söyleyerek dur. (program:paket)
 need_tools() {
     local tool missing=() pkgs=()
-    for tool in rsync:rsync Hyprland:hyprland; do
+    for tool in rsync:rsync Hyprland:hyprland starship:starship; do
         command -v "${tool%%:*}" >/dev/null || { missing+=("${tool%%:*}"); pkgs+=("${tool#*:}"); }
     done
     ((${#missing[@]})) || return 0
     echo "$(t "Kurulum için gerekli programlar eksik:" "Programs the installer needs are missing:") ${missing[*]}" >&2
-    echo "    sudo pacman -S --needed ${pkgs[*]}" >&2
+    echo "    $("$REPO/scripts/deps.sh" hint "${pkgs[@]}")" >&2
+    echo "$(t "Ya da --no-deps olmadan çalıştır: gerekenleri kendisi kurar." "Or run without --no-deps: it installs what is needed.")" >&2
     echo "$(t "Hiçbir şey değiştirilmedi." "Nothing was changed.")" >&2
     exit 1
 }
 
+# ~/.local/bin (starship, matugen, awww buraya kurulur) bu betikte de görünsün.
+export PATH="$HOME/.local/bin:$PATH"
+if ((DEPS)); then
+    if ((${#YES[@]})) || [[ -t 0 ]]; then
+        "$REPO/scripts/deps.sh" "${YES[@]}"
+    else
+        # Terminal yok (örn. Güncelle düğmesi): soru sorulamaz ve sudo istenemez.
+        # Yalnızca sudo'suz kurulabilen starship tamamlanır; gerisi elle: install.sh'ı terminalde çalıştır.
+        "$REPO/scripts/deps.sh" --user-only
+    fi
+fi
 need_tools
 choose_keyboard
 
@@ -105,6 +127,7 @@ rsync -a --include='*.jpg' --include='*.png' --exclude='*' "$REPO/wallpapers/" "
 ln -sfn -- "$REPO/scripts/fanusshell" "$HOME/.local/bin/fanusshell"
 deploy_hypr "$CONFIG_HOME/hypr"
 "$REPO/scripts/lang.sh" sync
+"$REPO/scripts/starship.sh" wire
 
 if [[ -e $CONFIG_HOME/quickshell/shell.qml ]]; then
     echo "$(t "Uyarı: ~/.config/quickshell/shell.qml var; bu durumda 'qs -c fanusshell' bulunamaz." "Warning: ~/.config/quickshell/shell.qml exists, so 'qs -c fanusshell' will not be found.")" >&2

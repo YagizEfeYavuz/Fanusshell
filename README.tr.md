@@ -7,7 +7,7 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Gereksinimler
 
-- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi. Fedora, Ubuntu ve diğerleri için [docs/install-other-distros.tr.md](docs/install-other-distros.tr.md) (Fedora ve Ubuntu'da denendi; diğerleri denenmedi).
+- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi. Fedora ve Ubuntu'nun her şeyi kuran bir kurucuyla kendi sayfaları var: [Fedora](docs/install-fedora.tr.md), [Ubuntu](docs/install-ubuntu.tr.md). Diğer dağıtımlar için [docs/install-other-distros.tr.md](docs/install-other-distros.tr.md) (denenmedi).
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
 
 ## Kurulum
@@ -43,8 +43,10 @@ yay -S --needed kitty firefox nautilus code
 ### 4. Araçlar
 
 ```bash
-yay -S --needed grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify hyprsunset wf-recorder
+yay -S --needed grim slurp wl-clipboard cliphist brightnessctl playerctl wireplumber libnotify hyprsunset wf-recorder starship
 ```
+
+[starship](https://starship.rs) zorunlu: kurucu prompt'unu kabuğuna bağlar (aşağıya bak).
 
 ### 5. Sistem
 
@@ -76,7 +78,14 @@ git clone https://github.com/YagizEfeYavuz/Fanusshell.git ~/Fanusshell
 ~/Fanusshell/scripts/install.sh
 ```
 
-Kurulum hiçbir şeyi kopyalamadan önce ayarları doğrular ve mevcut olanları yedekler.
+Kurucu önce dağıtımın için eksik olanı kurar (Arch'ta `yay`/`paru`, Fedora'da `dnf`, Ubuntu'da `apt`; paketleri
+listeler ve bir kez sorar; `--yes` soruyu atlar, `--no-deps` yalnızca denetler). Sonra hiçbir şeyi kopyalamadan
+önce ayarları doğrular ve mevcut olanları yedekler.
+
+**starship zorunludur ve otomatik kurulur:** kurucu `~/.bashrc` dosyasına (kullanıyorsan `~/.zshrc` ve fish'in
+`config.fish` dosyasına da) küçük, işaretli bir blok ekler; `~/.config/starship.toml` yoksa yazar. Var olan
+ayara dokunulmaz. `fanusshell starship unwire` bloğu kaldırır, `fanusshell starship status` nerede bağlı
+olduğunu gösterir; `fanusshell restore original` da bloğu kaldırır.
 
 Sonra:
 
@@ -181,6 +190,7 @@ wallpaper.sh  ─> awww (resim) + matugen (renk) ─┬─> colors.lua          
 | `fanusshell menu` | güç menüsü |
 | `fanusshell lock [test\|preview]` | animasyonlu kilit ekranı |
 | `fanusshell lang [tr\|en\|auto]` | arayüz dili |
+| `fanusshell starship [wire\|unwire\|status]` | starship prompt'unu kabuğa bağla / çıkar |
 | `fanusshell night [on\|off\|toggle\|temp K]` | gece ışığı (1000–6500 K) |
 | `fanusshell shot <region\|screen>` | ekran görüntüsü |
 | `fanusshell record [region\|screen\|stop]` | ekran kaydını başlat ya da durdur |

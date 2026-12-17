@@ -14,7 +14,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
 
     -- Yetki penceresi (polkit): bulunan ilk ajan.
-    hl.exec_cmd([[for a in /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/lib/polkit-kde-authentication-agent-1; do [ -x "$a" ] && exec "$a"; done]])
+    hl.exec_cmd([[for a in /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 /usr/libexec/polkit-gnome-authentication-agent-1 /usr/lib/polkit-kde-authentication-agent-1; do [ -x "$a" ] && exec "$a"; done]])
     if_installed("gnome-keyring-daemon", "gnome-keyring-daemon --start --components=secrets")
 
     -- Arayüz katmanı: -c fanusshell = ~/.config/quickshell/fanusshell, -n = ikinci kopya açma,

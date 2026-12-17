@@ -7,7 +7,7 @@ HERE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 cmd="${1:-help}"
 shift || true
 case "$cmd" in
-    install | update | sysinfo | sync | backup | restore | wallpaper | look | sddm | lock | lang | suspend | night) exec "$HERE/$cmd.sh" "$@" ;;
+    install | update | starship | sysinfo | sync | backup | restore | wallpaper | look | sddm | lock | lang | suspend | night) exec "$HERE/$cmd.sh" "$@" ;;
     shot | record) exec "$HERE/capture.sh" "$cmd" "$@" ;;
     menu) exec qs ipc -c fanusshell call powermenu toggle ;;
     *)
@@ -25,6 +25,7 @@ fanusshell sddm preview|install|remove   giriş ekranı teması
 fanusshell lock [test|preview]           animasyonlu kilit ekranı
 fanusshell look [ayar değer]             pencere stili (ayarlar penceresi bunu kullanır)
 fanusshell lang [tr|en|auto]             arayüz dili (auto: sistem dili)
+fanusshell starship [wire|unwire|status] starship prompt'unu kabuğa bağla / çıkar
 EOF
         else cat <<'EOF'
 fanusshell install                       repo -> ~/.config (backs up first)
@@ -40,6 +41,7 @@ fanusshell sddm preview|install|remove   login screen theme
 fanusshell lock [test|preview]           animated lock screen
 fanusshell look [key value]              window style (used by Settings)
 fanusshell lang [tr|en|auto]             interface language (auto: system)
+fanusshell starship [wire|unwire|status] hook the starship prompt into your shell / remove it
 EOF
         fi
         ;;

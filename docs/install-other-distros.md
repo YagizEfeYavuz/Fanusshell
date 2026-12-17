@@ -2,8 +2,8 @@
 
 [Türkçe](install-other-distros.tr.md)
 
-The main [README](../README.md) is written for Arch-based systems (tested on CachyOS). This page lists what to install on other distributions. **Fedora and Ubuntu have been
-tested; the others have not.** Package and repository names change often, so check each one with your package manager
+The main [README](../README.md) is written for Arch-based systems (tested on CachyOS). This page lists what to install on other distributions. **Fedora and Ubuntu have their own pages
+([Fedora](install-fedora.md), [Ubuntu](install-ubuntu.md)) and have been tested; the others have not.** Package and repository names change often, so check each one with your package manager
 (`dnf search`, `apt search`, `zypper search`) before relying on it.
 
 ## What you need, whatever the distribution
@@ -23,53 +23,24 @@ tested; the others have not.** Package and repository names change often, so che
 | hyprsunset | night light | |
 | NetworkManager, bluez, upower, power-profiles-daemon | Wi-Fi, Bluetooth, battery, power | |
 | polkit agent, gnome-keyring, sddm | auth prompts, secrets, login screen | |
+| starship | kabuk prompt'u (**zorunlu**) | yeni bir sürüm |
 
 The hard part is the first four rows: Hyprland 0.55+ and Quickshell are new, and many distributions
 ship older versions or none. If your distribution's Hyprland is older than 0.55, the Lua config will not load.
 
-The scripts and the installer do not depend on the distribution, but their "not installed" hints
-print `sudo pacman -S ...`; read that as "install this package with your own package manager".
+On Arch, Fedora and Ubuntu/Debian, `scripts/install.sh` installs the missing programs itself (and the required
+starship prompt). On other distributions it only checks and tells you what is missing: install it with your
+package manager and start the installer with `--no-deps`. starship is required everywhere:
+https://starship.rs/guide/#%F0%9F%9A%80-installation
 
 ## Fedora
 
-Hyprland and Quickshell come from COPR repositories maintained by volunteers.
-
-```bash
-sudo dnf install dnf-plugins-core
-sudo dnf copr enable solopasha/hyprland
-sudo dnf copr enable errornointernet/quickshell
-sudo dnf install hyprland hyprlock hypridle hyprsunset quickshell
-```
-
-Then the tools that Fedora ships itself:
-
-```bash
-sudo dnf install rsync jq git kitty firefox nautilus grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify NetworkManager bluez upower power-profiles-daemon polkit gnome-keyring sddm qt6-qtimageformats
-```
-
-`cliphist`, `wf-recorder`, `matugen` and `awww` may not be packaged. Install them from their
-upstream releases or with `cargo install` (`sudo dnf install cargo` first). The two fonts are
-on Google Fonts: put the `.ttf` files in `~/.local/share/fonts/` and run `fc-cache -f`.
-
-Finish with `sudo systemctl enable --now NetworkManager bluetooth` and the Fanusshell steps from the
-README (clone, then `scripts/install.sh`).
+Has its own page, with an installer that sets everything up: [install-fedora.md](install-fedora.md).
 
 ## Ubuntu and Debian
 
-Not recommended for a first try. Ubuntu LTS and Debian stable do not ship Hyprland 0.55+ or
-Quickshell, and building them needs newer compilers and Wayland libraries than those releases have.
-Roughly:
-
-1. Install the base packages: `sudo apt install git rsync jq grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify-bin network-manager bluez upower power-profiles-daemon policykit-1-gnome gnome-keyring sddm kitty firefox nautilus`.
-2. Build Hyprland, hyprlock, hypridle and hyprsunset from their upstream repositories, following
-   the build instructions on the Hyprland wiki. You need a recent release of Ubuntu (or Debian testing)
-   to have the build dependencies.
-3. Build Quickshell from source (needs Qt 6 development packages, `cmake`, `ninja-build`).
-4. Install `matugen` and `awww` with `cargo install`, and `cliphist` and `wf-recorder` from source or releases.
-5. Add the two fonts to `~/.local/share/fonts/`.
-
-If this sounds like too much, an Arch-based distribution (or Fedora with the COPR repositories above)
-is a better fit for this setup.
+Has its own page, with an installer that sets everything up (Hyprland 0.55+ must be available):
+[install-ubuntu.md](install-ubuntu.md).
 
 ## openSUSE Tumbleweed
 

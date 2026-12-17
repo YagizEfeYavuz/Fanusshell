@@ -1,0 +1,24 @@
+# Fanusshell için sade starship ayarı. ~/.config/starship.toml yoksa buradan kopyalanır;
+# varsa dokunulmaz. Tüm seçenekler: https://starship.rs/config/
+
+add_newline = true
+command_timeout = 500
+
+format = """
+$username$hostname$directory$git_branch$git_status$cmd_duration
+$character"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+
+[cmd_duration]
+min_time = 2000
+format = "[ $duration](yellow) "

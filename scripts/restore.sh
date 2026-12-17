@@ -46,6 +46,8 @@ for t in hypr quickshell; do
     rsync -a --delete -- "$staging/$t/" "$CONFIG_HOME/$t/"
 done
 
+# Fanusshell öncesine dönülüyorsa kabuk dosyalarındaki starship bloğunu da çıkar.
+[[ $choice == original ]] && "$HERE/starship.sh" unwire
 echo "$(t "Geri yüklendi: $choice" "Restored: $choice")"
 if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     hyprctl reload >/dev/null && echo "$(t "Hyprland yeniden yüklendi." "Hyprland reloaded.")"

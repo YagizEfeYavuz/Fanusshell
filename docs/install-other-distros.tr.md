@@ -3,7 +3,8 @@
 [English](install-other-distros.md)
 
 Ana [README](../README.tr.md) Arch tabanlı sistemler için yazıldı (CachyOS'ta denendi).
-Bu sayfa diğer dağıtımlarda neyin kurulacağını sıralar. **Fedora ve Ubuntu denendi, diğerleri denenmedi.** Paket ve depo adları sık
+Bu sayfa diğer dağıtımlarda neyin kurulacağını sıralar. **Fedora ve Ubuntu'nun kendi sayfaları var
+([Fedora](install-fedora.tr.md), [Ubuntu](install-ubuntu.tr.md)) ve denendi; diğerleri denenmedi.** Paket ve depo adları sık
 değişir; güvenmeden önce her birini paket yöneticinle ara (`dnf search`, `apt search`, `zypper search`).
 
 ## Hangi dağıtım olursa olsun gerekenler
@@ -23,50 +24,23 @@ değişir; güvenmeden önce her birini paket yöneticinle ara (`dnf search`, `a
 | hyprsunset | gece ışığı | |
 | NetworkManager, bluez, upower, power-profiles-daemon | Wi-Fi, Bluetooth, pil, güç | |
 | polkit ajanı, gnome-keyring, sddm | yetki penceresi, parolalar, giriş ekranı | |
+| starship | kabuk prompt'u (**zorunlu**) | yeni bir sürüm |
 
 Zor kısım ilk dört satır: Hyprland 0.55+ ve Quickshell yeni; birçok dağıtımda eski sürüm var ya da hiç yok.
 Dağıtımındaki Hyprland 0.55'ten eskiyse Lua config yüklenmez.
 
-Betikler ve kurucu dağıtımdan bağımsız çalışır, ama "kurulu değil" uyarıları `sudo pacman -S ...` yazar;
-bunu "bu paketi kendi paket yöneticinle kur" diye oku.
+Arch, Fedora ve Ubuntu/Debian'da `scripts/install.sh` eksik programları (ve zorunlu starship prompt'unu) kendisi
+kurar. Diğer dağıtımlarda yalnızca denetler ve neyin eksik olduğunu söyler: paket yöneticinle kur ve kurucuyu
+`--no-deps` ile başlat. starship her yerde zorunlu: https://starship.rs/guide/#%F0%9F%9A%80-installation
 
 ## Fedora
 
-Hyprland ve Quickshell, gönüllülerin bakımını yaptığı COPR depolarından gelir.
-
-```bash
-sudo dnf install dnf-plugins-core
-sudo dnf copr enable solopasha/hyprland
-sudo dnf copr enable errornointernet/quickshell
-sudo dnf install hyprland hyprlock hypridle hyprsunset quickshell
-```
-
-Sonra Fedora'nın kendi paketleri:
-
-```bash
-sudo dnf install rsync jq git kitty firefox nautilus grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify NetworkManager bluez upower power-profiles-daemon polkit gnome-keyring sddm qt6-qtimageformats
-```
-
-`cliphist`, `wf-recorder`, `matugen` ve `awww` pakette olmayabilir. Kendi sitelerinden indir ya da
-`cargo install` ile kur (önce `sudo dnf install cargo`). İki yazı tipi Google Fonts'ta: `.ttf`
-dosyalarını `~/.local/share/fonts/` içine koy ve `fc-cache -f` çalıştır.
-
-Son olarak `sudo systemctl enable --now NetworkManager bluetooth` ve README'deki Fanusshell adımları
-(klonla, sonra `scripts/install.sh`).
+Kendi sayfası var; her şeyi kuran bir kurucuyla: [install-fedora.tr.md](install-fedora.tr.md).
 
 ## Ubuntu ve Debian
 
-İlk deneme için önerilmez. Ubuntu LTS ve Debian stable'da Hyprland 0.55+ ve Quickshell yok; bunları
-derlemek için o sürümlerde bulunmayan yeni derleyici ve Wayland kitaplıkları gerekir. Kabaca:
-
-1. Temel paketleri kur: `sudo apt install git rsync jq grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify-bin network-manager bluez upower power-profiles-daemon policykit-1-gnome gnome-keyring sddm kitty firefox nautilus`.
-2. Hyprland, hyprlock, hypridle ve hyprsunset'i kendi depolarından derle; Hyprland wiki'sindeki derleme
-   adımlarını izle. Derleme bağımlılıkları için yeni bir Ubuntu (ya da Debian testing) gerekir.
-3. Quickshell'i kaynaktan derle (Qt 6 geliştirme paketleri, `cmake`, `ninja-build` gerekir).
-4. `matugen` ve `awww`'yu `cargo install` ile, `cliphist` ve `wf-recorder`'ı kaynaktan ya da sürümlerden kur.
-5. İki yazı tipini `~/.local/share/fonts/` içine ekle.
-
-Bu çok geliyorsa bu kurulum için Arch tabanlı bir dağıtım (ya da yukarıdaki COPR depolarıyla Fedora) daha uygun.
+Kendi sayfası var; her şeyi kuran bir kurucuyla (Hyprland 0.55+ ulaşılabilir olmalı):
+[install-ubuntu.tr.md](install-ubuntu.tr.md).
 
 ## openSUSE Tumbleweed
 
