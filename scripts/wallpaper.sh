@@ -24,11 +24,16 @@ die() {
     exit 1
 }
 
+# Steam iki yoldan da kurulu olabilir (çoğu zaman biri öbürüne bağlantıdır).
+WORKSHOP_DIRS=("$HOME"/{.local/share/Steam,.steam/steam}/steamapps/workshop/content/431960)
+
 wpe_preview() { # $1 = workshop id -> önizleme resminin yolu
-    local f
-    # Steam iki yoldan da erişilebilir; ilk bulunan yeter.
-    for f in "$HOME"/{.local/share/Steam,.steam/steam}/steamapps/workshop/content/431960/"$1"/preview.*; do
-        [[ -f $f ]] && { printf '%s\n' "$f"; return 0; }
+    local w f
+    # İlk bulunan yeter.
+    for w in "${WORKSHOP_DIRS[@]}"; do
+        for f in "$w/$1"/preview.*; do
+            [[ -f $f ]] && { printf '%s\n' "$f"; return 0; }
+        done
     done
     return 0
 }
@@ -76,17 +81,22 @@ use_wpe() { # $1 = workshop id; wpe ve img değişkenlerini ayarlar
 }
 
 list() { # ayarlar penceresi için: kullanılabilir duvar kağıtları (JSON)
-    local cur_wpe="" cur_img="" d id preview f
+    local cur_wpe="" cur_img="" w d id preview f
+    local -A seen=() # iki Steam yolu aynı klasörse sahne bir kez listelensin
     [[ -f $WPE_STATE ]] && cur_wpe="$(<"$WPE_STATE")"
     [[ -z $cur_wpe && -e $CURRENT ]] && cur_img="$(readlink -f -- "$CURRENT")"
     {
-        for d in "$HOME"/.local/share/Steam/steamapps/workshop/content/431960/*/; do
-            id="$(basename -- "$d")"
-            preview="$(wpe_preview "$id")"
-            [[ $id =~ ^[0-9]+$ && -n $preview && -f $d/project.json ]] || continue
-            jq -c --arg id "$id" --arg preview "$preview" --arg cur "$cur_wpe" \
-                '{kind: "wpe", id: $id, title: (.title // $id), preview: $preview, current: ($id == $cur)}' \
-                "$d/project.json"
+        for w in "${WORKSHOP_DIRS[@]}"; do
+            for d in "$w"/*/; do
+                id="$(basename -- "$d")"
+                [[ $id =~ ^[0-9]+$ && -z ${seen[$id]:-} && -f $d/project.json ]] || continue
+                preview="$(wpe_preview "$id")"
+                [[ -n $preview ]] || continue
+                seen[$id]=1
+                jq -c --arg id "$id" --arg preview "$preview" --arg cur "$cur_wpe" \
+                    '{kind: "wpe", id: $id, title: (.title // $id), preview: $preview, current: ($id == $cur)}' \
+                    "$d/project.json"
+            done
         done
         for f in "$HOME"/.config/background.png "$BUNDLED"/*.{png,jpg,jpeg,webp} "$HOME"/Pictures/Wallpapers/*.{png,jpg,jpeg,webp}; do
             [[ -f $f ]] || continue

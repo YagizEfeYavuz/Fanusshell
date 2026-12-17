@@ -9,6 +9,8 @@ set -euo pipefail
 
 REPO="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
 RELEASE_URL="${FANUSSHELL_RELEASE_URL:-https://api.github.com/repos/YagizEfeYavuz/Fanusshell/releases/latest}"
+# Release'ler bu depoda yayımlanır; origin'de (ör. bir fork'ta) etiket yoksa buradan alınır.
+GIT_URL="${FANUSSHELL_GIT_URL:-https://github.com/YagizEfeYavuz/Fanusshell.git}"
 
 die() {
     echo "$*" >&2
@@ -67,7 +69,8 @@ apply() {
         die "$(t "Repoda kaydedilmemiş değişiklik var; güncelleme durduruldu. Önce commit'le ya da geri al." "The repository has uncommitted changes; update stopped. Commit or discard them first.")"
     fi
     echo "$(t "==> $TAG indiriliyor" "==> Fetching $TAG")"
-    git -C "$REPO" fetch --quiet origin "refs/tags/$TAG:refs/tags/$TAG" ||
+    git -C "$REPO" fetch --quiet origin "refs/tags/$TAG:refs/tags/$TAG" 2>/dev/null ||
+        git -C "$REPO" fetch --quiet "$GIT_URL" "refs/tags/$TAG:refs/tags/$TAG" ||
         die "$(t "Release indirilemedi." "Could not fetch the release.")"
     git -C "$REPO" merge --quiet --ff-only "refs/tags/$TAG" ||
         die "$(t "Repoda sana ait commit'ler var; ileri sarılamadı. Güncelleme durduruldu." "The repository has commits of your own, so it cannot fast-forward. Update stopped.")"

@@ -53,6 +53,18 @@ out="$(upd check)"
 release v1.4
 [[ $(field state "$(upd check)") == current ]] || fail "eski release 'current' olmalı"
 
+# origin release'i taşımıyorsa (ör. bir fork'tan klonlanmış) etiket asıl depodan alınır.
+fork="$T/fork.git" work2="$T/work2"
+g clone -q --bare "$remote" "$fork"
+g -C "$fork" tag -d v1.6 >/dev/null
+g clone -q "$fork" "$work2"
+g -C "$work2" reset -q --hard v1.5
+: >"$LOG"
+release v1.6
+FANUSSHELL_GIT_URL="$remote" "$work2/scripts/update.sh" apply >/dev/null 2>&1 || fail "fork'tan klonlanmış repo güncellenemedi"
+logged install-ran
+[[ $(tr -d '[:space:]' <"$work2/VERSION") == 1.6 ]] || fail "fork kurulumunda VERSION 1.6 olmadı"
+
 # Ağ yok / bozuk yanıt / zararlı etiket.
 export FANUSSHELL_RELEASE_URL="file://$T/yok.json"
 [[ $(field state "$(upd check)") == offline ]] || fail "ağ yokken 'offline' beklenirdi"

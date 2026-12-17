@@ -57,6 +57,21 @@ deploy_hypr() { # $1 = hedef klasör
     cp -- "$REPO/hypr/hyprland.lua" "$dest/hyprland.lua"
 }
 
+# Kurulumun kendisi için gerekenler: eksikse soru sormadan ve dosyalara
+# dokunmadan, hepsini birden söyleyerek dur. (program:paket)
+need_tools() {
+    local tool missing=() pkgs=()
+    for tool in rsync:rsync Hyprland:hyprland; do
+        command -v "${tool%%:*}" >/dev/null || { missing+=("${tool%%:*}"); pkgs+=("${tool#*:}"); }
+    done
+    ((${#missing[@]})) || return 0
+    echo "$(t "Kurulum için gerekli programlar eksik:" "Programs the installer needs are missing:") ${missing[*]}" >&2
+    echo "    sudo pacman -S --needed ${pkgs[*]}" >&2
+    echo "$(t "Hiçbir şey değiştirilmedi." "Nothing was changed.")" >&2
+    exit 1
+}
+
+need_tools
 choose_keyboard
 
 # 1. Bozuk bir config canlıya hiç ulaşmasın: sonucu önce geçici klasörde

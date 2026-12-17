@@ -1,6 +1,7 @@
 # Kabuk, dosyalar kopyalanırken yarım haliyle yeniden yüklenebiliyor ("X is not a
 # type"). Kurulum bitince shell.qml dokunularak tam hali bir kez daha yüklenmeli.
 . "$(dirname -- "$0")/lib.sh"
+command -v rsync >/dev/null || { echo "    atlandı: rsync yok"; exit 77; }
 fake Hyprland
 fake qs
 export HYPRLAND_INSTANCE_SIGNATURE=test
