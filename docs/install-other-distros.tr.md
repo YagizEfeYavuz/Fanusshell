@@ -2,8 +2,8 @@
 
 [English](install-other-distros.md)
 
-Ana [README](../README.tr.md) Arch tabanlı sistemler için yazıldı ve denenmiş tek yol o (CachyOS).
-Bu sayfa diğer dağıtımlarda neyin kurulacağını sıralar. **Hiçbiri denenmedi.** Paket ve depo adları sık
+Ana [README](../README.tr.md) Arch tabanlı sistemler için yazıldı (CachyOS'ta denendi).
+Bu sayfa diğer dağıtımlarda neyin kurulacağını sıralar. **Fedora ve Ubuntu denendi, diğerleri denenmedi.** Paket ve depo adları sık
 değişir; güvenmeden önce her birini paket yöneticinle ara (`dnf search`, `apt search`, `zypper search`).
 
 ## Hangi dağıtım olursa olsun gerekenler

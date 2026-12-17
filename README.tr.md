@@ -7,7 +7,7 @@ Arayüz katmanı Quickshell (buzlu cam, Material You); wofi / rofi yok.
 
 ## Gereksinimler
 
-- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi. Fedora, Ubuntu ve diğerleri için [docs/install-other-distros.tr.md](docs/install-other-distros.tr.md) (denenmedi).
+- Arch Linux ya da Arch tabanlı bir dağıtım. CachyOS üzerinde denendi. Fedora, Ubuntu ve diğerleri için [docs/install-other-distros.tr.md](docs/install-other-distros.tr.md) (Fedora ve Ubuntu'da denendi; diğerleri denenmedi).
 - Hyprland >= 0.55 (Lua config). 0.57.2 ile doğrulandı.
 
 ## Kurulum

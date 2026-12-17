@@ -2,9 +2,8 @@
 
 [Türkçe](install-other-distros.tr.md)
 
-The main [README](../README.md) is written for Arch-based systems and is the only path that has been
-tested (CachyOS). This page lists what to install on other distributions. **None of it has been
-tested.** Package and repository names change often, so check each one with your package manager
+The main [README](../README.md) is written for Arch-based systems (tested on CachyOS). This page lists what to install on other distributions. **Fedora and Ubuntu have been
+tested; the others have not.** Package and repository names change often, so check each one with your package manager
 (`dnf search`, `apt search`, `zypper search`) before relying on it.
 
 ## What you need, whatever the distribution
