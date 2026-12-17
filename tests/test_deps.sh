@@ -3,6 +3,13 @@
 . "$(dirname -- "$0")/lib.sh"
 DEPS="$REPO/scripts/deps.sh"
 export FANUSSHELL_DRY_RUN=1
+# Makinede kurulu programlar (qs, starship, yay, Hyprland…) sızmasın: yalnızca sahteler ve temel araçlar.
+only="$T/only"
+mkdir -p "$only"
+for c in bash env cat dirname readlink sed head tr grep mkdir mktemp rm uname chmod; do
+    ln -s -- "$(command -v "$c")" "$only/$c"
+done
+export PATH="$T/bin:$only"
 
 osrel() { # osrel <ad> <satırlar…>
     local f="$T/os-$1"
