@@ -3,8 +3,14 @@
 
 // Simge yokken gösterilen baş harf; ilk kod noktası alınır (emoji bölünmesin).
 function initial(appName) {
-    const first = Array.from(appName ?? "")[0];
-    return first ? first.toLocaleUpperCase("tr") : "?";
+    // Array.from Quickshell'in JS motorunda UTF-16 birimlerine böler: emoji
+    // (vekil çift) yarıdan kesilmesin diye ilk karakter elle alınır.
+    const s = String(appName ?? "");
+    if (!s)
+        return "?";
+    const c = s.charCodeAt(0);
+    const first = c >= 0xD800 && c <= 0xDBFF && s.length > 1 ? s.slice(0, 2) : s[0];
+    return first.toLocaleUpperCase("tr");
 }
 
 // Geçen süre kısa yazı olarak; tr(türkçe, ingilizce) arayüz diline göre seçer.
